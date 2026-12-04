@@ -41,3 +41,14 @@ stationary covariance process, construction and stationarity of that
 process, the Gramian marginal formulas, and all continuum limits are
 still open formalization obligations. No complete disproof or successful
 build is claimed by this commit.
+
+## Actual build result
+
+Run 47283053849 reached Lean elaboration. Reflection and FiniteAlgebra
+compiled successfully (12 theorems); the full build and axiom audit did
+not pass because the diagonal case in SpectralObstruction failed at
+linarith after an incompletely simplified conditional. This revision
+explicitly simplifies the diagonal condition and rewrites the scalar
+identity before linear arithmetic. The fix and CenteredMoments module
+require a new successful CI run. No complete proof of the HCME disproof
+is claimed.

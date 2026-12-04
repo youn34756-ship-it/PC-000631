@@ -20,13 +20,13 @@ theorem source_diagonal_coefficients {ι : Type*} [DecidableEq ι]
   rw [hgreen i j] at h
   by_cases hij : i = j
   · subst j
-    simp only [if_pos rfl] at h ⊢
+    simp at h ⊢
     have hne : lam i ≠ 0 := ne_of_gt (hlam i)
     have he : κ * (lam i + lam i) * (c / lam i) = 2 * (κ * c) := by
       field_simp [hne] <;> ring
+    rw [he] at h
     linarith
-  · simp only [if_neg hij, mul_zero] at h ⊢
-    linarith
+  · simp [hij] at h ⊢ <;> linarith
 
 /-- Exact obstruction once a source is known not to be a scalar identity
 in this eigenbasis. The source's nonconstant physical marginal still
