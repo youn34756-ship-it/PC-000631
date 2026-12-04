@@ -43,14 +43,16 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply hnat.congr
     intro k
     dsimp [imagePathTerm,f]
-    norm_cast
-    rw [abs_of_nonneg (hpos k)]
+    simp only [Int.cast_natCast, abs_of_nonneg (hpos k)]
   · apply hneg.congr
     intro k
     dsimp [imagePathTerm,f]
-    norm_cast
-    rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
+    have hcast : ((Int.negSucc k : ℤ) : ℝ) = -((k:ℝ)+1) := by simp
+    change 1/|b+2*((Int.negSucc k:ℤ):ℝ)|^(5/2:ℝ) =
+      1/(2-b+2*(k:ℝ))^(5/2:ℝ)
+    rw [hcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
+    rw [show -(b-2*((k:ℝ)+1)) = 2-b+2*(k:ℝ) by ring]
 
 theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     imageSum b = (∑' k : ℕ, imagePathTerm b k) +
@@ -72,15 +74,16 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    norm_cast
-    rw [abs_of_nonneg (hpos k)]
+    simp only [Int.cast_natCast, abs_of_nonneg (hpos k)]
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    norm_cast
-    rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
+    have hcast : ((Int.negSucc k : ℤ) : ℝ) = -((k:ℝ)+1) := by simp
+    change 1/|b+2*((Int.negSucc k:ℤ):ℝ)|^(5/2:ℝ) =
+      1/(2-b+2*(k:ℝ))^(5/2:ℝ)
+    rw [hcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
-    ring
+    rw [show -(b-2*((k:ℝ)+1)) = 2-b+2*(k:ℝ) by ring]
 
 theorem imageSum_neg (b : ℝ) : imageSum (-b) = imageSum b := by
   unfold imageSum
@@ -140,7 +143,7 @@ theorem matchedImageCoefficient_path_decomposition (b : ℝ)
       rw [matchedImageCoefficient_eq_pathTerm (2-b+2*(k:ℝ)) (by linarith [hb2])]
       simp [imagePathTerm,div_eq_mul_inv]
     rw [he, tsum_mul_left]
-  rw [h1',h2']
+  rw [h1',h2', mul_add]
 
 theorem physicalImagePeriodCoefficient_eq_paths (x y : ℝ)
     (hx : 0 < x) (hxy : x < y) (hy : y < 1) (k : ℕ) :
@@ -261,8 +264,7 @@ theorem matchedPhysicalImageKernel_eq_imageKernel (x y : ℝ)
       have hs : imageKernel matchedKernelPrefactor y x =
           imageKernel matchedKernelPrefactor x y := by
         unfold imageKernel
-        rw [show x-y=-(y-x) by ring, imageSum_neg]
-        ring
+        rw [show x-y=-(y-x) by ring, imageSum_neg, add_comm y x]
       simp [matchedPhysicalImageKernel,hxy,hyx]
       exact h.trans hs
     · have he : x=y := le_antisymm (le_of_not_gt hyx) (le_of_not_gt hxy)
@@ -291,7 +293,7 @@ theorem matchedSourceDensity_eq_explicit (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
     sourceDensity oddTemperature (matchedPhysicalImageKernel) x =
       sourceDensity oddTemperature (imageKernel matchedKernelPrefactor) x := by
   unfold sourceDensity
-  apply setIntegral_congr_ae
+  apply setIntegral_congr_ae measurableSet_Icc
   filter_upwards [ae_interior_of_restrict_Icc] with y hy
   rw [matchedPhysicalImageKernel_eq_imageKernel x y hx.1 hx.2 hy.1 hy.2]
 

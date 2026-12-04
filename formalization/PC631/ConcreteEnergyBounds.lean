@@ -143,28 +143,30 @@ theorem concreteShortBondEnergy_small_fraction (N M : ℕ)
 /-- The discrete short-bond estimate applies directly to samples of a
 continuum Lipschitz profile, with no extra regularity assumptions. -/
 theorem concreteSampledShortBondEnergy_small_fraction (N M : ℕ)
-    (F : ℝ → ℝ) (L : ℝ≥0) (δ : ℝ) (hN : 0 < N)
+    (F : ℝ → ℝ) (L : NNReal) (δ : ℝ) (hN : 0 < N)
     (hδ : 0 ≤ δ) (hM : (M:ℝ) ≤ δ*(N:ℝ))
     (hLip : LipschitzWith L F) :
     shortBondEnergy N M
       (fun a b => concretePhysicalConductance (N-1) a b)
       (fun a => F ((a:ℝ)/(N:ℝ))) ≤
       2*physicalConductanceUpperConstant*(L:ℝ)^2*Real.sqrt δ := by
+  have hNR : 0 < (N:ℝ) := by exact_mod_cast hN
   apply concreteShortBondEnergy_small_fraction N M
-    (fun a => F ((a:ℝ)/(N:ℝ))) (L:ℝ) δ hN (by positivity) hδ hM
+    (fun a => F ((a:ℝ)/(N:ℝ))) (L:ℝ) δ hN L.property hδ hM
   intro a d hab
+  have hnum : (a:ℝ) ≤ ((a+d+1:ℕ):ℝ) := by
+    exact_mod_cast (by omega : a ≤ a+d+1)
+  have hle : (a:ℝ)/(N:ℝ) ≤ ((a+d+1:ℕ):ℝ)/(N:ℝ) :=
+    div_le_div_of_nonneg_right hnum hNR.le
   have hdist : dist ((a:ℝ)/(N:ℝ))
       (((a+d+1:ℕ):ℝ)/(N:ℝ)) = ((d:ℝ)+1)/(N:ℝ) := by
-    rw [Real.dist_eq, abs_of_nonpos]
-    · push_cast
-      field_simp
-      ring
-    · have hnum : (a:ℝ) ≤ (a+d+1:ℕ) := by exact_mod_cast (by omega : a ≤ a+d+1)
-      exact div_le_div_of_nonneg_right hnum (by positivity)
+    rw [Real.dist_eq, abs_of_nonpos (sub_nonpos.mpr hle)]
+    push_cast
+    ring
   have h := hLip.dist_le_mul ((a:ℝ)/(N:ℝ))
     (((a+d+1:ℕ):ℝ)/(N:ℝ))
-  simpa [Real.dist_eq, hdist] using h
-
+  rw [hdist, Real.dist_eq] at h
+  simpa only [mul_div_assoc] using h
 
 end
 end PC631

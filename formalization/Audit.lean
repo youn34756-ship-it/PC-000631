@@ -421,7 +421,11 @@ import PC631
 #print axioms PC631.matchedImageCoefficient_path_decomposition
 #print axioms PC631.physicalImagePeriodCoefficient_eq_paths
 #print axioms PC631.matchedContinuumImageKernel_eq_imageKernel
-#print axioms PC631.matchedSource_nonconstant
+#print axioms PC631.matchedPhysicalImageKernel_eq_imageKernel
+#print axioms PC631.ae_ne_singleton_real
+#print axioms PC631.ae_interior_of_restrict_Icc
+#print axioms PC631.matchedSourceDensity_eq_explicit
+#print axioms PC631.matchedSource_not_ae_positive_constant
 #print axioms PC631.physicalConductanceUpperConstant_nonneg
 #print axioms PC631.concretePhysicalConductance_upper_rpow
 #print axioms PC631.concreteShortBondEnergy_bound
