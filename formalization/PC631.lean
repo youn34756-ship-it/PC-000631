@@ -52,3 +52,4 @@ import PC631.MatchedFinitePathLimit
 import PC631.PhysicalImageLengths
 import PC631.MatchedContinuum
 import PC631.ConcreteConductanceContinuum
+import PC631.MatchedKernelIdentity

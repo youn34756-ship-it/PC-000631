@@ -751,3 +751,13 @@ scalar image limit with the exact physical Gramian conductance.
 The statement covers 0<x<y<1, x+y!=1 at the selected parameters.
 Fresh CI required. The kernel/form identity, network minimizer
 convergence, and stochastic covariance argument remain outstanding.
+
+## Stage 47: connect the image limit to the explicit source kernel
+
+MatchedKernelIdentity.lean adds 9 theorem drafts identifying
+the four positive image paths per period with the two-sided integer
+image series in ExplicitSource. It also applies the already formalized
+boundary singularity obstruction to the identified kernel. This is
+a key bridge from the scalar conductance limit to the nonconstant
+source marginal. Fresh CI required; it does not yet prove variational
+convergence or the microscopic covariance weak limit.

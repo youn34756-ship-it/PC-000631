@@ -413,3 +413,12 @@ import PC631
 #print axioms PC631.conductanceLeftImage_ratio
 #print axioms PC631.conductanceRightImage_ratio
 #print axioms PC631.concretePhysicalConductance_continuum
+#print axioms PC631.matchedImageCoefficient_eq_pathTerm
+#print axioms PC631.imagePathTerm_summable
+#print axioms PC631.imageSum_positive_decomposition
+#print axioms PC631.imageSum_neg
+#print axioms PC631.matchedImageCoefficient_path_summable
+#print axioms PC631.matchedImageCoefficient_path_decomposition
+#print axioms PC631.physicalImagePeriodCoefficient_eq_paths
+#print axioms PC631.matchedContinuumImageKernel_eq_imageKernel
+#print axioms PC631.matchedSource_nonconstant
