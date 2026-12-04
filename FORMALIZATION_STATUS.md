@@ -204,3 +204,8 @@ The new modules remain uncompiled pending CI. Identification of the
 variational minimizer, source-integrand integrability, microscopic
 source convergence, fourth-order covariance limit and full original
 negation remain outstanding.
+
+Run 47287943758 reached OddTemperature elaboration and reported three
+errors in arithmetic normalization, p-series integrand nonnegativity,
+and matching the negative fractional exponent. This revision addresses
+all three. The wide-band source connection still needs its own CI.

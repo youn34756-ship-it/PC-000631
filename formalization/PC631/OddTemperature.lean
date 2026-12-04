@@ -201,7 +201,7 @@ theorem oddTerm_quadratic_bound (x : ℝ) (n : ℕ) :
       unfold oddWeight
       field_simp
       nlinarith [show 8 * x^2 * oddMode n * (Real.sqrt (oddMode n))^2 =
-        8*x^2*(oddMode n)^2 by rw [hs2]]
+        8*x^2*(oddMode n)^2 by rw [hs2]; ring]
 
 /-- An actual p-series tail estimate via the integral comparison theorem. -/
 theorem shifted_pseries_tail (m : ℕ) (hm : 0 < m) :
@@ -212,9 +212,9 @@ theorem shifted_pseries_tail (m : ℕ) (hm : 0 < m) :
     intro a ha b hb hab
     exact Real.rpow_le_rpow_of_nonpos (hmR.trans_le ha) hab (by norm_num)
   have hi := integrableOn_Ioi_rpow_of_lt (a := (-3/2 : ℝ)) (by norm_num) hmR
-  have h := hanti.tsum_comp_add_le_integral m hi (fun y hy => by positivity)
+  have h := hanti.tsum_comp_add_le_integral m hi (fun y hy => Real.rpow_nonneg (hmR.le.trans (show (m : ℝ) < y from hy).le) _)
   rw [integral_Ioi_rpow_of_lt (by norm_num) hmR] at h
-  have he : -(3/2 : ℝ)+1 = -(1/2 : ℝ) := by norm_num
+  have he : (-3/2 : ℝ)+1 = -(1/2 : ℝ) := by norm_num
   rw [he, Real.rpow_neg hmR.le, ← Real.sqrt_eq_rpow] at h
   have hh : -(Real.sqrt (m : ℝ))⁻¹ / (-(1/2 : ℝ)) =
       2 / Real.sqrt (m : ℝ) := by ring
