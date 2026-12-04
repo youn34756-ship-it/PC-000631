@@ -380,3 +380,10 @@ import PC631
 #print axioms PC631.scaledPathCrossAmplitude_tendsto
 #print axioms PC631.pathRelativeFrequency_diverges
 #print axioms PC631.scaledPathCross_integral_tendsto_zero
+#print axioms PC631.matchedPathTruncation_all
+#print axioms PC631.scaledTruncatedDensity_factor
+#print axioms PC631.norm_one_sub_sq_error
+#print axioms PC631.matchedScaledImageTail_upper
+#print axioms PC631.scaledTruncatedDensity_error
+#print axioms PC631.scaledTruncatedDensity_integrable
+#print axioms PC631.scaledTruncatedDensity_integral_error

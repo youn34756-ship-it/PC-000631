@@ -691,3 +691,12 @@ actual complex cross amplitude. Positive distinct limiting lengths
 imply a diverging relative frequency. The proposed integrated cross
 limit is zero. Fresh CI required. Finite/infinite path assembly and
 identification with the macroscopic conductance remain outstanding.
+
+## Stage 42: uniform integrated image tail
+
+MatchedTailUniform.lean adds 7 theorem drafts. The exact
+geometric remainder yields a global rational bound using Bernoulli's
+inequality, without restricting to low frequency. The proposed uniform
+integral truncation error is (108/delta^2)*pi/sqrt(delta*K). This is
+the needed quantitative control for sending K to infinity after
+finite-image convergence. Fresh CI required.
