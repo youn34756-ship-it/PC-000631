@@ -12,6 +12,8 @@ every profile attaining it. No form-domain density is assumed.
 open MeasureTheory Filter Set ContinuousMap
 open scoped Topology ENNReal BigOperators ComplexConjugate
 
+set_option maxHeartbeats 1600000
+
 namespace PC631
 noncomputable section
 
@@ -56,9 +58,10 @@ theorem integerFractionalWeight_odd (n : ℕ) :
     push_cast
     rw [show (2:ℝ)*(n:ℝ)+1=oddMode n from rfl,abs_of_pos (oddMode_pos n)]
   unfold integerFractionalWeight
-  rw [h,← Real.rpow_neg (oddMode_pos n).le,rpow_neg_three_halves _ (oddMode_pos n)]
-  unfold oddWeight
-  rw [one_div_one_div]
+  rw [h]
+  have hw : oddWeight n=(oddMode n)^(-(3/2):ℝ) := by
+    exact (rpow_neg_three_halves _ (oddMode_pos n)).symm
+  rw [hw,Real.rpow_neg (oddMode_pos n).le,one_div_inv]
 
 theorem foldedModeEnergy_odd (u : BoundedContinuousFunction PC631UnitInterval ℝ) (n : ℕ) :
     foldedModeEnergy u (2*(n:ℤ)+1)=(foldedOddCoeff u n)^2/oddWeight n := by
@@ -94,16 +97,26 @@ theorem pc631_even_int_tsum_split (g : ℤ → ℝ) (hg : Summable g)
   have hodd : Summable (fun n : ℕ => g ((2*n+1:ℕ):ℤ)) :=
     hnat.comp_injective (by intro a b h; change 2*a+1=2*b+1 at h; omega)
   rw [pc631_even_int_tsum g hg he,h0,zero_add,hshift,← tsum_even_add_odd heven hodd]
-  push_cast
-  rfl
+  congr 1
+  · apply tsum_congr
+    intro n
+    push_cast
+    rfl
+  · apply tsum_congr
+    intro n
+    push_cast
+    rfl
 
 theorem foldedOddEnergy_summable (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hE : circlePairEnergy (foldedCircle u)≠∞) :
     Summable (fun n => (foldedOddCoeff u n)^2/oddWeight n) := by
-  have h := (foldedModeEnergy_summable u hE).comp_injective
-    (f := fun n : ℕ => 2*(n:ℤ)+1)
-    (by intro a b h; change 2*(a:ℤ)+1=2*(b:ℤ)+1 at h; omega)
-  simpa only [Function.comp_def,foldedModeEnergy_odd] using h
+  have hinj : Function.Injective (fun n : ℕ => 2*(n:ℤ)+1) := by
+    intro a b h
+    change 2*(a:ℤ)+1=2*(b:ℤ)+1 at h
+    omega
+  have h : Summable (fun n : ℕ => foldedModeEnergy u (2*(n:ℤ)+1)) :=
+    (foldedModeEnergy_summable u hE).comp_injective hinj
+  simpa only [foldedModeEnergy_odd] using h
 
 theorem foldedEvenEnergy_summable (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hE : circlePairEnergy (foldedCircle u)≠∞) :
@@ -225,8 +238,9 @@ theorem foldedRealSeries_sharp (u : BoundedContinuousFunction PC631UnitInterval 
       funext n
       change foldedRealCoeff u ((2*(n+1):ℕ):ℤ)*_ =0
       push_cast
-      rw [he (n+1) (by omega)]
-      ring
+      have hz := he (n+1) (by omega)
+      push_cast at hz
+      rw [hz,zero_mul]
     rw [hz,tsum_zero,add_zero]
     simp
   have hoddSum : (∑' n : ℕ,g ((2*n+1:ℕ):ℤ))=
