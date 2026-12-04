@@ -285,12 +285,15 @@ theorem foldedCircle_odd_endpoint_sum (u : BoundedContinuousFunction PC631UnitIn
   have hnatSplit : (∑' n : ℕ,D (n:ℤ)) =
       2*∑' n : ℕ,(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re := by
     rw [← tsum_even_add_odd heven hodd]
-    simp_rw [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat,Nat.cast_one]
-    have hzero : (fun n : ℕ => D (2*(n:ℤ)))=fun _ => (0:ℝ) :=
-      funext (oddEndpointDifference_even_nat u)
-    have hoddEq : (fun n : ℕ => D (2*(n:ℤ)+1)) =
-        fun n : ℕ => 2*(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re :=
-      funext (oddEndpointDifference_odd_nat u)
+    have hzero : (fun n : ℕ => D ((2*n:ℕ):ℤ))=fun _ => (0:ℝ) := by
+      funext n
+      push_cast
+      exact oddEndpointDifference_even_nat u n
+    have hoddEq : (fun n : ℕ => D ((2*n+1:ℕ):ℤ)) =
+        fun n : ℕ => 2*(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re := by
+      funext n
+      push_cast
+      exact oddEndpointDifference_odd_nat u n
     rw [hzero,hoddEq,tsum_zero,zero_add,tsum_mul_left]
   rw [hD.tsum_eq,hnatSplit] at hpair
   linarith
