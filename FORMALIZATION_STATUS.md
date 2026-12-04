@@ -325,3 +325,8 @@ Dirichlet Green entries. This transfers the small-frequency envelope
 to the discrete resolvent, rather than an independently defined kernel.
 CI remains pending. Matrix-resolvent identification, actual Gramian
 frequency representation, integration and lower bounds are still open.
+
+Runs 47294967334 and 47295212462 failed at a single numeral normalization
+(2^2=4) in MatchedRoot.lean. This revision fixes that mismatch. MatchedBond
+was blocked by the failed import, so it is not yet verified. The last
+full success remains run 47294049492 (167 theorems / 373 declarations).

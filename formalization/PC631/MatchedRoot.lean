@@ -205,7 +205,9 @@ theorem matchedBondPrefactor_norm_sq (w : ℝ) :
   have hz : Complex.normSq (matchedZ w) = w^2 := by
     simp [matchedZ, Complex.normSq_mul, Complex.normSq_ofReal, pow_two]
   have h2 : Complex.normSq (2+matchedZ w) = 4+w^2 := by
-    simpa [matchedZ] using Complex.normSq_add_mul_I 2 w
+    have h := Complex.normSq_add_mul_I 2 w
+    norm_num [matchedZ] at h ⊢
+    exact h
   rw [Complex.sq_norm, matchedBondPrefactor, Complex.normSq_div,
     Complex.normSq_neg, map_pow, hz, Complex.normSq_mul, Complex.normSq_mul,
     matchedA_normSq, h2]
