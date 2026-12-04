@@ -758,3 +758,10 @@ import PC631
 #print axioms PC631.network_endpoint_minimizer_harmonic
 #print axioms PC631.concreteGrid_minimizer_harmonic
 #print axioms PC631.canonicalPhysicalGridTemperature_harmonic
+#print axioms PC631.floorGridRow_integrable
+#print axioms PC631.physicalFullRowDensity_actual_L1_limit
+#print axioms PC631.physicalCanonicalMesh_tendsto
+#print axioms PC631.physicalTemperatureEnergyDensity_total_unconditional
+#print axioms PC631.physicalSourceDensity_not_ae_constant
+#print axioms PC631.canonicalPhysicalGridTemperature_uniform_limit
+#print axioms PC631.canonicalPhysicalFullRowDensity_limit

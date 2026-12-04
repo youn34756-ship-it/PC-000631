@@ -67,6 +67,31 @@ theorem conductanceCell_restricted_real_mass (N a : ℕ) (hN : 0<N) (ha : a<N) :
     ENNReal.toReal_ofReal (by positivity : 0≤1/(N:ℝ))]
 
 /-- One-dimensional floor integration with the exact mesh factor. -/
+theorem floorGridRow_integrable (N : ℕ) (A : ℕ → ℝ) (hN : 0<N) :
+    IntegrableOn (fun y => A (conductanceFloor N y)) (Ioo (0:ℝ) 1) := by
+  let μ : Measure ℝ := volume.restrict (Ioo (0:ℝ) 1)
+  let C : ℕ → ℝ → ℝ := fun b => (conductanceCell N b).indicator (fun _ => A b)
+  have hC (b : ℕ) : Integrable (C b) μ :=
+    (integrable_const _).indicator (conductanceCell_measurable N b)
+  have hAe : (fun y => A (conductanceFloor N y)) =ᵐ[μ]
+      (fun y => ∑ b ∈ Finset.range N,C b y) := by
+    filter_upwards [ae_restrict_mem measurableSet_Ioo] with y hy
+    let b := conductanceFloor N y
+    have hb : b∈Finset.range N :=
+      Finset.mem_range.mpr (conductanceFloor_lt_mesh N y hN hy.1.le hy.2)
+    have hmem : y∈conductanceCell N b :=
+      (conductanceFloor_mem_cell_iff N b y hN hy.1.le).1 rfl
+    rw [Finset.sum_eq_single b]
+    · exact (Set.indicator_of_mem hmem (fun _ => A b)).symm
+    · intro k hk hkb
+      apply Set.indicator_of_notMem
+      intro hyk
+      have he := (conductanceFloor_mem_cell_iff N k y hN hy.1.le).2 hyk
+      exact hkb he.symm
+    · intro h
+      exact (h hb).elim
+  exact (integrable_finsetSum (Finset.range N) (fun b _ => hC b)).congr hAe.symm
+
 theorem floorGridRow_integral (N : ℕ) (A : ℕ → ℝ) (hN : 0<N) :
     (∫ y in Ioo (0:ℝ) 1,A (conductanceFloor N y))=
       (1/(N:ℝ))*∑ b ∈ Finset.range N,A b := by

@@ -1,5 +1,6 @@
 import PC631.PhysicalCurrentLimit
 import PC631.SourceMarginalConvergence
+import PC631.ConcreteGridExistence
 
 /-!
 # Actual source marginal and its nonconstancy
@@ -121,6 +122,93 @@ theorem physicalInteriorRowDensity_actual_L1_limit
   simp_rw [physicalSourceDensity_eq_open]
   exact physicalInteriorRowDensity_L1_limit M F oddTemperature hpos hM hF
     physicalTemperatureEnergyDensity_measurable hi hmass
+
+
+/-- The omitted right-reservoir column carries vanishing mass, so the
+full physical source row has the same strong limit as its interior part. -/
+theorem physicalFullRowDensity_actual_L1_limit
+    (M : ℕ → ℕ) (F : ℕ → ℕ → ℝ)
+    (hpos : ∀ n,0<M n) (hM : Tendsto M atTop atTop)
+    (hleft : ∀ n,F n 0=1) (hright : ∀ n,F n (M n)=0)
+    (hmin : ∀ n (g : ℕ → ℝ),g 0=1 → g (M n)=0 →
+      concreteFullGridEnergy (M n) (F n)≤concreteFullGridEnergy (M n) g) :
+    Tendsto (fun n => ∫ x in Ioo (0:ℝ) 1,
+      |physicalFullRowDensity (M n) (F n) x-physicalSourceDensity x|)
+      atTop (𝓝 0) := by
+  let μ : Measure ℝ := volume.restrict (Ioo (0:ℝ) 1)
+  let A : ℕ → ℝ → ℝ := fun n => physicalFullRowDensity (M n) (F n)
+  let B : ℕ → ℝ → ℝ := fun n => physicalInteriorRowDensity (M n) (F n)
+  have hA (n : ℕ) : Integrable (A n) μ := by
+    unfold A physicalFullRowDensity
+    exact (floorGridRow_integrable (M n)
+      (fun a => ∑ b ∈ Finset.range (M n+1),concreteEdgeEnergy (M n) (F n) a b)
+      (hpos n)).const_mul ((M n:ℝ)*Real.sqrt (M n:ℝ))
+  have hB (n : ℕ) : Integrable (B n) μ := by
+    unfold B physicalInteriorRowDensity
+    exact (floorGridRow_integrable (M n)
+      (fun a => ∑ b ∈ Finset.range (M n),concreteEdgeEnergy (M n) (F n) a b)
+      (hpos n)).const_mul ((M n:ℝ)*Real.sqrt (M n:ℝ))
+  have hc : Integrable physicalSourceDensity μ :=
+    physicalSourceDensity_integrable_of_total
+      (physicalTemperatureEnergyDensity_total M F hpos hM hleft hright hmin)
+  have he : Tendsto (fun n => ∫ x,|A n x-B n x| ∂μ) atTop (𝓝 0) := by
+    apply Tendsto.congr' _ (physicalGridRightBath_limit M F hpos hM hleft hright hmin)
+    exact Eventually.of_forall (fun n =>
+      (physicalFullRowDensity_error_integral (M n) (F n) (hpos n)).symm)
+  have hi : Tendsto (fun n => ∫ x,|B n x-physicalSourceDensity x| ∂μ) atTop (𝓝 0) :=
+    physicalInteriorRowDensity_actual_L1_limit M F hpos hM hleft hright hmin
+  have hupper := he.add hi
+  rw [add_zero] at hupper
+  change Tendsto (fun n => ∫ x,|A n x-physicalSourceDensity x| ∂μ) atTop (𝓝 0)
+  apply squeeze_zero (fun n => integral_nonneg (fun x => abs_nonneg _)) _ hupper
+  intro n
+  have h1 : Integrable (fun x => |A n x-B n x|) μ := ((hA n).sub (hB n)).abs
+  have h2 : Integrable (fun x => |B n x-physicalSourceDensity x|) μ := ((hB n).sub hc).abs
+  have h3 : Integrable (fun x => |A n x-physicalSourceDensity x|) μ := ((hA n).sub hc).abs
+  calc
+    _ ≤ ∫ x,|A n x-B n x|+|B n x-physicalSourceDensity x| ∂μ :=
+      integral_mono_ae h3 (h1.add h2) (ae_of_all _ (fun x => abs_sub_le _ _ _))
+    _ = _ := integral_add h1 h2
+
+theorem physicalCanonicalMesh_tendsto :
+    Tendsto (fun n : ℕ => n+1) atTop atTop := by
+  apply tendsto_atTop_mono' atTop _ tendsto_id
+  exact Eventually.of_forall (fun n => Nat.le_succ n)
+
+/-- An unconditional continuum identity obtained using existence of
+the actual finite-grid minimizers rather than assuming a sequence. -/
+theorem physicalTemperatureEnergyDensity_total_unconditional :
+    (∫⁻ z, ENNReal.ofReal (physicalTemperatureEnergyDensity z) ∂rectangleMeasure 0 1 0 1)=
+      ENNReal.ofReal physicalSharpEnergy :=
+  physicalTemperatureEnergyDensity_total (fun n => n+1) canonicalPhysicalGridTemperature
+    (fun n => by omega) physicalCanonicalMesh_tendsto
+    (fun n => (canonicalPhysicalGridTemperature_spec n).1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.2.2)
+
+theorem physicalSourceDensity_not_ae_constant (k : ℝ) :
+    ¬ (∀ᵐ x ∂volume.restrict (Ioo (0:ℝ) 1),physicalSourceDensity x=k) :=
+  physicalSourceDensity_not_constant_of_total physicalTemperatureEnergyDensity_total_unconditional k
+
+theorem canonicalPhysicalGridTemperature_uniform_limit :
+    TendstoUniformly (fun n (x : PC631UnitInterval) =>
+      canonicalPhysicalGridTemperature n (conductanceFloor (n+1) x.val))
+      (fun x => oddTemperature x.val) atTop :=
+  concreteGrid_minimizer_temperature_limit (fun n => n+1) canonicalPhysicalGridTemperature
+    (fun n => by omega) physicalCanonicalMesh_tendsto
+    (fun n => (canonicalPhysicalGridTemperature_spec n).1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.2.2)
+
+theorem canonicalPhysicalFullRowDensity_limit :
+    Tendsto (fun n => ∫ x in Ioo (0:ℝ) 1,
+      |physicalFullRowDensity (n+1) (canonicalPhysicalGridTemperature n) x-physicalSourceDensity x|)
+      atTop (𝓝 0) :=
+  physicalFullRowDensity_actual_L1_limit (fun n => n+1) canonicalPhysicalGridTemperature
+    (fun n => by omega) physicalCanonicalMesh_tendsto
+    (fun n => (canonicalPhysicalGridTemperature_spec n).1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.1)
+    (fun n => (canonicalPhysicalGridTemperature_spec n).2.2.2)
 
 end
 end PC631
