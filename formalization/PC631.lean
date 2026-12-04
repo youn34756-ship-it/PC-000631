@@ -68,3 +68,4 @@ import PC631.PhysicalEnergyIntegral
 
 import PC631.ConcreteGridLiminf
 import PC631.ConcreteGridRecovery
+import PC631.ConcreteGridMinimizer

@@ -886,3 +886,9 @@ ConcreteGridLiminf.lean adds 8 theorem drafts for the exact physical floor energ
 ## Stage 61: global recovery for Lipschitz samples
 
 ConcreteGridRecovery.lean adds 17 theorem drafts: integrability of the inverse square-root diagonal singularity, the global physical floor-energy majorant, dominated convergence on the whole square, exact right-bath reindexing and its vanishing contribution, and full sampled Lipschitz recovery. Pending fresh CI. The density of Lipschitz profiles in the continuum form domain, minimizer convergence and the microscopic covariance bridge are not yet proved.
+
+## Stage 62: physical network minimizers and continuum comparison
+
+ConcreteGridMinimizer.lean adds 9 theorem drafts: finite network energy equality, minimization for solutions of the actual physical harmonic equation, an affine competitor giving uniform energy, and compactness with comparison against every Lipschitz competitor with matching endpoints. The spectral form identification, density extension, actual stationary covariance and unconditional original theorem remain outstanding. Pending fresh CI.
+
+Verified baseline: run 47359322147 passed stage 60 and audited 1289 declarations within the standard allowlist.

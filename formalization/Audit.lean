@@ -539,3 +539,12 @@ import PC631
 #print axioms PC631.concreteRightBathRemainder_le_reservoir
 #print axioms PC631.concreteSampledRightBathRemainder_tendsto_zero
 #print axioms PC631.concreteSampledFullGridEnergy_limit
+#print axioms PC631.pc631_sum_fin_eq_range
+#print axioms PC631.physicalGridConductance_symm
+#print axioms PC631.physicalGridConductance_nonneg
+#print axioms PC631.concreteFullGridEnergy_eq_networkEnergy
+#print axioms PC631.concretePhysicalHarmonic_minimizes
+#print axioms PC631.affineTemperature_lipschitz
+#print axioms PC631.concreteGrid_minimizer_uniform
+#print axioms PC631.unitIntervalProfileExtension_apply
+#print axioms PC631.concreteGrid_minimizer_subseq
