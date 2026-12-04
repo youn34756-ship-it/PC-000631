@@ -33,7 +33,9 @@ theorem dampedFlow_deriv (F : E →L[ℝ] E) (x : E) (t : ℝ) :
     HasDerivAt (dampedFlow F x) (F (dampedFlow F x t)) t := by
   have h := (hasDerivAt_exp_smul_const' F t).clm_apply
     (hasDerivAt_const t x)
-  simpa [dampedFlow] using h
+  change HasDerivAt (fun s : ℝ => NormedSpace.exp (s • F) x)
+    (F (NormedSpace.exp (t • F) x)) t
+  simpa using h
 
 /-- A dissipative trajectory cannot preserve a nonzero initial norm
 over a unit interval if two observations determine the state. -/
@@ -45,7 +47,7 @@ theorem dissipative_flow_strict (F : E →L[ℝ] E) (D : E →L[ℝ] V)
   let u := dampedFlow F x
   let e : ℝ → ℝ := fun t => ‖u t‖ ^ 2
   have h0 : u 0 = x := dampedFlow_zero F x
-  have he (t : ℝ) : HasDerivAt e (2 * ⟪u t, F (u t)⟫_ℝ) t :=
+  have he (t : ℝ) : HasDerivAt e (2 * inner ℝ (u t) (F (u t))) t :=
     (dampedFlow_deriv F x t).norm_sq
   have hanti : Antitone e := by
     apply antitone_of_hasDerivAt_nonpos he

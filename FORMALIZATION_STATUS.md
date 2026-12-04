@@ -152,3 +152,10 @@ concrete finite-chain coordinate statements, not a proof of the physical
 operator contraction until the Hilbert space, matrix blocks and a
 positive coercivity bound are connected to DampedContraction. Both new
 modules still await a successful build. No continuum limit is proved.
+
+Runs 47286074699 and 47286233595 failed in DampedContraction.lean
+because of unsupported inner-product notation and a function unfolding
+mismatch. ChainGeometry.lean compiled in run 47286233595 (six theorems),
+but the whole-project axiom audit did not run. This revision uses the
+explicit real inner product and exposes the exponential trajectory in
+the derivative proof. Further compilation is needed.
