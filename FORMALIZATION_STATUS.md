@@ -940,3 +940,7 @@ PhysicalTemperatureFullLimit.lean adds 4 theorem drafts generalizing compactness
 ## Stage 73: total energy and right-bath mass convergence
 
 PhysicalCurrentLimit.lean adds 10 theorem drafts to squeeze the actual rescaled energy between Fatou and the normalized finite cosine competitors, identify the limiting current as half the full directed energy, prove that the floor-cell energy retains the full limiting mass and the right-bath energy vanishes. Pending CI. These are prerequisites to the source marginal, not the stationary covariance theorem.
+
+## Stage 74: strong energy and source-row convergence
+
+SourceMarginalConvergence.lean adds 9 theorem drafts for nonnegative L1 convergence from a.e. convergence and total masses (Scheffe), exact physical row integration, the right bath contribution, L1 contraction of the marginal, and the interior source-row limit under the explicit total energy and integrability inputs. This module depends on the verified stage 60 grid machinery and can compile independently of the new spectral minimizer modules. Pending CI. The inputs must still be discharged using the physical current proof.

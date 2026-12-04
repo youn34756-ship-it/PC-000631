@@ -702,3 +702,12 @@ import PC631
 #print axioms PC631.physicalGridCurrent_limit
 #print axioms PC631.physicalFloorEnergy_integral_limit
 #print axioms PC631.physicalGridRightBath_limit
+#print axioms PC631.pc631_nonnegative_scheffe
+#print axioms PC631.conductanceCell_restricted_real_mass
+#print axioms PC631.floorGridRow_integral
+#print axioms PC631.actualFloorEnergy_marginal_eq
+#print axioms PC631.concreteEdgeEnergy_nonneg
+#print axioms PC631.physicalFullRowDensity_sub_interior
+#print axioms PC631.physicalFullRowDensity_error_integral
+#print axioms PC631.pc631_marginal_L1_contract
+#print axioms PC631.physicalInteriorRowDensity_L1_limit
