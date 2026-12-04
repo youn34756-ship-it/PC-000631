@@ -120,7 +120,7 @@ theorem matchedImageCoefficient_path_summable (b : ℝ)
   · apply h2'.congr
     intro k
     rw [matchedImageCoefficient_eq_pathTerm (2-b+2*(k:ℝ)) (by linarith [hb2])]
-    simp [matchedKernelPrefactor,imagePathTerm]
+    simp [matchedKernelPrefactor,imagePathTerm,div_eq_mul_inv]
 
 theorem matchedImageCoefficient_path_decomposition (b : ℝ)
     (hb0 : 0 < b) (hb2 : b < 2) :
@@ -144,7 +144,7 @@ theorem matchedImageCoefficient_path_decomposition (b : ℝ)
         fun k => matchedKernelPrefactor*imagePathTerm (2-b) k := by
       funext k
       rw [matchedImageCoefficient_eq_pathTerm (2-b+2*(k:ℝ)) (by linarith [hb2])]
-      simp [imagePathTerm]
+      simp [imagePathTerm,div_eq_mul_inv]
     rw [he, tsum_mul_left]
   rw [h1',h2']
   ring
