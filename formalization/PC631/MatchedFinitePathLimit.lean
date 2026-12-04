@@ -31,7 +31,7 @@ theorem scaledPathCross_diag (N L : ℕ) (s : ℝ) :
     simpa only [Complex.ofReal_pow] using Complex.mul_conj' z
   rw [mul_assoc,hz]
   change (p:ℂ)*((‖z‖^2:ℝ):ℂ) = ((p*‖z‖^2:ℝ):ℂ)
-  exact Complex.ofReal_mul p (‖z‖^2)
+  exact (Complex.ofReal_mul p (‖z‖^2)).symm
 
 theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
     (N : ℕ) (L : ι → ℕ) (s : ℝ) :
