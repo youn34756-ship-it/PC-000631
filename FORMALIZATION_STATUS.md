@@ -432,3 +432,16 @@ avoids incompatible independently supplied real and complex algebra
 structures, explicitly normalizes the time-one shift, uses the
 indicator integrability equivalence, and cancels the nonzero Wronskian
 factor directly. A full fresh build and audit remain necessary.
+
+## Stage 23: time-integrated positive channel Gramians
+
+IntegratedGramian.lean adds 13 theorem drafts. The actual two-sided
+flow integral solves its Lyapunov equation under one-step contraction.
+On a complex Hilbert space the rank-one channel sandwich gives the
+squared scalar response. The causal response's L2 integrability follows
+from the explicit decay bound, not an extra premise. Combined with the
+angular Parseval lemma, this yields the internal Gramian coefficient
+upper bound conditional on the concrete generator's strict contraction
+and its channel resolvent identification. These two physical premises,
+boundary bonds, lower bounds, and all macroscopic limits remain open.
+No claim of compilation or complete disproof is made pending CI.

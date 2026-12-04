@@ -245,3 +245,16 @@ import PC631
 #print axioms PC631.matchedMomentum_unique
 #print axioms PC631.matched_block_eliminate
 #print axioms PC631.matched_block_momentum_identification
+#print axioms PC631.gramianIntegrand_integrable
+#print axioms PC631.gramianIntegrand_tendsto_zero
+#print axioms PC631.integratedGramian_lyapunov
+#print axioms PC631.channelFunctional_apply
+#print axioms PC631.adjoint_timePropagator
+#print axioms PC631.adjoint_exp_contraction
+#print axioms PC631.channelGramian_lyapunov
+#print axioms PC631.rankOne_channel_square
+#print axioms PC631.channelGramian_quadratic
+#print axioms PC631.causalChannel_square_integrable
+#print axioms PC631.causalChannel_memLp_two
+#print axioms PC631.channelGramian_causal_energy
+#print axioms PC631.channelGramian_internal_upper
