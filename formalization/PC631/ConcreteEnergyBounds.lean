@@ -131,8 +131,14 @@ theorem concreteShortBondEnergy_small_fraction (N M : ℕ)
     rw [Real.sqrt_mul hδ]
   have hratio : Real.sqrt (M:ℝ)/Real.sqrt (N:ℝ) ≤ Real.sqrt δ :=
     (div_le_iff₀ hsN).2 (by rw [← hsprod]; exact hsM)
-  have hc : 0 ≤ 2*physicalConductanceUpperConstant*L^2 := by positivity
-  exact hbase.trans (mul_le_mul_of_nonneg_left hratio hc)
+  have hc : 0 ≤ 2*physicalConductanceUpperConstant*L^2 :=
+    mul_nonneg (mul_nonneg (by norm_num) physicalConductanceUpperConstant_nonneg)
+      (sq_nonneg L)
+  calc
+    _ ≤ 2*physicalConductanceUpperConstant*L^2*
+        (Real.sqrt (M:ℝ)/Real.sqrt (N:ℝ)) := by
+      simpa [div_eq_mul_inv, mul_assoc] using hbase
+    _ ≤ _ := mul_le_mul_of_nonneg_left hratio hc
 
 end
 end PC631
