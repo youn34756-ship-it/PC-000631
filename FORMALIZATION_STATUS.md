@@ -820,3 +820,12 @@ physical fractional energy and Cauchy--Schwarz for block means.
 This is a direct discrete alternative to the Sobolev interpolation
 route for compactness; the recursive oscillation estimate and
 compactness itself are not yet proved. Fresh CI required.
+
+## Stage 54: recursive discrete Morrey inequality
+
+DiscreteMorrey.lean adds 9 theorem drafts for balanced interval
+means, geometric quarter-power contraction, and strong induction down
+to singleton blocks. The resulting grid oscillation estimate is
+|f(a)-f(b)| <= 120 sqrt(E) sqrt(sqrt(b-a+1)), where E is the unscaled
+fractional grid energy. Fresh CI required. The rescaling, continuous
+interpolant equicontinuity and compactness are subsequent obligations.

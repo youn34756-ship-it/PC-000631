@@ -461,3 +461,12 @@ import PC631
 #print axioms PC631.blockPairSquares_le_fractional
 #print axioms PC631.finiteBlockMean_cross_square
 #print axioms PC631.finiteBlockMean_ordered_square_bound
+#print axioms PC631.fractionalBlockRadius_nonneg
+#print axioms PC631.fractionalBlockRadius_sq
+#print axioms PC631.fractionalBlockRadius_shrink
+#print axioms PC631.finiteBlockMean_balanced_difference
+#print axioms PC631.finiteBlockMean_union
+#print axioms PC631.finiteBlockMean_left_to_union
+#print axioms PC631.finiteBlockMean_right_to_union
+#print axioms PC631.finiteBlockMean_interval_point_bound
+#print axioms PC631.fractionalGrid_pointwise_morrey
