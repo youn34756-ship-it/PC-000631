@@ -65,3 +65,6 @@ import PC631
 #print axioms PC631.gramian_reciprocity
 #print axioms PC631.gramian_scalar_mean
 #print axioms PC631.gramian_source_marginal_from_lyapunov
+#print axioms PC631.lyapunov_homogeneous_flow
+#print axioms PC631.lyapunov_injective_of_exp_contraction
+#print axioms PC631.lyapunov_exists_unique_of_exp_contraction

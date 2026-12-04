@@ -115,3 +115,13 @@ Run 47284952315 failed at channelResidual_expand: additive normalization
 alone did not distribute a nested scalar multiplication. This revision
 uses module normalization and explicitly groups factors in the reversal
 identity. Both changes require a fresh successful build.
+
+## Stage 8: Lyapunov uniqueness and existence from strict contraction
+
+LyapunovStability.lean adds 3 theorem drafts using the derivative
+of the Banach-algebra exponential, constancy under the homogeneous flow,
+a strict contraction norm estimate, and finite-dimensional linear
+surjectivity. This reduces existence and uniqueness of the finite
+Lyapunov equations to the physical strict-contraction estimate; it does
+not prove that estimate for the actual chain, positivity of Gramians,
+or any thermodynamic limit. The new source still requires compilation.

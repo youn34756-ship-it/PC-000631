@@ -7,3 +7,4 @@ import PC631.PhysicalCentering
 import PC631.InvariantGenerator
 import PC631.GramianMarginal
 import PC631.GramianIdentities
+import PC631.LyapunovStability
