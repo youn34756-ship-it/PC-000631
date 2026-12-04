@@ -513,3 +513,19 @@ zero momentum at zero frequency from injectivity of C. This removes
 an independent block-equation premise once CI succeeds. Concrete
 Laplacian identification and transfer to the normalized bond vectors
 remain separate. The full conjecture is not formally disproved.
+
+Run 59 successfully compiled ConcreteChain and MatchedBlockResponse;
+ConcreteLaplacian alone failed on endpoint simplification and Fin
+index equality. Commit 2ca3f01 repairs those two goals. The full
+namespace axiom audit has not yet run successfully for these modules.
+
+## Stage 28: physical site-to-site momentum transfer
+
+ConcreteMomentumResponse.lean adds three theorem drafts, deriving the
+scalar recurrence from the actual causal block inverse, invoking
+Dirichlet uniqueness, and identifying the physical site channel
+functional with the explicit Green function at all frequencies,
+including zero. It assumes no independent transfer identity. The
+normalized bond-channel identification and conductance bounds remain
+next. Fresh build and audit are required; the original conjecture
+is still not formally disproved.

@@ -289,3 +289,6 @@ import PC631
 #print axioms PC631.matchedBlockResponse_equations
 #print axioms PC631.matchedBlockResponse_momentum
 #print axioms PC631.matchedBlockResponse_momentum_zero
+#print axioms PC631.concreteMomentumResponse_recurrence
+#print axioms PC631.concreteMomentumResponse_eq_green
+#print axioms PC631.concreteSite_transfer
