@@ -42,7 +42,7 @@ theorem normalizedDifference_transfer (a b c d : E) (U : E →L[ℂ] E) :
     have ht : star s = s := by simp [s]
     rw [ht, ← pow_two]
     dsimp only [s]
-    exact_mod_cast hsq
+    rw [← Complex.ofReal_pow, hsq] <;> norm_num
   simp only [normalizedDifference, channelFunctional_apply, map_smul, map_sub,
     inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right]
   change s * (star s * (inner ℂ a (U c) - inner ℂ b (U c)) -
