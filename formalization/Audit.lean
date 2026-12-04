@@ -112,3 +112,5 @@ import PC631
 #print axioms PC631.imageKernel_nonneg
 #print axioms PC631.imageKernel_direct_lower
 #print axioms PC631.explicit_source_not_ae_constant
+#print axioms PC631.explicit_source_boundary_lower
+#print axioms PC631.explicit_source_not_ae_positive_constant

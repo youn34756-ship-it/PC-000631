@@ -73,7 +73,7 @@ theorem source_density_boundary_lower_wide (t : ℝ → ℝ) (B : ℝ → ℝ �
       gcongr
     have hT3 : a^2*x ≤ (t x - t y)^2 := by
       calc
-        _ = (a*Real.sqrt x)^2 := by rw [mul_pow, hsx]; ring
+        _ = (a*Real.sqrt x)^2 := by rw [mul_pow, hsx]
         _ ≤ _ := hT2
     change K ≤ B x y * (t x - t y)^2
     calc
@@ -149,21 +149,18 @@ theorem imageKernel_direct_lower (b x y : ℝ) (hb : 0 ≤ b) (hxy : x < y) :
   rw [he] at h
   exact (div_le_iff₀ hd).mp h
 
-/-- Nonconstancy for the explicit odd cosine temperature and two-image
-fractional kernel, conditional only on source-integrand integrability.
-This does not identify the actual microscopic limiting source. -/
-theorem explicit_source_not_ae_constant (b : ℝ) (hb : 0 < b)
-    (hi : ∀ x ∈ Ioo (0 : ℝ) 1,
-      IntegrableOn (fun y => imageKernel b x y *
-        (oddTemperature x - oddTemperature y)^2) (Icc (0 : ℝ) 1)) :
-    ∀ k : ℝ, ¬ (∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),
-      sourceDensity oddTemperature (imageKernel b) x = k) := by
+/-- The quantitative bound for the explicit source on the boundary
+strip, needing integrability only at the particular evaluation point. -/
+theorem explicit_source_boundary_lower (b x : ℝ) (hb : 0 < b)
+    (hx : x ∈ Ioo (0 : ℝ) (1/12/65537))
+    (hi : IntegrableOn (fun y => imageKernel b x y *
+      (oddTemperature x - oddTemperature y)^2) (Icc (0 : ℝ) 1)) :
+    (b*(1/(16*oddWeightSum))^2/1099511627776)/Real.sqrt x ≤
+      sourceDensity oddTemperature (imageKernel b) x := by
   let a : ℝ := 1/(16*oddWeightSum)
   let δ : ℝ := 1/12
-  let η : ℝ := δ/65537
   have hS := oddWeightSum_pos
   have ha : 0 < a := by dsimp [a]; positivity
-  have hη : 0 < η := by norm_num [η, δ]
   have ht (z : ℝ) (hz : z ∈ Ioo (0 : ℝ) δ) :
       a*Real.sqrt z ≤ 1-oddTemperature z ∧
       1-oddTemperature z ≤ 128*a*Real.sqrt z := by
@@ -171,28 +168,78 @@ theorem explicit_source_not_ae_constant (b : ℝ) (hb : 0 < b)
     have he : 128*a = 8/oddWeightSum := by dsimp [a]; ring
     rw [he]
     exact h
-  apply inverse_sqrt_lower_not_ae_const
-    (sourceDensity oddTemperature (imageKernel b))
-    (b*a^2/1099511627776) η (by positivity) hη
-  intro x hx
   have hsmall : 65537*x < δ := by
     have hh : x < δ/65537 := hx.2
-    linarith
+    have h := (lt_div_iff₀ (by norm_num : (0 : ℝ) < 65537)).mp hh
+    simpa only [mul_comm] using h
   have h1x : 65537*x < 1 := by dsimp [δ] at hsmall; linarith
-  have hxI : x ∈ Ioo (0 : ℝ) 1 := ⟨hx.1, by linarith [hx.1]⟩
   have hK (y : ℝ) (hy : y ∈ Icc (65536*x) (65537*x)) :
       b ≤ imageKernel b x y * ((y-x)^2 * Real.sqrt (y-x)) := by
     have hxy : x < y := by linarith [hx.1, hy.1]
     have hh := imageKernel_direct_lower b x y hb.le hxy
     rw [fractional_distance_power (y-x) (sub_pos.mpr hxy)] at hh
     exact hh
+  change (b*a^2/1099511627776)/Real.sqrt x ≤ _
   calc
     (b*a^2/1099511627776)/Real.sqrt x =
         b*a^2/(1099511627776*Real.sqrt x) := by ring
     _ ≤ _ := source_density_boundary_lower_wide oddTemperature (imageKernel b)
       a b δ x ha hb hx.1 hsmall h1x ht hK
-      (fun y _ => mul_nonneg (imageKernel_nonneg b x y hb.le) (sq_nonneg _))
-      (hi x hxI)
+      (fun y _ => mul_nonneg (imageKernel_nonneg b x y hb.le) (sq_nonneg _)) hi
+
+/-- Nonconstancy for the explicit odd cosine temperature and two-image
+fractional kernel, assuming source-integrand integrability. -/
+theorem explicit_source_not_ae_constant (b : ℝ) (hb : 0 < b)
+    (hi : ∀ x ∈ Ioo (0 : ℝ) 1,
+      IntegrableOn (fun y => imageKernel b x y *
+        (oddTemperature x - oddTemperature y)^2) (Icc (0 : ℝ) 1)) :
+    ∀ k : ℝ, ¬ (∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),
+      sourceDensity oddTemperature (imageKernel b) x = k) := by
+  have hS := oddWeightSum_pos
+  apply inverse_sqrt_lower_not_ae_const
+    (sourceDensity oddTemperature (imageKernel b))
+    (b*(1/(16*oddWeightSum))^2/1099511627776) (1/12/65537)
+    (by positivity) (by norm_num)
+  intro x hx
+  have hxi : x ∈ Ioo (0 : ℝ) 1 := ⟨hx.1, hx.2.trans (by norm_num)⟩
+  exact explicit_source_boundary_lower b x hb hx (hi x hxi)
+
+/-- The positive-constant obstruction, which is all the original
+conjecture's positive amplitude requires, has NO integrability premise.
+A nonzero Bochner integral already entails integrability at that point.
+No claim is made here that every point's integrand is integrable. -/
+theorem explicit_source_not_ae_positive_constant (b k : ℝ)
+    (hb : 0 < b) (hk : 0 < k) :
+    ¬ (∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),
+      sourceDensity oddTemperature (imageKernel b) x = k) := by
+  classical
+  intro hae
+  have hS := oddWeightSum_pos
+  let c : ℝ := b*(1/(16*oddWeightSum))^2/1099511627776
+  have hc : 0 < c := by dsimp [c]; positivity
+  let δ : ℝ := 1/12/65537
+  have hδ : 0 < δ := by norm_num [δ]
+  let e : ℝ → ℝ := fun x =>
+    if IntegrableOn (fun y => imageKernel b x y *
+      (oddTemperature x - oddTemperature y)^2) (Icc (0 : ℝ) 1)
+    then sourceDensity oddTemperature (imageKernel b) x
+    else c / Real.sqrt x
+  have hbound : ∀ x ∈ Ioo (0 : ℝ) δ, c / Real.sqrt x ≤ e x := by
+    intro x hx
+    dsimp [e]
+    split_ifs with hi
+    · exact explicit_source_boundary_lower b x hb hx hi
+    · exact le_rfl
+  apply inverse_sqrt_lower_not_ae_const e c δ hc hδ hbound k
+  filter_upwards [hae] with x h
+  have hi : IntegrableOn (fun y => imageKernel b x y *
+      (oddTemperature x - oddTemperature y)^2) (Icc (0 : ℝ) 1) := by
+    by_contra hn
+    have hz : sourceDensity oddTemperature (imageKernel b) x = 0 := by
+      unfold sourceDensity
+      exact integral_undef hn
+    exact (ne_of_gt hk) (h.symm.trans hz)
+  simpa only [e, if_pos hi] using h
 
 end
 end PC631

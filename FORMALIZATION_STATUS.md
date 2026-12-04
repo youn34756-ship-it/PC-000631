@@ -209,3 +209,15 @@ Run 47287943758 reached OddTemperature elaboration and reported three
 errors in arithmetic normalization, p-series integrand nonnegativity,
 and matching the negative fractional exponent. This revision addresses
 all three. The wide-band source connection still needs its own CI.
+
+## Stage 14: removing the independent integrability premise from the positive obstruction
+
+Run 47288243925 compiled OddTemperature.lean (18 theorem drafts) but
+failed at two elaboration details in ExplicitSource.lean. The current
+revision factors out the pointwise explicit boundary estimate and
+uses the fact that a nonzero Bochner integral implies integrability.
+Thus explicit_source_not_ae_positive_constant excludes every positive
+constant without assuming integrability as an independent premise.
+This does not prove integrability everywhere: that is still needed
+for the heat-kernel and covariance-limit analysis. The full original
+negation remains unproved. This revision needs fresh CI.
