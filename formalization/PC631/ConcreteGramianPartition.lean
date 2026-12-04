@@ -109,6 +109,7 @@ theorem concreteWeightedProjector_inner (n : ℕ) (a : Fin (n+2))
   let s : ℂ := (((Real.sqrt 2)⁻¹:ℝ):ℂ)
   let p : ℂ := (chainIncidence (n+1) (WithLp.ofLp x).2).val a
   let q : ℂ := (chainIncidence (n+1) (WithLp.ofLp y).2).val a
+  rw [RCLike.inner_apply']
   change 2*(star (s*p)*(s*q))=star p*q
   have hs : star s=s := by simp [s]
   have hsq : s*s=(1:ℂ)/2 := by
@@ -145,56 +146,99 @@ theorem concreteGenerator_adjoint_sum (n : ℕ) :
     matchedBlockGenerator_fst,matchedBlockGenerator_snd,inner_sub_left,
     inner_sub_right,inner_neg_left,inner_neg_right]
   simp only [ContinuousLinearMap.adjoint_inner_left,ContinuousLinearMap.adjoint_inner_right]
-  change _ = (-2:ℂ)*_
-  ring
+  rw [Algebra.smul_def]
+  norm_num <;> ring
+
+section AbstractGramian
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+  [CompleteSpace E] [Nontrivial E]
+
+theorem pc631_weighted_channel_lyapunov (F : E →L[ℂ] E) (u : E) (c : ℝ)
+    (hc : ‖exp F‖<1) :
+    F*channelGramian F u c+channelGramian F u c*star F =
+      (-2:ℝ) • (c • rankOne ℂ u u) := by
+  rw [channelGramian_lyapunov F u c hc,smul_smul]
+
+theorem pc631_star_channel_lyapunov (F : E →L[ℂ] E) (u : E) (c : ℝ)
+    (hc : ‖exp F‖<1) :
+    star F*channelGramian (star F) u c+channelGramian (star F) u c*F =
+      (-2:ℝ) • (c • rankOne ℂ u u) := by
+  simpa only [star_star] using
+    pc631_weighted_channel_lyapunov (star F) u c (adjoint_exp_contraction F hc)
+
+theorem pc631_channel_lyapunov_injective (F : E →L[ℂ] E) (hc : ‖exp F‖<1) :
+    Function.Injective (fun H : E →L[ℂ] E => F*H+H*star F) := by
+  apply lyapunov_injective_of_exp_contraction F (star F) 1
+  simp only [one_smul,← star_exp,norm_star]
+  exact (mul_le_mul_of_nonneg_left hc.le (norm_nonneg _)).trans_lt (by simpa only [mul_one] using hc)
+
+theorem pc631_star_lyapunov_injective (F : E →L[ℂ] E) (hc : ‖exp F‖<1) :
+    Function.Injective (fun H : E →L[ℂ] E => star F*H+H*F) := by
+  simpa only [star_star] using
+    pc631_channel_lyapunov_injective (star F) (adjoint_exp_contraction F hc)
+
+theorem pc631_channel_partition {ι : Type*} [Fintype ι]
+    (F : E →L[ℂ] E) (u : ι → E) (c : ι → ℝ)
+    (hc : ‖exp F‖<1)
+    (hF : F+star F=(-2:ℝ) • (∑ a, c a • rankOne ℂ (u a) (u a))) :
+    (∑ a, channelGramian F (u a) (c a))=1 :=
+  gramian_partition (fun a => c a • rankOne ℂ (u a) (u a))
+    (fun a => channelGramian F (u a) (c a)) F (star F)
+    (fun a => pc631_weighted_channel_lyapunov F (u a) (c a) hc) hF
+    (pc631_channel_lyapunov_injective F hc)
+
+theorem pc631_star_channel_partition {ι : Type*} [Fintype ι]
+    (F : E →L[ℂ] E) (u : ι → E) (c : ι → ℝ)
+    (hc : ‖exp F‖<1)
+    (hF : F+star F=(-2:ℝ) • (∑ a, c a • rankOne ℂ (u a) (u a))) :
+    (∑ a, channelGramian (star F) (u a) (c a))=1 := by
+  apply pc631_channel_partition (star F) u c (adjoint_exp_contraction F hc)
+  rw [star_star,add_comm]
+  exact hF
+
+end AbstractGramian
 
 theorem concreteForwardGramian_lyapunov (n : ℕ) (a : Fin (n+2)) :
     concreteMatchedGenerator (n+1)*concreteForwardGramian n a+
       concreteForwardGramian n a*star (concreteMatchedGenerator (n+1))=
-      (-2:ℝ) • concreteWeightedProjector n a := by
-  unfold concreteForwardGramian concreteWeightedProjector
-  rw [channelGramian_lyapunov _ _ _ (concreteMatchedGenerator_exp_contraction (n+1)),smul_smul]
+      (-2:ℝ) • concreteWeightedProjector n a :=
+  pc631_weighted_channel_lyapunov (concreteMatchedGenerator (n+1))
+    (chainPhysicalChannel n a.val) (chainPhysicalWeight n a.val)
+    (concreteMatchedGenerator_exp_contraction (n+1))
 
 theorem concreteAdjointGramian_lyapunov (n : ℕ) (a : Fin (n+2)) :
     star (concreteMatchedGenerator (n+1))*concreteAdjointGramian n a+
       concreteAdjointGramian n a*concreteMatchedGenerator (n+1)=
-      (-2:ℝ) • concreteWeightedProjector n a := by
-  unfold concreteAdjointGramian concreteWeightedProjector
-  have h := channelGramian_lyapunov (star (concreteMatchedGenerator (n+1)))
+      (-2:ℝ) • concreteWeightedProjector n a :=
+  pc631_star_channel_lyapunov (concreteMatchedGenerator (n+1))
     (chainPhysicalChannel n a.val) (chainPhysicalWeight n a.val)
-    (adjoint_exp_contraction _ (concreteMatchedGenerator_exp_contraction (n+1)))
-  simpa only [star_star,smul_smul] using h
+    (concreteMatchedGenerator_exp_contraction (n+1))
 
 theorem concreteLyapunov_injective (n : ℕ) :
     Function.Injective (fun H : ConcreteChannelOperator n =>
-      concreteMatchedGenerator (n+1)*H+H*star (concreteMatchedGenerator (n+1))) := by
-  apply lyapunov_injective_of_exp_contraction _ _ 1
-  simp only [one_smul,← star_exp,norm_star]
-  have h := concreteMatchedGenerator_exp_contraction (n+1)
-  exact (mul_le_mul_of_nonneg_left h.le (norm_nonneg _)).trans_lt (by simpa only [mul_one] using h)
+      concreteMatchedGenerator (n+1)*H+H*star (concreteMatchedGenerator (n+1))) :=
+  pc631_channel_lyapunov_injective (concreteMatchedGenerator (n+1))
+    (concreteMatchedGenerator_exp_contraction (n+1))
 
 theorem concreteAdjointLyapunov_injective (n : ℕ) :
     Function.Injective (fun H : ConcreteChannelOperator n =>
-      star (concreteMatchedGenerator (n+1))*H+H*concreteMatchedGenerator (n+1)) := by
-  apply lyapunov_injective_of_exp_contraction _ _ 1
-  simp only [one_smul,← star_exp,norm_star]
-  have h := concreteMatchedGenerator_exp_contraction (n+1)
-  exact (mul_le_mul_of_nonneg_left h.le (norm_nonneg _)).trans_lt (by simpa only [mul_one] using h)
+      star (concreteMatchedGenerator (n+1))*H+H*concreteMatchedGenerator (n+1)) :=
+  pc631_star_lyapunov_injective (concreteMatchedGenerator (n+1))
+    (concreteMatchedGenerator_exp_contraction (n+1))
 
 theorem concreteForwardGramian_partition (n : ℕ) :
     (∑ a : Fin (n+2),concreteForwardGramian n a)=1 :=
-  gramian_partition (concreteWeightedProjector n) (concreteForwardGramian n)
-    (concreteMatchedGenerator (n+1)) (star (concreteMatchedGenerator (n+1)))
-    (concreteForwardGramian_lyapunov n) (concreteGenerator_adjoint_sum n)
-    (concreteLyapunov_injective n)
+  pc631_channel_partition (concreteMatchedGenerator (n+1))
+    (fun a : Fin (n+2) => chainPhysicalChannel n a.val)
+    (fun a => chainPhysicalWeight n a.val)
+    (concreteMatchedGenerator_exp_contraction (n+1)) (concreteGenerator_adjoint_sum n)
 
 theorem concreteAdjointGramian_partition (n : ℕ) :
-    (∑ a : Fin (n+2),concreteAdjointGramian n a)=1 := by
-  apply gramian_partition (concreteWeightedProjector n) (concreteAdjointGramian n)
-    (star (concreteMatchedGenerator (n+1))) (concreteMatchedGenerator (n+1))
-    (concreteAdjointGramian_lyapunov n) _ (concreteAdjointLyapunov_injective n)
-  rw [add_comm (star (concreteMatchedGenerator (n+1))) (concreteMatchedGenerator (n+1))]
-  exact concreteGenerator_adjoint_sum n
+    (∑ a : Fin (n+2),concreteAdjointGramian n a)=1 :=
+  pc631_star_channel_partition (concreteMatchedGenerator (n+1))
+    (fun a : Fin (n+2) => chainPhysicalChannel n a.val)
+    (fun a => chainPhysicalWeight n a.val)
+    (concreteMatchedGenerator_exp_contraction (n+1)) (concreteGenerator_adjoint_sum n)
 
 end
 end PC631

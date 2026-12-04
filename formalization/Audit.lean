@@ -747,3 +747,9 @@ import PC631
 #print axioms PC631.concreteAdjointLyapunov_injective
 #print axioms PC631.concreteForwardGramian_partition
 #print axioms PC631.concreteAdjointGramian_partition
+#print axioms PC631.pc631_weighted_channel_lyapunov
+#print axioms PC631.pc631_star_channel_lyapunov
+#print axioms PC631.pc631_channel_lyapunov_injective
+#print axioms PC631.pc631_star_lyapunov_injective
+#print axioms PC631.pc631_channel_partition
+#print axioms PC631.pc631_star_channel_partition

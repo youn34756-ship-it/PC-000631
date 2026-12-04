@@ -84,7 +84,6 @@ theorem partialTemperature_integral_le_intervalEnergy (N : ℕ) (hN : 0<N) :
     change unitIntervalProfileExtension (partialTemperatureProfile N hN) z.2 =
       oddPartialTemperature N z.2 at hY
     rw [hX,hY]
-    rfl
   change ENNReal.ofReal (∫ z,F z ∂μ) ≤ _
   rw [← he]
   by_cases hI : Integrable F μ
@@ -139,7 +138,7 @@ theorem physicalVariationalCluster_temperature
   rw [ENNReal.toReal_ofReal (mul_nonneg physicalSpectralScale_pos.le hnonneg),
     ENNReal.toReal_ofReal hright] at hreal
   have hsharp : foldedSpectralEnergy u≤1/(8*oddWeightSum) :=
-    (mul_le_mul_left physicalSpectralScale_pos).mp hreal
+    (mul_le_mul_left₀ physicalSpectralScale_pos).mp hreal
   exact foldedSpectralEnergy_sharp_temperature u hE h0 h1 hsharp
 
 /-- There exists a subsequence of the genuine finite-grid minimizers
