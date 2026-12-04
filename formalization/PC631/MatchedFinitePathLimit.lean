@@ -29,7 +29,8 @@ theorem scaledPathCross_diag (N L : ℕ) (s : ℝ) :
   have hz : z*star z = ((‖z‖^2:ℝ):ℂ) := by
     change z*(starRingEnd ℂ) z = _
     simpa only [Complex.ofReal_pow] using Complex.mul_conj' z
-  rw [mul_assoc,hz,Complex.ofReal_mul]
+  rw [mul_assoc,hz]
+  exact (Complex.ofReal_mul p (‖z‖^2)).symm
 
 theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
     (N : ℕ) (L : ι → ℕ) (s : ℝ) :
@@ -45,6 +46,7 @@ theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
   rw [Complex.ofReal_mul,hz]
   change (p:ℂ)*((∑ i, z i)*(starRingEnd ℂ) (∑ j, z j)) = _
   simp only [map_sum, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+  rw [Finset.sum_comm]
 
 theorem scaledPathCross_integrable (N L M : ℕ) (δ : ℝ)
     (hN : 0 < N) (hδ : 0 < δ)
@@ -67,18 +69,21 @@ theorem scaledFinitePathDensity_integral_eq_cross {ι : Type*} [Fintype ι]
     (hN : 0 < N) (hδ : 0 < δ) (hL : ∀ i, δ*(N:ℝ) ≤ (L i:ℝ)) :
     ((∫ s : ℝ, scaledFinitePathDensity N L s : ℝ):ℂ) =
       ∑ i, ∑ j, ∫ s : ℝ, scaledPathCross N (L i) (L j) s := by
-  rw [← integral_ofReal]
-  simp_rw [scaledFinitePathDensity_eq_cross]
-  rw [integral_finsetSum]
-  · apply Finset.sum_congr rfl
-    intro i hi
-    rw [integral_finsetSum]
-    intro j hj
-    exact scaledPathCross_integrable N (L i) (L j) δ hN hδ (hL i) (hL j)
-  · intro i hi
-    apply integrable_finsetSum
-    intro j hj
-    exact scaledPathCross_integrable N (L i) (L j) δ hN hδ (hL i) (hL j)
+  calc
+    _ = ∫ s : ℝ, (scaledFinitePathDensity N L s:ℂ) :=
+      (integral_ofReal (f := scaledFinitePathDensity N L)).symm
+    _ = _ := by
+      simp_rw [scaledFinitePathDensity_eq_cross]
+      rw [integral_finsetSum]
+      · apply Finset.sum_congr rfl
+        intro i hi
+        rw [integral_finsetSum]
+        intro j hj
+        exact scaledPathCross_integrable N (L i) (L j) δ hN hδ (hL i) (hL j)
+      · intro i hi
+        apply integrable_finsetSum
+        intro j hj
+        exact scaledPathCross_integrable N (L i) (L j) δ hN hδ (hL i) (hL j)
 
 def matchedImageCoefficient (b : ℝ) : ℝ :=
   3/(16*Real.sqrt Real.pi*b^2*Real.sqrt b)
