@@ -79,7 +79,7 @@ theorem fractionalModeDensity_one_pos_integrable :
     apply Integrable.mono' hf (fractionalModeDensity_measurable 1).aestronglyMeasurable
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
     rw [Real.norm_eq_abs,abs_of_nonneg (fractionalModeDensity_nonneg 1 t)]
-    exact fractionalModeDensity_far_upper t (by linarith)
+    exact fractionalModeDensity_far_upper t (lt_trans (by norm_num : (0:ℝ)<1) ht)
   have hc : IntegrableOn (fractionalModeDensity 1) (Ioc (0:ℝ) 1) :=
     (integrableOn_Ioc_iff_integrableOn_Ioo).2 hn'
   have hu : Ioc (0:ℝ) 1 ∪ Ioi 1 = Ioi 0 := by
@@ -153,7 +153,11 @@ theorem fractionalModeDensity_integrable (q : ℝ) :
     Integrable (fractionalModeDensity q) := by
   by_cases hq : q=0
   · subst q
-    simp [fractionalModeDensity,integrable_zero]
+    have he : fractionalModeDensity 0 = (fun _ : ℝ => (0:ℝ)) := by
+      funext t
+      simp [fractionalModeDensity]
+    rw [he]
+    exact integrable_zero _ _ _
   · have h := (fractionalModeDensity_one_integrable.comp_mul_left' hq).const_mul
       (|q|^(5/2:ℝ))
     convert h using 1
