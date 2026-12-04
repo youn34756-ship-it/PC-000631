@@ -296,3 +296,16 @@ import PC631
 #print axioms PC631.concreteBond_transfer
 #print axioms PC631.concreteBond_gramian_upper
 #print axioms PC631.concreteInternalConductance_upper
+#print axioms PC631.matchedMomentumTransfer_symm
+#print axioms PC631.chainPaddedSite_left
+#print axioms PC631.chainPaddedSite_right
+#print axioms PC631.chainPaddedSite_interior
+#print axioms PC631.concretePaddedSite_transfer
+#print axioms PC631.concretePaddedBond_transfer
+#print axioms PC631.concretePaddedConductance_upper
+#print axioms PC631.chainPaddedBond_eq_scaled
+#print axioms PC631.chainChannelScale_sq
+#print axioms PC631.channelFunctional_scaled_norm_sq
+#print axioms PC631.channelGramian_weight_rescale
+#print axioms PC631.concretePhysicalConductance_eq_padded
+#print axioms PC631.concretePhysicalConductance_upper

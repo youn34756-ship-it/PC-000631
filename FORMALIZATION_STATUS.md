@@ -547,3 +547,18 @@ It covers only distinct internal/internal pairs and the upper bound,
 not bath edges, the lower estimate, the continuum network convergence,
 or the covariance limit. The full conjecture is not yet formally
 resolved.
+
+Run 62 succeeded with 292 theorem prints and 747 audited declarations.
+Run 63 failed only in normalization of the complex scalar in the
+internal bond transfer; commit aeba384 repairs those goals.
+
+## Stage 30: all-channel upper estimate, including reservoir edges
+
+ConcreteBoundaryConductance.lean adds 13 theorem drafts.
+Zero-padded momentum sites extend the exact Green formula to the
+endpoints. Every bath or internal channel is represented by the same
+normalized adjacent difference with uniform weight two. The rescaling
+identity checks that the bath weight one is exactly recovered, so the
+upper estimate applies to actual weighted physical channels. Fresh CI
+is required. Lower bounds, continuum conductance convergence and
+stochastic covariance limits remain outstanding.
