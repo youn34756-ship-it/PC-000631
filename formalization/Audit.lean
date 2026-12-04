@@ -155,3 +155,15 @@ import PC631
 #print axioms PC631.fractional_edge_energy_le
 #print axioms PC631.shortBondEnergy_bound
 #print axioms PC631.boundaryBondEnergy_bound
+#print axioms PC631.leftMode_zero
+#print axioms PC631.rightMode_end
+#print axioms PC631.leftMode_recurrence
+#print axioms PC631.rightMode_recurrence
+#print axioms PC631.modeWronskian_identity
+#print axioms PC631.scalarGreen_of_le
+#print axioms PC631.scalarGreen_of_ge
+#print axioms PC631.scalarGreen_left_boundary
+#print axioms PC631.scalarGreen_right_boundary
+#print axioms PC631.scalarGreen_recurrence
+#print axioms PC631.momentumTransfer_recurrence
+#print axioms PC631.scalarGreen_image_factor

@@ -291,3 +291,15 @@ and PoissonLift failed at a sum distribution, dot-product symmetry,
 scalar regrouping, and a redundant simp. This revision corrects those
 reported issues with explicit sum normalization. The 138-theorem baseline
 is still the most recent confirmed full audit.
+
+## Stage 18: exact scalar Dirichlet resolvent
+
+DirichletResolvent.lean adds 12 theorem drafts: homogeneous
+left/right modes, constant discrete Wronskian, Dirichlet boundary
+conditions, unit jump at the source, forced physical scalar recurrence
+with characteristic equation, and the factorization into image paths.
+The argument uses integer indices and applies over any field, including
+complex frequency. It does not yet prove uniqueness of the physical
+matrix resolvent or its representation of the actual Gramians, the
+frequency branch estimates, Parseval, the d^(-5/2) conductance bounds,
+or the continuum limit. Compilation and axiom audit are pending.
