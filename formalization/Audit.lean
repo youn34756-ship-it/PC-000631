@@ -765,3 +765,15 @@ import PC631
 #print axioms PC631.physicalSourceDensity_not_ae_constant
 #print axioms PC631.canonicalPhysicalGridTemperature_uniform_limit
 #print axioms PC631.canonicalPhysicalFullRowDensity_limit
+#print axioms PC631.pc631_normalizedDifference_self
+#print axioms PC631.pc631_channelFunctional_sum_re
+#print axioms PC631.pc631_channelFunctional_weighted_re
+#print axioms PC631.pc631_weighted_gramians_lyapunov
+#print axioms PC631.concreteSite_inner_site
+#print axioms PC631.chainPhysicalChannel_self_inner
+#print axioms PC631.chainPhysicalWeight_pos
+#print axioms PC631.concretePhysicalConductance_row_sum
+#print axioms PC631.concreteGramianMean_lyapunov
+#print axioms PC631.concreteGramianMean_scalar
+#print axioms PC631.concreteGramianMean_self_consistent
+#print axioms PC631.canonicalConcreteGramianMean_self_consistent

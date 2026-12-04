@@ -956,3 +956,7 @@ ConcreteGridExistence.lean adds 12 theorem drafts for clipping to the unit inter
 ## Stage 77: concrete Gramian partition
 
 ConcreteGramianPartition.lean derives the damping sum from the actual incidence coordinates, with the physical endpoint and internal channel weights, and applies the integrated Lyapunov and uniqueness proofs to derive both Gramian partitions. This targets a missing concrete microscopic premise rather than adding an independent partition assumption. Pending CI. Stage 69 compiled successfully in run 47403629761; stage 76 also compiled, while the aggregate build still fails in stage 70 and stage 74. Repairs are queued in 47404271134.
+
+## Stage 78: concrete self-consistent Gramian first moment
+
+Stage 70 and stage 77 compiled in runs 47405061698 and 47406776992, respectively. This stage derives the exact harmonic equation of the canonical finite minimizer, adds the full physical source-row L1 limit and unconditional continuum source nonconstancy as pending proof drafts, and constructs the actual weighted Gramian first-moment candidate with exact channel normalization, network row sums and internal self-consistency. No identification with the original stationary measure is claimed. Pending CI.
