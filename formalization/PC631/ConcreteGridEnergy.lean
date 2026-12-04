@@ -89,7 +89,9 @@ theorem scaledConductanceGrid_separated_upper (N : ℕ) (x y δ : ℝ)
     nlinarith
   have hd0 : 0 < d := (by positivity : 0 < (δ/2)*(N:ℝ)).trans_le hdlo
   have hab : a < b := by
-    have h : 0 < b-a := by exact_mod_cast hd0
+    have h : 0 < b-a := by
+      dsimp [d] at hd0
+      exact_mod_cast hd0
     omega
   have hb : b ≤ N := conductanceFloor_le N y hy
   have hu := concretePhysicalConductance_upper_rpow N a b hN hab hb
