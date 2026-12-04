@@ -445,3 +445,17 @@ upper bound conditional on the concrete generator's strict contraction
 and its channel resolvent identification. These two physical premises,
 boundary bonds, lower bounds, and all macroscopic limits remain open.
 No claim of compilation or complete disproof is made pending CI.
+
+## Stage 24: complex matched-friction block dynamics
+
+Runs 49 and 50 narrowed the IntegratedGramian errors to the final
+arithmetic equalities; commit 9dda8e0 uses explicit associativity and
+multiplication/division identities. A fresh build is required.
+ComplexMatchedBlock.lean adds ten theorem drafts, extending the real
+strict contraction argument to complex Hilbert spaces and constructing
+the deterministic block generator with C, -C† and -C†C. It derives the
+energy identity and two-observation injectivity for a bijective C,
+then concludes strict one-step operator norm contraction. The concrete
+finite-chain incidence realization, resolvent identification, remaining
+conductance estimates and macroscopic limits are still open. No new
+verified result is claimed until CI and axiom audit succeed.

@@ -258,3 +258,13 @@ import PC631
 #print axioms PC631.causalChannel_memLp_two
 #print axioms PC631.channelGramian_causal_energy
 #print axioms PC631.channelGramian_internal_upper
+#print axioms PC631.complexDampedFlow_zero
+#print axioms PC631.complexDampedFlow_deriv
+#print axioms PC631.complex_dissipative_flow_strict
+#print axioms PC631.complex_inverse_norm_smul_unit
+#print axioms PC631.complex_dissipative_exp_strict_contraction
+#print axioms PC631.matchedBlockGenerator_fst
+#print axioms PC631.matchedBlockGenerator_snd
+#print axioms PC631.matchedBlock_energy
+#print axioms PC631.matchedBlock_observable
+#print axioms PC631.matchedBlock_exp_contraction
