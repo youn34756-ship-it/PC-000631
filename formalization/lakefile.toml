@@ -1,4 +1,4 @@
-name = "pc631-formalization"
+name = "PC631Formalization"
 version = "0.2.0"
 defaultTargets = ["PC631"]
 

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "pc631-formalization",
+  "name": "PC631Formalization",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
