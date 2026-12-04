@@ -192,7 +192,8 @@ theorem causalResolvent_two_sided (F : R) (w : ℝ) (hc : ‖exp F‖ < 1) :
     causalResolvent F w*(algebraMap ℂ R (matchedZ w)-F) = 1 := by
   have he := timePropagator_imag_shift_norm F w 1
   have hs : ‖exp (shiftedGenerator F w)‖ < 1 := by
-    simpa [timePropagator, one_smul] using he.trans_lt hc
+    simp only [timePropagator, one_smul] at he
+    exact he.trans_lt hc
   have h := timePropagator_integral_inverse (shiftedGenerator F w) hs
   simpa [causalResolvent, shiftedGenerator, neg_sub] using h
 
@@ -211,7 +212,8 @@ theorem causalChannel_fourier (F : R) (L : R →L[ℂ] ℂ)
     angularFourier (causalChannel F L) w = L (causalResolvent F w) := by
   have he := timePropagator_imag_shift_norm F w 1
   have hs : ‖exp (shiftedGenerator F w)‖ < 1 := by
-    simpa [timePropagator, one_smul] using he.trans_lt hc
+    simp only [timePropagator, one_smul] at he
+    exact he.trans_lt hc
   have hi := timePropagator_integrableOn (shiftedGenerator F w) hs
   rw [angularFourier_integral]
   have hh (t : ℝ) :

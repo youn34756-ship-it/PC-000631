@@ -404,3 +404,8 @@ The concrete HCME complex operator realization and its contraction,
 channel L2 bound, scalar block elimination and Gramian identification
 are still outstanding. The new module requires actual CI; no complete
 original negation is claimed.
+
+Run 47297527588 left one complex cast normalization in the L2 norm
+lemma. The angular frequency change of variables elaborated without
+errors. This revision fixes the remaining cast and makes the unit-time
+shift equality explicit before applying contractivity. CI is pending.
