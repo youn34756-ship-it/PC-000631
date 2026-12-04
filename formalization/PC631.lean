@@ -78,3 +78,4 @@ import PC631.PhysicalFourierEndpoints
 import PC631.PhysicalSpectralMinimizer
 import PC631.PhysicalSpectralCompetitors
 import PC631.PhysicalTemperatureLimit
+import PC631.PhysicalTemperatureFullLimit

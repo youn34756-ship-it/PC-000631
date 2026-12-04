@@ -688,3 +688,7 @@ import PC631
 #print axioms PC631.partialTemperature_intervalEnergy_limit
 #print axioms PC631.physicalVariationalCluster_temperature
 #print axioms PC631.concreteGrid_minimizer_temperature_subseq
+#print axioms PC631.concreteGrid_uniform_subseq_mesh
+#print axioms PC631.concreteGrid_minimizer_subseq_mesh
+#print axioms PC631.concreteGrid_minimizer_temperature_subseq_mesh
+#print axioms PC631.concreteGrid_minimizer_temperature_limit

@@ -932,3 +932,7 @@ PhysicalSpectralCompetitors.lean adds 17 theorem drafts proving the actual finit
 ## Stage 71: identify actual physical variational cluster point
 
 PhysicalTemperatureLimit.lean adds 10 theorem drafts assembling the actual physical interval energy, normalized finite competitor limit, sharp spectral minimization and explicit temperature profile. In particular the cluster point's finite energy follows from the genuine Lipschitz comparison, and the original finite grid minimizers admit a subsequence tending uniformly to the explicit temperature. Pending CI; full-sequence convergence and the stationary covariance remain to be proved.
+
+## Stage 72: arbitrary meshes and full uniform convergence
+
+PhysicalTemperatureFullLimit.lean adds 4 theorem drafts generalizing compactness and comparison to arbitrary diverging positive meshes, identifying every resulting variational cluster point, and using the subsequence criterion to establish full uniform temperature convergence for the actual physical minimizers. Pending CI. The next independent obligation is the connection to the actual stationary covariance.
