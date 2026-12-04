@@ -23,8 +23,13 @@ def scaledFinitePathDensity {ι : Type*} [Fintype ι] (N : ℕ)
 
 theorem scaledPathCross_diag (N L : ℕ) (s : ℝ) :
     scaledPathCross N L L s = (scaledPathDiagonal N L s:ℂ) := by
-  unfold scaledPathCross scaledPathDiagonal
-  rw [Complex.ofReal_mul, mul_assoc, Complex.mul_conj']
+  let z := matchedR (s/Real.sqrt (N:ℝ))^L
+  let p : ℝ := (N:ℝ)^2*‖matchedBondPrefactor (s/Real.sqrt (N:ℝ))‖^2
+  change (p:ℂ)*z*star z = ((p*‖z‖^2:ℝ):ℂ)
+  have hz : z*star z = ((‖z‖^2:ℝ):ℂ) := by
+    change z*(starRingEnd ℂ) z = _
+    simpa only [Complex.ofReal_pow] using Complex.mul_conj' z
+  rw [mul_assoc,hz,Complex.ofReal_mul]
 
 theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
     (N : ℕ) (L : ι → ℕ) (s : ℝ) :
@@ -35,7 +40,9 @@ theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
   let z : ι → ℂ := fun i => matchedR w^(L i)
   change ((p*‖∑ i, z i‖^2:ℝ):ℂ) =
     ∑ i, ∑ j, (p:ℂ)*z i*star (z j)
-  rw [Complex.ofReal_mul, ← Complex.mul_conj']
+  have hz : ((‖∑ i, z i‖^2:ℝ):ℂ) = (∑ i, z i)*(starRingEnd ℂ) (∑ j, z j) := by
+    simpa only [Complex.ofReal_pow] using (Complex.mul_conj' (∑ i, z i)).symm
+  rw [Complex.ofReal_mul,hz]
   change (p:ℂ)*((∑ i, z i)*(starRingEnd ℂ) (∑ j, z j)) = _
   simp only [map_sum, Finset.sum_mul, Finset.mul_sum, mul_assoc]
 
@@ -58,7 +65,7 @@ theorem scaledPathCross_integrable (N L M : ℕ) (δ : ℝ)
 theorem scaledFinitePathDensity_integral_eq_cross {ι : Type*} [Fintype ι]
     (N : ℕ) (L : ι → ℕ) (δ : ℝ)
     (hN : 0 < N) (hδ : 0 < δ) (hL : ∀ i, δ*(N:ℝ) ≤ (L i:ℝ)) :
-    ((∫ s : ℝ, scaledFinitePathDensity N L s):ℂ) =
+    ((∫ s : ℝ, scaledFinitePathDensity N L s : ℝ):ℂ) =
       ∑ i, ∑ j, ∫ s : ℝ, scaledPathCross N (L i) (L j) s := by
   rw [← integral_ofReal]
   simp_rw [scaledFinitePathDensity_eq_cross]
@@ -113,8 +120,12 @@ theorem scaledFinitePathDensity_integral_tendsto {ι : Type*} [Fintype ι]
       have hc := tendsto_ofReal_iff.mpr h
       unfold F A
       rw [if_pos rfl]
-      simp_rw [scaledPathCross_diag, integral_ofReal]
-      exact hc
+      have he (N : ℕ) : (∫ s : ℝ, scaledPathCross N (L N i) (L N i) s) =
+          ((∫ s : ℝ, scaledPathDiagonal N (L N i) s : ℝ):ℂ) := by
+        simp_rw [scaledPathCross_diag]
+        exact integral_ofReal
+      simp_rw [he]
+      simpa only [Complex.ofReal_mul,matchedImageCoefficient] using hc
     · have h := scaledPathCross_integral_tendsto_zero
         (fun N => L N i) (fun N => L N j) (b i) (b j) C δ
         (hbpos i) (hbpos j) hC hδ
@@ -128,7 +139,7 @@ theorem scaledFinitePathDensity_integral_tendsto {ι : Type*} [Fintype ι]
     (fun i N => ∑ j, F i j N) (fun i => ∑ j, A i j)
     (fun i _ => pc631_finset_sum_tendsto (Finset.univ : Finset ι)
       (F i) (A i) (fun j _ => hpair i j))
-  have hdiag : (∑ i, ∑ j, A i j) = ((∑ i, matchedImageCoefficient (b i)):ℂ) := by
+  have hdiag : (∑ i, ∑ j, A i j) = ((∑ i, matchedImageCoefficient (b i) : ℝ):ℂ) := by
     simp [A, Complex.ofReal_sum]
   rw [hdiag] at hsum
   have he : (fun N => ∑ i, ∑ j, F i j N) =ᶠ[atTop]
