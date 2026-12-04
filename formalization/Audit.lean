@@ -479,3 +479,15 @@ import PC631
 #print axioms PC631.fractionalBlockRadius_rescale
 #print axioms PC631.fractionalGrid_pointwise_morrey_scaled
 #print axioms PC631.concreteGrid_morrey_bound
+#print axioms PC631.pc631_sqrt_add_le
+#print axioms PC631.quarterRoot_add_le
+#print axioms PC631.quarterRoot_dist_triangle
+#print axioms PC631.continuous_quarterRoot
+#print axioms PC631.gridNodeSet_nonempty
+#print axioms PC631.mem_gridNodeSet
+#print axioms PC631.gridHolderExtension_le_node
+#print axioms PC631.gridHolderExtension_at_node
+#print axioms PC631.gridHolderExtension_one_sided
+#print axioms PC631.gridHolderExtension_modulus
+#print axioms PC631.gridHolderExtension_continuous
+#print axioms PC631.concreteGrid_extension_at_node
