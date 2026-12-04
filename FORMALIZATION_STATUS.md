@@ -52,3 +52,17 @@ explicitly simplifies the diagonal condition and rewrites the scalar
 identity before linear arithmetic. The fix and CenteredMoments module
 require a new successful CI run. No complete proof of the HCME disproof
 is claimed.
+
+## Stage 4: actual Bochner integration
+
+Verified baseline: commit 0c338e13e4aa22b5eab97e4382ffdb8bdc095e7d,
+CI run 47283458557, Lean 4.35.0. lake build passed, all 27 printed
+theorems use only allowed axioms, and axiom-audit checked 57 declarations.
+IntegratedMoments.lean adds 12 theorem drafts over arbitrary
+probability measures on compact second-countable Borel spaces, not
+finite-support laws. It attempts to derive the integrated fourth moment
+equation from a stated integrated-generator stationarity identity.
+The new module is not yet verified. The existence of the HCME invariant
+law, its identification with the compact covariance space and the
+stationarity identity itself, as well as the entire continuum limit,
+remain to be proved. No official or complete disproof is claimed.

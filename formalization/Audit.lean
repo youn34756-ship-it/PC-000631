@@ -27,3 +27,15 @@ import PC631
 #print axioms PC631.centered_continuous_drift
 #print axioms PC631.centered_jump_split
 #print axioms PC631.source_total_of_marginal
+#print axioms PC631.compact_observable_integrable
+#print axioms PC631.probabilityMean_const
+#print axioms PC631.probabilityMean_mul_left
+#print axioms PC631.probabilityMean_mul_right
+#print axioms PC631.integralSecondMap_add
+#print axioms PC631.integralSecondMap_sub
+#print axioms PC631.integral_centered_shift
+#print axioms PC631.integral_conjugation
+#print axioms PC631.integral_centered_conjugation_jump
+#print axioms PC631.integral_centered_continuous_drift
+#print axioms PC631.integral_centered_jump_split
+#print axioms PC631.integrated_fourth_moment_equation
