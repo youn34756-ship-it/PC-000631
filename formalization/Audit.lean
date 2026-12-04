@@ -218,3 +218,10 @@ import PC631
 #print axioms PC631.matchedPhysicalBond_eq_transfer_all
 #print axioms PC631.matchedPhysicalBond_integrable
 #print axioms PC631.matchedPhysicalBond_frequency_upper
+#print axioms PC631.classical_fourier_agrees_L2
+#print axioms PC631.lp_two_norm_sq_integral
+#print axioms PC631.classical_parseval_L1_L2
+#print axioms PC631.angularFourier_integral
+#print axioms PC631.angularFourier_at_scaled
+#print axioms PC631.angular_parseval_of_transfer
+#print axioms PC631.matched_response_time_energy_upper

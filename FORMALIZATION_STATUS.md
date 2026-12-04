@@ -370,3 +370,16 @@ Run 47296423136 reduced the new frequency and phase errors to an
 additive comparison and two function/inequality elaborations. This
 revision fixes these directly; fresh CI is necessary. MatchedRoot and
 MatchedBond compiled, but the project-wide audit did not run.
+
+## Stage 21: classical-to-L2 Parseval and angular normalization
+
+AngularParseval.lean adds 7 theorem drafts to identify the
+classical integral Fourier transform with Mathlib's L2 transform via
+Schwartz tests and the injective tempered-distribution embedding. It
+then derives the 1/pi normalization of twice the time energy, and
+transfers the integrated scalar resolvent bound to the time response
+under the explicit L1/L2 and classical transfer identity hypotheses.
+This is not yet the actual matrix Gramian identity: the causal matrix
+exponential integrability, scalar resolvent identification and channel
+contraction still require proof. New source awaits CI. The original
+conjecture remains unclosed.
