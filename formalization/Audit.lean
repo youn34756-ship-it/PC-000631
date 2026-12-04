@@ -548,3 +548,13 @@ import PC631
 #print axioms PC631.concreteGrid_minimizer_uniform
 #print axioms PC631.unitIntervalProfileExtension_apply
 #print axioms PC631.concreteGrid_minimizer_subseq
+#print axioms PC631.imageSum_add_period
+#print axioms PC631.imageSum_two_periodic
+#print axioms PC631.imageKernel_fold
+#print axioms PC631.circleFourier_at_add
+#print axioms PC631.circleFourier_mul_neg
+#print axioms PC631.circleShift_fourierCoeff
+#print axioms PC631.circleIncrement_fourierCoeff
+#print axioms PC631.circle_continuous_parseval
+#print axioms PC631.circleIncrement_parseval
+#print axioms PC631.circle_weighted_increment_spectral

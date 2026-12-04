@@ -892,3 +892,7 @@ ConcreteGridRecovery.lean adds 17 theorem drafts: integrability of the inverse s
 ConcreteGridMinimizer.lean adds 9 theorem drafts: finite network energy equality, minimization for solutions of the actual physical harmonic equation, an affine competitor giving uniform energy, and compactness with comparison against every Lipschitz competitor with matching endpoints. The spectral form identification, density extension, actual stationary covariance and unconditional original theorem remain outstanding. Pending fresh CI.
 
 Verified baseline: run 47359322147 passed stage 60 and audited 1289 declarations within the standard allowlist.
+
+## Stage 63: periodic kernel and Fourier shift energy
+
+CircleSpectralEnergy.lean adds 10 theorem drafts for exact two-periodicity of the physical image kernel, the Fourier multiplier of a circle translation, Parseval for increments, and Tonelli's diagonal weighted shift-energy representation. The physical folding/integration identity and the evaluation of its Fourier weights remain to be proved. Pending CI.
