@@ -349,3 +349,11 @@ MatchedBond failed in three integer exponent rewrites. This revision
 makes the exact exponent equalities explicit instead of rewriting the
 base globally. A full-project audit has not yet been completed after
 run 47294049492. MatchedFrequency also awaits its own build.
+
+MatchedPhase.lean and MatchedPhysicalIntegral.lean add 9
+theorem drafts for the exact phase arctan(w), derivative bounds, cubic
+phase error and the integrated bound for the mixed scalar resolvent.
+The zero-frequency equality uses totalized division only at the single
+point w=0 and does not alter any integral. All new proofs require CI.
+The physical Parseval identity, bath edges, lower conductance bound,
+oscillatory cross integrals and macroscopic limits remain outstanding.

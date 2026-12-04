@@ -22,3 +22,5 @@ import PC631.DirichletResolvent
 import PC631.MatchedRoot
 import PC631.MatchedBond
 import PC631.MatchedFrequency
+import PC631.MatchedPhase
+import PC631.MatchedPhysicalIntegral

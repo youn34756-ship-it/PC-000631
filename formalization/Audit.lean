@@ -209,3 +209,12 @@ import PC631
 #print axioms PC631.matchedBondTransfer_measurable
 #print axioms PC631.matchedBondTransfer_integrable
 #print axioms PC631.matchedFrequencyIntegral_upper
+#print axioms PC631.matchedA_re
+#print axioms PC631.matchedA_im
+#print axioms PC631.matchedK_im
+#print axioms PC631.matchedPhase_deriv
+#print axioms PC631.matchedPhase_deriv_bounds
+#print axioms PC631.matchedPhase_cubic_error
+#print axioms PC631.matchedPhysicalBond_eq_transfer_all
+#print axioms PC631.matchedPhysicalBond_integrable
+#print axioms PC631.matchedPhysicalBond_frequency_upper
