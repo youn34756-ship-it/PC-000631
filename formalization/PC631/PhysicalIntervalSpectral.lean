@@ -159,8 +159,15 @@ theorem circlePairEnergy_spectral (f : C(PhysicalCircle,ℂ)) :
       hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     change (∫⁻ x, physicalCircleWeight t*ENNReal.ofReal (‖f (x+t)-f x‖^2)
       ∂physicalCircleMeasure) = _
-    rw [lintegral_const_mul _ (ENNReal.continuous_ofReal.measurable.comp hc.measurable),
-      ← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ (fun _ => sq_nonneg _))]
+    let B : PhysicalCircle → ℝ≥0∞ := fun x => ENNReal.ofReal (‖f (x+t)-f x‖^2)
+    have hB : Measurable B := ENNReal.continuous_ofReal.measurable.comp hc.measurable
+    change (∫⁻ x, physicalCircleWeight t*B x ∂physicalCircleMeasure) = _
+    calc
+      _ = physicalCircleWeight t*(∫⁻ x, B x ∂physicalCircleMeasure) :=
+        lintegral_const_mul _ hB
+      _ = _ := by
+        dsimp only [B]
+        rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ (fun _ => sq_nonneg _))]
   calc
     circlePairEnergy f = ∫⁻ x, ∫⁻ t, A t x ∂physicalCircleMeasure ∂physicalCircleMeasure := by
       unfold circlePairEnergy
@@ -208,8 +215,8 @@ theorem foldedCirclePairDensity_pos (u : BoundedContinuousFunction PC631UnitInte
     rw [show -y-x= -(x+y) by ring,imageSum_neg]
   rw [h1,h2,← ENNReal.ofReal_mul (imageSum_nonneg _),
     ← ENNReal.ofReal_mul (imageSum_nonneg _),
-    ← ENNReal.ofReal_add (by positivity : 0 ≤ imageSum (x-y)*(foldedUnitReal u y-foldedUnitReal u x)^2)
-      (by positivity : 0 ≤ imageSum (x+y)*(foldedUnitReal u y-foldedUnitReal u x)^2)]
+    ← ENNReal.ofReal_add (mul_nonneg (imageSum_nonneg (x-y)) (sq_nonneg (foldedUnitReal u y-foldedUnitReal u x)))
+      (mul_nonneg (imageSum_nonneg (x+y)) (sq_nonneg (foldedUnitReal u y-foldedUnitReal u x)))]
   congr 1
   ring
 
@@ -257,57 +264,67 @@ theorem foldedUnitDensity_measurable (u : BoundedContinuousFunction PC631UnitInt
   rw [he]
   exact (h1.add h2).mul h3
 
-theorem foldedCircleEnergy_fold (u : BoundedContinuousFunction PC631UnitInterval ℝ) :
-    (2:ℝ≥0∞)*circlePairEnergy (foldedCircle u) =
-      ∫⁻ x in Ioo (0:ℝ) 1, ∫⁻ y in Ioo (0:ℝ) 1, foldedUnitDensity u x y := by
-  let P := circlePairDensity (foldedCircle u)
+/-- Folding of a nonnegative pair density. The general measurable statement
+keeps the measure-theoretic elaboration independent of the concrete profile. -/
+theorem circlePair_folding_aux
+    (P : PhysicalCircle → PhysicalCircle → ℝ≥0∞) (G : ℝ → ℝ → ℝ≥0∞)
+    (hm : Measurable (fun z : PhysicalCircle × PhysicalCircle => P z.1 z.2))
+    (hpos : ∀ x ∈ Ioo (0:ℝ) 1, ∀ y ∈ Ioo (0:ℝ) 1,
+      P (x:PhysicalCircle) (y:PhysicalCircle)+P (x:PhysicalCircle) ((-y:ℝ):PhysicalCircle)=G x y)
+    (href : ∀ x ∈ Ioo (0:ℝ) 1, ∀ y ∈ Ioo (0:ℝ) 1,
+      P ((-x:ℝ):PhysicalCircle) (y:PhysicalCircle)+P ((-x:ℝ):PhysicalCircle) ((-y:ℝ):PhysicalCircle)=G x y) :
+    (2:ℝ≥0∞)*(∫⁻ x, ∫⁻ y, P x y ∂physicalCircleMeasure ∂physicalCircleMeasure) =
+      ∫⁻ x in Ioo (0:ℝ) 1, ∫⁻ y in Ioo (0:ℝ) 1, G x y := by
   let R : PhysicalCircle → ℝ≥0∞ := fun x => ∫⁻ y, P x y ∂physicalCircleMeasure
-  let J : ℝ → ℝ≥0∞ := fun x => ∫⁻ y in Ioo (0:ℝ) 1, foldedUnitDensity u x y
-  have hm : Measurable (fun z : PhysicalCircle × PhysicalCircle => P z.1 z.2) :=
-    circlePairDensity_measurable _
+  let J : ℝ → ℝ≥0∞ := fun x => ∫⁻ y in Ioo (0:ℝ) 1, G x y
   have hR : Measurable R := hm.lintegral_prod_right'
+  have hP (z : PhysicalCircle) : Measurable (P z) := by
+    have hz : Measurable (fun y : PhysicalCircle => (z,y)) :=
+      measurable_const.prodMk measurable_id
+    exact hm.comp hz
   have hrow (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
       (2:ℝ≥0∞)*R (x:PhysicalCircle) = J x := by
-    have hs : Measurable (P (x:PhysicalCircle)) := hm.comp
-      (measurable_const.prodMk measurable_id : Measurable (fun y : PhysicalCircle => ((x:PhysicalCircle),y)))
-    have h := circle_lintegral_fold (P (x:PhysicalCircle)) hs
+    have h := circle_lintegral_fold (P (x:PhysicalCircle)) (hP _)
     change (2:ℝ≥0∞)*R (x:PhysicalCircle) =
       ∫⁻ y in Ioo (0:ℝ) 1, P (x:PhysicalCircle) (y:PhysicalCircle)+
         P (x:PhysicalCircle) ((-y:ℝ):PhysicalCircle) at h
     rw [h]
     apply lintegral_congr_ae
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with y hy
-    exact foldedCirclePairDensity_pos u x y hx hy
+    exact hpos x hx y hy
   have hrowNeg (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
       (2:ℝ≥0∞)*R ((-x:ℝ):PhysicalCircle) = J x := by
-    have hs : Measurable (P ((-x:ℝ):PhysicalCircle)) := hm.comp
-      (measurable_const.prodMk measurable_id : Measurable (fun y : PhysicalCircle => (((-x:ℝ):PhysicalCircle),y)))
-    have h := circle_lintegral_fold (P ((-x:ℝ):PhysicalCircle)) hs
+    have h := circle_lintegral_fold (P ((-x:ℝ):PhysicalCircle)) (hP _)
     change (2:ℝ≥0∞)*R ((-x:ℝ):PhysicalCircle) =
       ∫⁻ y in Ioo (0:ℝ) 1, P ((-x:ℝ):PhysicalCircle) (y:PhysicalCircle)+
         P ((-x:ℝ):PhysicalCircle) ((-y:ℝ):PhysicalCircle) at h
     rw [h]
     apply lintegral_congr_ae
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with y hy
+    exact href x hx y hy
+  have houter := circle_lintegral_fold R hR
+  change (2:ℝ≥0∞)*(∫⁻ x, R x ∂physicalCircleMeasure) = _
+  rw [houter]
+  apply lintegral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+  change R (x:PhysicalCircle)+R ((-x:ℝ):PhysicalCircle)=J x
+  have h : (2:ℝ≥0∞)*(R (x:PhysicalCircle)+R ((-x:ℝ):PhysicalCircle))=2*J x := by
+    rw [mul_add,hrow x hx,hrowNeg x hx,two_mul]
+  have he := congrArg (fun z : ℝ≥0∞ => (2:ℝ≥0∞)⁻¹*z) h
+  simpa only [← mul_assoc,ENNReal.inv_mul_cancel
+    (by norm_num : (2:ℝ≥0∞)≠0) (by norm_num : (2:ℝ≥0∞)≠∞),one_mul] using he
+
+theorem foldedCircleEnergy_fold (u : BoundedContinuousFunction PC631UnitInterval ℝ) :
+    (2:ℝ≥0∞)*circlePairEnergy (foldedCircle u) =
+      ∫⁻ x in Ioo (0:ℝ) 1, ∫⁻ y in Ioo (0:ℝ) 1, foldedUnitDensity u x y := by
+  unfold circlePairEnergy
+  apply circlePair_folding_aux (circlePairDensity (foldedCircle u)) (foldedUnitDensity u)
+  · exact circlePairDensity_measurable _
+  · intro x hx y hy
+    exact foldedCirclePairDensity_pos u x y hx hy
+  · intro x hx y hy
     exact (foldedCirclePairDensity_reflect u x y hx hy).trans
       (foldedCirclePairDensity_pos u x y hx hy)
-  have hJ : Measurable J := (foldedUnitDensity_measurable u).lintegral_prod_right'
-  have houter := circle_lintegral_fold R hR
-  change (2:ℝ≥0∞)*circlePairEnergy (foldedCircle u) =
-    ∫⁻ x in Ioo (0:ℝ) 1, R (x:PhysicalCircle)+R ((-x:ℝ):PhysicalCircle) at houter
-  have hpoint : ∀ᵐ x ∂(volume.restrict (Ioo (0:ℝ) 1)),
-      R (x:PhysicalCircle)+R ((-x:ℝ):PhysicalCircle) = J x := by
-    filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
-    have h := calc
-      (2:ℝ≥0∞)*(R (x:PhysicalCircle)+R ((-x:ℝ):PhysicalCircle)) =
-          2*R (x:PhysicalCircle)+2*R ((-x:ℝ):PhysicalCircle) := by rw [mul_add]
-      _ = J x+J x := by rw [hrow x hx,hrowNeg x hx]
-      _ = 2*J x := by rw [two_mul]
-    have he := congrArg (fun z : ℝ≥0∞ => (2:ℝ≥0∞)⁻¹*z) h
-    simpa only [← mul_assoc,ENNReal.inv_mul_cancel
-      (by norm_num : (2:ℝ≥0∞)≠0) (by norm_num : (2:ℝ≥0∞)≠∞),one_mul] using he
-  rw [houter]
-  exact lintegral_congr_ae hpoint
 
 /-- Exact spectral form of the actual physical energy of every
 continuous interval profile, including the physical prefactor. -/

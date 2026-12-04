@@ -642,3 +642,4 @@ import PC631
 #print axioms PC631.oddEndpointDifference_odd_nat
 #print axioms PC631.oddEndpointDifference_hasSum
 #print axioms PC631.foldedCircle_odd_endpoint_sum
+#print axioms PC631.circlePair_folding_aux
