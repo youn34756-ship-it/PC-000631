@@ -285,3 +285,9 @@ network_green. The revision adds abelian normalization to that exact
 identity, and clarifies the square-root cancellation in the short-bond
 bound. New compilation is required. The last full verified baseline
 remains 138 theorems / 272 declarations in run 47291198753.
+
+Run 47292273364 compiled NetworkVariation (six theorems). ShortBondEnergy
+and PoissonLift failed at a sum distribution, dot-product symmetry,
+scalar regrouping, and a redundant simp. This revision corrects those
+reported issues with explicit sum normalization. The 138-theorem baseline
+is still the most recent confirmed full audit.

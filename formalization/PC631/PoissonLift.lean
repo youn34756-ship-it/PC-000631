@@ -23,7 +23,7 @@ theorem rankOne_sandwich {d : Type*} [Fintype d]
       rw [Matrix.vecMulVec_mul]
     _ = ((u ᵥ* H) ⬝ᵥ u) • Matrix.vecMulVec u u := by
       rw [Matrix.vecMulVec_mul_vecMulVec, Matrix.vecMulVec_smul]
-    _ = _ := by rw [Matrix.vecMulVec_mul, Matrix.trace_vecMulVec]
+    _ = _ := by rw [Matrix.vecMulVec_mul, Matrix.trace_vecMulVec, dotProduct_comm]
 
 section Algebra
 variable {ι R : Type*} [Fintype ι] [Ring R] [Algebra ℝ R]
@@ -56,10 +56,14 @@ theorem exchangeAdjoint_damped (F Ft : R) (P : ι → R)
       (-2 : ℝ) • (P a*H + H*P a) + (4 : ℝ) • (P a*H*P a) := by
     rw [exchange_conjugation]
     simp only [Algebra.smul_def, map_ofNat, map_neg]
-    noncomm_ring
-  simp only [hex, Finset.sum_add_distrib, ← Finset.smul_sum,
-    sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm,
-    Finset.sum_mul, Finset.mul_sum, smul_add, smul_smul]
+  have hsum : (∑ a ∈ internal, ((1-2*P a)*H*(1-2*P a)-H)) =
+      (-2 : ℝ) • ((∑ a ∈ internal, P a)*H + H*(∑ a ∈ internal, P a)) +
+        (4 : ℝ) • ∑ a ∈ internal, P a*H*P a := by
+    simp_rw [hex]
+    rw [Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum,
+      Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum]
+  rw [hsum]
+  simp only [smul_add, smul_smul, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm]
   module
 
 /-- The scalar weight of the Gramian sandwich is exactly the reciprocal
@@ -156,7 +160,6 @@ theorem poisson_adjoint_corrector (τ : R →ₗ[ℝ] ℝ) (P G : ι → R)
   apply Finset.sum_congr rfl
   intro a ha
   have he := hpoisson a ha
-  simp only [smul_smul]
   congr 1
   rw [← he]
   field_simp <;> ring

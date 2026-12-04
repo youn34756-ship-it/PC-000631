@@ -140,8 +140,7 @@ theorem boundaryBondEnergy_bound (N : ℕ) (g : ℕ → ℝ) (f : ℕ → ℝ)
           (g d) (f 0-f (d+1)) hC hL hNR (by positivity) (hg d hd) (hf d hd)
     _ = Real.sqrt (N : ℝ)*k*
       (∑ d ∈ Finset.range N, 1/Real.sqrt ((d : ℝ)+1)) := by
-        rw [mul_assoc, Finset.mul_sum]
-        congr 1
+        simp only [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro d _
         ring
