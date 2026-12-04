@@ -179,3 +179,15 @@ The envelope and kernel/integrability hypotheses still require proof for
 the actual continuum objects. This is not the full disproof.
 
 Run 47287247842 failed in the two new analytic modules. The present revision addresses the reported derivative order, square-root and real-power simplifications, arithmetic normalization and the almost-everywhere contradiction. Fresh CI is required.
+
+## Stage 12: actual temperature series estimates
+
+OddTemperature.lean adds 18 theorem drafts for summability, the
+explicit odd-mode band lower bound, low-frequency quadratic estimate,
+p-series tail estimate and a two-sided bound on the normalized actual
+cosine deficit. No exact Riemann-sum asymptotic is assumed. The constants
+are deliberately loose; a subsequent source estimate must use a larger
+separation ratio than [4x,5x], or sharpen the envelope. The identification
+of this normalized series with the continuum variational minimizer,
+physical covariance limit, and full conjecture negation remain open.
+These new theorem drafts require compilation and axiom checks.
