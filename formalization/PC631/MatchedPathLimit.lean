@@ -39,7 +39,10 @@ theorem matchedScaledPrefactor_tendsto (s : ℝ) :
       (fun N : ℕ => (N:ℝ)^2*‖matchedBondPrefactor (s/Real.sqrt (N:ℝ))‖^2) := by
     filter_upwards [eventually_gt_atTop (0:ℕ)] with N hN
     exact (matchedScaledPrefactor N s hN).symm
-  exact Tendsto.congr' he (by simpa using h)
+  have ht : Tendsto (fun N : ℕ => s^4/(4*(1+s^2/(N:ℝ))*(4+s^2/(N:ℝ))))
+      atTop (𝓝 (s^4/16)) := by
+    convert h using 1 <;> norm_num
+  exact Tendsto.congr' he ht
 
 theorem matchedScaledPath_phase_error_abs (N L : ℕ) (s C : ℝ)
     (hN : 0 < N) (hC : 0 ≤ C) (hL : (L:ℝ) ≤ C*(N:ℝ)) :
@@ -138,7 +141,8 @@ theorem compensatedPathRoot_tendsto (L : ℕ → ℕ) (b s C : ℝ)
   have hi := Complex.continuous_exp.continuousAt.tendsto.comp
     ((tendsto_ofReal_iff.mpr him).mul_const Complex.I)
   have h := hr.mul hi
-  simpa [compensatedPathRoot, Function.comp_def, ← Complex.ofReal_exp, neg_mul, neg_div] using h
+  rw [Complex.ofReal_exp]
+  simpa [compensatedPathRoot, Function.comp_def, neg_mul, neg_div] using h
 
 end
 end PC631
