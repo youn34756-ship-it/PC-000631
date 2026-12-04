@@ -225,3 +225,15 @@ import PC631
 #print axioms PC631.angularFourier_at_scaled
 #print axioms PC631.angular_parseval_of_transfer
 #print axioms PC631.matched_response_time_energy_upper
+#print axioms PC631.timePropagator_continuous
+#print axioms PC631.timePropagator_add
+#print axioms PC631.timePropagator_nat
+#print axioms PC631.timePropagator_exp_decay
+#print axioms PC631.timePropagator_integrableOn
+#print axioms PC631.timePropagator_tendsto_zero
+#print axioms PC631.timePropagator_integral_inverse
+#print axioms PC631.timePropagator_imag_shift
+#print axioms PC631.timePropagator_imag_shift_norm
+#print axioms PC631.causalResolvent_two_sided
+#print axioms PC631.causalChannel_integrable
+#print axioms PC631.causalChannel_fourier

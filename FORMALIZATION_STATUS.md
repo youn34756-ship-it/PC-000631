@@ -390,3 +390,17 @@ errors were the L2.inner_def namespace, a complex cast of a real
 square, and an absolute value of the inverse angular scale. These are
 addressed in this revision. Fresh CI is necessary. The last complete
 success remains run 47296875569 (218 theorem prints, 484 declarations).
+
+## Stage 22: causal resolvent integral from one-step contractivity
+
+CausalResolvent.lean adds 12 theorem drafts. It derives a uniform
+continuous-time exponential envelope from one-step operator norm
+contractivity, establishes integrability and the zero limit, evaluates
+both improper derivative integrals, and constructs a two-sided inverse
+of i*w-F. The imaginary shift preserves propagation norms, and applying
+an arbitrary continuous complex-linear channel measurement yields the
+classical angular Fourier transform of its causal time response.
+The concrete HCME complex operator realization and its contraction,
+channel L2 bound, scalar block elimination and Gramian identification
+are still outstanding. The new module requires actual CI; no complete
+original negation is claimed.
