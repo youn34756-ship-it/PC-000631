@@ -910,3 +910,9 @@ PhysicalCircleMultiplier.lean adds 12 theorem drafts: partition of the real line
 ## Stage 66: exact physical interval spectral form by folding
 
 PhysicalIntervalSpectral.lean adds 13 theorem drafts: the actual continuous interval profile reflected on the circle, splitting normalized Haar integrals, exact pair energy/shift energy equivalence by translation and Tonelli, and identification of the physical double integral with the Fourier diagonal sum. The form-domain density, minimizer and microscopic covariance remain to be proved. Pending fresh CI.
+
+## Stage 67: sharp odd spectral minimization and normalized finite competitors
+
+OddSpectralMinimization.lean adds 20 theorem drafts for absolute summability from finite weighted energy, exact completion of squares, sharp minimization and equality characterization in the odd Fourier sector, and the actual normalized cosine truncations with exact endpoints and pointwise convergence. The identification of the endpoint Fourier sum and full physical spectral minimization remain to be connected. Pending CI.
+
+Verified baseline: run 47365932040 passed stage 65 with 1410 declarations audited inside the standard allowlist.
