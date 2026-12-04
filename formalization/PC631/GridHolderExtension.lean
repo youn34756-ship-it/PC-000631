@@ -99,8 +99,9 @@ theorem gridHolderExtension_continuous (N : ℕ) (f : ℕ → ℝ) (K : ℝ)
   apply Metric.continuousAt_iff.2
   intro ε hε
   have hlim : Tendsto (fun r : ℝ => K*quarterRoot r) (𝓝 0) (𝓝 0) := by
-    have h := (continuous_const.mul continuous_quarterRoot).continuousAt (x := (0:ℝ))
-    simpa [ContinuousAt,quarterRoot_zero] using h
+    have hc : Continuous (fun r : ℝ => K*quarterRoot r) :=
+      continuous_const.mul continuous_quarterRoot
+    simpa [ContinuousAt,quarterRoot_zero] using hc.continuousAt (x := (0:ℝ))
   obtain ⟨δ,hδ,hb⟩ := Metric.tendsto_nhds_nhds.1 hlim ε hε
   refine ⟨δ,hδ,?_⟩
   intro y hy
