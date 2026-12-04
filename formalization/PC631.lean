@@ -51,3 +51,4 @@ import PC631.MatchedTailUniform
 import PC631.MatchedFinitePathLimit
 import PC631.PhysicalImageLengths
 import PC631.MatchedContinuum
+import PC631.ConcreteConductanceContinuum

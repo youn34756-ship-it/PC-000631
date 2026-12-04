@@ -737,3 +737,17 @@ error and summability of the positive image coefficients. The scalar
 continuum limit is stated for sequences with actual physical ratios.
 Fresh CI is required. The floor-grid and physical Gramian instantiation,
 form convergence, and stochastic covariance proof still remain.
+
+Run 95 compiled the actual distinct-path interference limit. The
+remaining failures involved real/complex coercions in finite sum
+assembly and finite range reindexing; commits f1c2b7a and 63e68ee
+attempt repairs.
+
+## Stage 46: physical floor-grid continuum limit
+
+ConcreteConductanceContinuum.lean adds 9 theorem drafts,
+proving the floor-grid ratios, eventual order, and instantiating the
+scalar image limit with the exact physical Gramian conductance.
+The statement covers 0<x<y<1, x+y!=1 at the selected parameters.
+Fresh CI required. The kernel/form identity, network minimizer
+convergence, and stochastic covariance argument remain outstanding.

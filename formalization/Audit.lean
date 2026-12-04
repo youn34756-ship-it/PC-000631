@@ -404,3 +404,12 @@ import PC631
 #print axioms PC631.physicalImagePeriodCoefficient_summable
 #print axioms PC631.physicalTruncated_integral_tendsto
 #print axioms PC631.matchedScalarContinuum_limit
+#print axioms PC631.conductanceFloor_ratio
+#print axioms PC631.conductanceFloor_le
+#print axioms PC631.conductanceFloor_mono
+#print axioms PC631.conductanceFloor_difference_ratio
+#print axioms PC631.conductanceFloor_eventually_lt
+#print axioms PC631.conductanceEll_ratio
+#print axioms PC631.conductanceLeftImage_ratio
+#print axioms PC631.conductanceRightImage_ratio
+#print axioms PC631.concretePhysicalConductance_continuum
