@@ -771,3 +771,5 @@ right reservoir strips are shown to cost O(1/N) for sampled Lipschitz
 profiles. This closes the elementary near-diagonal and bath estimates
 from Section 2.2, conditional only on the already proved physical
 conductance upper bound. Fresh CI required.
+
+The short-bond estimate has also been sharpened to a uniform O(sqrt(delta)) bound whenever M≤delta*N, making the near-diagonal limit passage quantitative. Fresh CI required.

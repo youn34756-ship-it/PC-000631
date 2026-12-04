@@ -111,5 +111,28 @@ theorem concreteRightBathEnergy_bound (N : ℕ) (f : ℕ → ℝ) (L : ℝ)
   · intro d hd
     simpa using hf d hd
 
+/-- The actual physical energy in a strip of width M≤δN is O(sqrt δ),
+uniformly in N, for sampled Lipschitz profiles. -/
+theorem concreteShortBondEnergy_small_fraction (N M : ℕ)
+    (f : ℕ → ℝ) (L δ : ℝ) (hN : 0 < N) (hL : 0 ≤ L)
+    (hδ : 0 ≤ δ) (hM : (M:ℝ) ≤ δ*(N:ℝ))
+    (hf : ∀ a d : ℕ, a+d+1 ≤ N →
+      |f a-f (a+d+1)| ≤ L*((d:ℝ)+1)/(N:ℝ)) :
+    shortBondEnergy N M
+      (fun a b => concretePhysicalConductance (N-1) a b) f ≤
+      2*physicalConductanceUpperConstant*L^2*Real.sqrt δ := by
+  have hbase := concreteShortBondEnergy_bound N M f L hN hL hf
+  have hNR : 0 < (N:ℝ) := by exact_mod_cast hN
+  have hsN : 0 < Real.sqrt (N:ℝ) := Real.sqrt_pos.2 hNR
+  have hsM : Real.sqrt (M:ℝ) ≤ Real.sqrt (δ*(N:ℝ)) :=
+    Real.sqrt_le_sqrt hM
+  have hsprod : Real.sqrt (δ*(N:ℝ)) =
+      Real.sqrt δ*Real.sqrt (N:ℝ) := by
+    rw [Real.sqrt_mul hδ]
+  have hratio : Real.sqrt (M:ℝ)/Real.sqrt (N:ℝ) ≤ Real.sqrt δ :=
+    (div_le_iff₀ hsN).2 (by rw [← hsprod]; exact hsM)
+  have hc : 0 ≤ 2*physicalConductanceUpperConstant*L^2 := by positivity
+  exact hbase.trans (mul_le_mul_of_nonneg_left hratio hc)
+
 end
 end PC631

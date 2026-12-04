@@ -427,3 +427,5 @@ import PC631
 #print axioms PC631.concreteShortBondEnergy_bound
 #print axioms PC631.concreteLeftBathEnergy_bound
 #print axioms PC631.concreteRightBathEnergy_bound
+
+#print axioms PC631.concreteShortBondEnergy_small_fraction
