@@ -29,17 +29,19 @@ theorem chainZeroPad_left {n : ℕ} (p : ChainMomentum n) :
 
 theorem chainZeroPad_right {n : ℕ} (p : ChainMomentum n) :
     chainZeroPad p ((n : ℤ)+1) = 0 := by
+  have h : ¬ (0 < (n : ℤ)+1 ∧ (n : ℤ)+1 ≤ (n : ℤ)) := by omega
   unfold chainZeroPad
-  split_ifs <;> omega
+  rw [dif_neg h]
 
 theorem chainZeroPad_site {n : ℕ} (p : ChainMomentum n) (i : Fin n) :
     chainZeroPad p ((i.val : ℤ)+1) = p i := by
   have h : 0 < (i.val : ℤ)+1 ∧ (i.val : ℤ)+1 ≤ (n : ℤ) := by omega
   unfold chainZeroPad
   rw [dif_pos h]
-  congr 1
-  apply Fin.ext
-  omega
+  have hi : (⟨((i.val : ℤ)+1-1).toNat, by omega⟩ : Fin n) = i := by
+    apply Fin.ext
+    simp
+  exact congrArg (fun j : Fin n => p j) hi
 
 /-- Explicit incidence coordinate vector. Its sum telescopes to zero. -/
 def chainIncidenceCoordinates {n : ℕ} (p : ChainMomentum n) : ChainStretch n := by
