@@ -59,9 +59,9 @@ theorem integerFractionalWeight_odd (n : ℕ) :
     rw [show (2:ℝ)*(n:ℝ)+1=oddMode n from rfl,abs_of_pos (oddMode_pos n)]
   unfold integerFractionalWeight
   rw [h]
-  have hw : oddWeight n=(oddMode n)^(-(3/2):ℝ) := by
-    exact (rpow_neg_three_halves _ (oddMode_pos n)).symm
-  rw [hw,Real.rpow_neg (oddMode_pos n).le,one_div_inv]
+  unfold oddWeight
+  rw [one_div_one_div,show (3/2:ℝ)=1+1/2 by norm_num,
+    Real.rpow_add (oddMode_pos n),Real.rpow_one,← Real.sqrt_eq_rpow]
 
 theorem foldedModeEnergy_odd (u : BoundedContinuousFunction PC631UnitInterval ℝ) (n : ℕ) :
     foldedModeEnergy u (2*(n:ℤ)+1)=(foldedOddCoeff u n)^2/oddWeight n := by
@@ -96,16 +96,8 @@ theorem pc631_even_int_tsum_split (g : ℤ → ℝ) (hg : Summable g)
     hnat.comp_injective (by intro a b h; change 2*a=2*b at h; omega)
   have hodd : Summable (fun n : ℕ => g ((2*n+1:ℕ):ℤ)) :=
     hnat.comp_injective (by intro a b h; change 2*a+1=2*b+1 at h; omega)
-  rw [pc631_even_int_tsum g hg he,h0,zero_add,hshift,← tsum_even_add_odd heven hodd]
-  congr 1
-  · apply tsum_congr
-    intro n
-    push_cast
-    rfl
-  · apply tsum_congr
-    intro n
-    push_cast
-    rfl
+  rw [pc631_even_int_tsum g hg he,h0,zero_add,hshift,← tsum_even_add_odd heven hodd] <;>
+    push_cast <;> rfl
 
 theorem foldedOddEnergy_summable (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hE : circlePairEnergy (foldedCircle u)≠∞) :
@@ -216,6 +208,41 @@ theorem foldedRealSeries_hasSum (u : BoundedContinuousFunction PC631UnitInterval
   rw [he] at hr
   exact hr
 
+/-- A purely scalar reindexing lemma keeps parity summation separate
+from the reducible Fourier and physical energy definitions. -/
+theorem pc631_even_int_tsum_odd_only (g : ℤ → ℝ) (p : ℕ → ℝ)
+    (hg : Summable g) (he : ∀ n,g (-n)=g n)
+    (hz : ∀ n : ℕ,0<n → g (2*(n:ℤ))=0)
+    (hp : ∀ n : ℕ,g (2*(n:ℤ)+1)=p n) :
+    (∑' n : ℤ,g n)=g 0+2*(∑' n : ℕ,p n) := by
+  have hnat : Summable (fun n : ℕ => g (n:ℤ)) :=
+    hg.comp_injective Nat.cast_injective
+  have heven : Summable (fun n : ℕ => g ((2*n:ℕ):ℤ)) :=
+    hnat.comp_injective (by intro a b h; change 2*a=2*b at h; omega)
+  have hodd : Summable (fun n : ℕ => g ((2*n+1:ℕ):ℤ)) :=
+    hnat.comp_injective (by intro a b h; change 2*a+1=2*b+1 at h; omega)
+  have hevenSum : (∑' n : ℕ,g ((2*n:ℕ):ℤ))=g 0 := by
+    rw [heven.tsum_eq_zero_add]
+    have ht : (fun n : ℕ => g ((2*(n+1):ℕ):ℤ))=fun _ => (0:ℝ) := by
+      funext n
+      have hh := hz (n+1) (by omega)
+      push_cast at hh ⊢
+      exact hh
+    rw [ht,tsum_zero,add_zero]
+    simp
+  have hoddSum : (∑' n : ℕ,g ((2*n+1:ℕ):ℤ))=∑' n : ℕ,p n := by
+    apply tsum_congr
+    intro n
+    push_cast
+    exact hp n
+  have hshift : (∑' n : ℕ,g (n:ℤ))=g 0+∑' n : ℕ,g ((n:ℤ)+1) := by
+    simpa only [Nat.cast_zero,Nat.cast_add,Nat.cast_one] using hnat.tsum_eq_zero_add
+  have hsplit := tsum_even_add_odd heven hodd
+  rw [hevenSum,hoddSum] at hsplit
+  have htail : (∑' n : ℕ,g ((n:ℤ)+1))=∑' n : ℕ,p n := by
+    linarith only [hshift,hsplit]
+  rw [pc631_even_int_tsum g hg he,htail]
+
 theorem foldedRealSeries_sharp (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hE : circlePairEnergy (foldedCircle u)≠∞)
     (h0 : u gridUnitZero=1) (h1 : u gridUnitOne=0)
@@ -224,41 +251,22 @@ theorem foldedRealSeries_sharp (u : BoundedContinuousFunction PC631UnitInterval 
     u x=foldedRealCoeff u 0+
       2*(∑' n : ℕ, optimalOddCoefficient (1/4) n*Real.cos (Real.pi*oddMode n*x.val)) := by
   obtain ⟨ho,he⟩ := foldedSpectralEnergy_sharp_coeff u hE h0 h1 hsharp
-  let g := foldedRealSeriesTerm u x.val
+  let g : ℤ → ℝ := foldedRealSeriesTerm u x.val
+  let p : ℕ → ℝ := fun n => optimalOddCoefficient (1/4) n*Real.cos (Real.pi*oddMode n*x.val)
   have hg : HasSum g (u x) := foldedRealSeries_hasSum u hE x
-  have hnat : Summable (fun n : ℕ => g (n:ℤ)) :=
-    hg.summable.comp_injective Nat.cast_injective
-  have heven : Summable (fun n : ℕ => g ((2*n:ℕ):ℤ)) :=
-    hnat.comp_injective (by intro a b h; change 2*a=2*b at h; omega)
-  have hodd : Summable (fun n : ℕ => g ((2*n+1:ℕ):ℤ)) :=
-    hnat.comp_injective (by intro a b h; change 2*a+1=2*b+1 at h; omega)
-  have hevenSum : (∑' n : ℕ,g ((2*n:ℕ):ℤ))=g 0 := by
-    rw [heven.tsum_eq_zero_add]
-    have hz : (fun n : ℕ => g ((2*(n+1):ℕ):ℤ))=fun _ => (0:ℝ) := by
-      funext n
-      change foldedRealCoeff u ((2*(n+1):ℕ):ℤ)*_ =0
-      push_cast
-      have hz := he (n+1) (by omega)
-      push_cast at hz
-      rw [hz,zero_mul]
-    rw [hz,tsum_zero,add_zero]
-    simp
-  have hoddSum : (∑' n : ℕ,g ((2*n+1:ℕ):ℤ))=
-      ∑' n : ℕ, optimalOddCoefficient (1/4) n*Real.cos (Real.pi*oddMode n*x.val) := by
-    apply tsum_congr
-    intro n
-    change foldedRealCoeff u ((2*n+1:ℕ):ℤ)*Real.cos (Real.pi*(((2*n+1:ℕ):ℤ):ℝ)*x.val)=_
-    push_cast
+  have hge : ∀ n,g (-n)=g n := foldedRealSeriesTerm_even u x.val
+  have hgz (n : ℕ) (hn : 0<n) : g (2*(n:ℤ))=0 := by
+    change foldedRealCoeff u (2*(n:ℤ))*Real.cos (Real.pi*((2*(n:ℤ):ℤ):ℝ)*x.val)=0
+    rw [he n hn,zero_mul]
+  have hgp (n : ℕ) : g (2*(n:ℤ)+1)=p n := by
+    change foldedRealCoeff u (2*(n:ℤ)+1)*Real.cos (Real.pi*((2*(n:ℤ)+1:ℤ):ℝ)*x.val)=_
     rw [show foldedRealCoeff u (2*(n:ℤ)+1)=optimalOddCoefficient (1/4) n from ho n]
+    push_cast
     rfl
-  have hshift := hnat.tsum_eq_zero_add
-  simp only [Nat.cast_zero,Nat.cast_add,Nat.cast_one] at hshift
-  have hsplit := tsum_even_add_odd heven hodd
-  rw [hevenSum,hoddSum] at hsplit
-  have htotal := pc631_even_int_tsum g hg.summable (foldedRealSeriesTerm_even u x.val)
-  rw [hg.tsum_eq] at htotal
   have hz : g 0=foldedRealCoeff u 0 := by simp [g,foldedRealSeriesTerm]
-  linarith
+  have htotal := pc631_even_int_tsum_odd_only g p hg.summable hge hgz hgp
+  rw [hg.tsum_eq,hz] at htotal
+  exact htotal
 
 /-- The actual unique sharp profile is the explicit odd cosine
 temperature already used in the boundary source obstruction. -/

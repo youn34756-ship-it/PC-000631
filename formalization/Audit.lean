@@ -721,3 +721,4 @@ import PC631
 #print axioms PC631.physicalSourceDensity_integral_of_total
 #print axioms PC631.physicalSourceDensity_not_constant_of_total
 #print axioms PC631.physicalInteriorRowDensity_actual_L1_limit
+#print axioms PC631.pc631_even_int_tsum_odd_only
