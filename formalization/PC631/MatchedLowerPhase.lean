@@ -67,7 +67,8 @@ theorem matchedImageFactor_norm_sq_lower (w : ℝ) (m : ℕ)
     simp [Complex.mul_re]
   have hr : q.re = ρ*Real.cos ((m:ℝ)*Real.arctan w) := by
     dsimp [q,ρ]
-    rw [matchedR_pow_phase, Complex.exp_re, hreal, hphase, neg_mul, Real.cos_neg]
+    rw [matchedR_pow_phase, Complex.exp_re, hreal, hphase]
+    simp only [neg_mul, Real.cos_neg]
   have hn : ‖q‖ = ρ := by
     dsimp [q,ρ]
     rw [matchedR_pow_phase, Complex.norm_exp, hreal]
@@ -102,7 +103,8 @@ theorem matchedDenominator_sq_upper (w : ℝ) (ell : ℕ) :
         rw [norm_one, norm_pow]
         have h := pow_le_pow_left₀ (norm_nonneg (matchedR w))
           (matchedR_norm_le_one w) (2*ell)
-        simpa using add_le_add_left h 1
+        rw [one_pow] at h
+        linarith
   have h' := pow_le_pow_left₀ (norm_nonneg _) h 2
   norm_num at h' ⊢
   exact h'
@@ -124,12 +126,12 @@ theorem matchedBondTransfer_good_lower (w : ℝ) (ell d m n : ℕ)
     _ = (w^4/40*Real.exp (-1)*(1/32)*(1/32))/4 := by ring
     _ ≤ (‖matchedBondPrefactor w‖^2*‖matchedR w^d‖^2*
       ‖1+matchedR w^m‖^2*‖1+matchedR w^n‖^2)/‖1-matchedR w^(2*ell)‖^2 := by
-      gcongr
-      · exact matchedBondPrefactor_lower w hsmall
-      · exact hprop
-      · exact matchedImageFactor_norm_sq_lower w m hm
-      · exact matchedImageFactor_norm_sq_lower w n hn
-      · exact matchedDenominator_sq_upper w ell
+      gcongr <;> first
+        | exact matchedBondPrefactor_lower w hsmall
+        | exact hprop
+        | exact matchedImageFactor_norm_sq_lower w m hm
+        | exact matchedImageFactor_norm_sq_lower w n hn
+        | exact matchedDenominator_sq_upper w ell
     _ = _ := by simp only [matchedBondTransfer, norm_div, norm_mul, div_pow, mul_pow]
 
 end
