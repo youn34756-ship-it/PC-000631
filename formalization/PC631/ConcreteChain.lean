@@ -17,6 +17,7 @@ open InnerProductSpace NormedSpace
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 set_option maxRecDepth 2000
+set_option backward.isDefEq.respectTransparency false
 
 namespace PC631
 noncomputable section
@@ -52,6 +53,17 @@ end AbstractAdjoints
 
 abbrev ChainMomentum (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
+-- Cache the canonical instances at the named coordinate type, rather
+-- than repeatedly reconstructing PiLp's topology during elaboration.
+instance (priority := 1100) chainMomentumNormed (n : ℕ) : NormedAddCommGroup (ChainMomentum n) :=
+  inferInstanceAs (NormedAddCommGroup (EuclideanSpace ℂ (Fin n)))
+
+instance (priority := 1100) chainMomentumInner (n : ℕ) : InnerProductSpace ℂ (ChainMomentum n) :=
+  inferInstanceAs (InnerProductSpace ℂ (EuclideanSpace ℂ (Fin n)))
+
+instance (priority := 1100) chainMomentumComplete (n : ℕ) : CompleteSpace (ChainMomentum n) :=
+  FiniteDimensional.complete ℂ (ChainMomentum n)
+
 def chainStretchSpace (n : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Fin (n+1))) where
   carrier := {r | ∑ j, r j = 0}
   zero_mem' := by simp
@@ -69,7 +81,13 @@ def chainStretchSpace (n : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Fin (n+1)))
 
 abbrev ChainStretch (n : ℕ) := ↥(chainStretchSpace n)
 
-instance chainStretchComplete (n : ℕ) : CompleteSpace (ChainStretch n) :=
+instance (priority := 1100) chainStretchNormed (n : ℕ) : NormedAddCommGroup (ChainStretch n) :=
+  inferInstanceAs (NormedAddCommGroup ↥(chainStretchSpace n))
+
+instance (priority := 1100) chainStretchInner (n : ℕ) : InnerProductSpace ℂ (ChainStretch n) :=
+  Submodule.innerProductSpace (chainStretchSpace n)
+
+instance (priority := 1100) chainStretchComplete (n : ℕ) : CompleteSpace (ChainStretch n) :=
   FiniteDimensional.complete ℂ (ChainStretch n)
 
 theorem chainStretch_sum_zero {n : ℕ} (r : ChainStretch n) :
@@ -158,7 +176,7 @@ theorem chainGradient_bijective (n : ℕ) : Function.Bijective (chainGradient n)
   ⟨chainGradient_injective n, chainGradient_surjective n⟩
 
 -- Subsequent arguments depend only on the submodule structure, not its carrier formula.
-attribute [local irreducible] chainStretchSpace chainGradient
+attribute [local irreducible] chainGradient
 
 /-- Choosing the overall sign of the incidence map as in the block
 generator, its adjoint is the concrete discrete gradient. -/
@@ -181,6 +199,15 @@ theorem chainIncidence_injective (n : ℕ) : Function.Injective (chainIncidence 
   (chainIncidence_bijective n).1
 
 abbrev ChainEnergySpace (n : ℕ) := WithLp 2 (ChainStretch n × ChainMomentum n)
+
+instance (priority := 1100) chainEnergyNormed (n : ℕ) : NormedAddCommGroup (ChainEnergySpace n) :=
+  inferInstanceAs (NormedAddCommGroup (WithLp 2 (ChainStretch n × ChainMomentum n)))
+
+instance (priority := 1100) chainEnergyInner (n : ℕ) : InnerProductSpace ℂ (ChainEnergySpace n) :=
+  inferInstanceAs (InnerProductSpace ℂ (WithLp 2 (ChainStretch n × ChainMomentum n)))
+
+instance (priority := 1100) chainEnergyComplete (n : ℕ) : CompleteSpace (ChainEnergySpace n) :=
+  FiniteDimensional.complete ℂ (ChainEnergySpace n)
 
 def concreteMatchedGenerator (n : ℕ) : ChainEnergySpace n →L[ℂ] ChainEnergySpace n :=
   matchedBlockGenerator (S := ChainStretch n) (V := ChainMomentum n) (chainIncidence n)
