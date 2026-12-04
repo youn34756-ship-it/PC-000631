@@ -125,3 +125,18 @@ surjectivity. This reduces existence and uniqueness of the finite
 Lyapunov equations to the physical strict-contraction estimate; it does
 not prove that estimate for the actual chain, positivity of Gramians,
 or any thermodynamic limit. The new source still requires compilation.
+
+## Stage 9: strict dissipative contraction
+
+Verified baseline: commit 39f4da10fa63d3e5438e5aaa5d96813b37a4b74c,
+CI run 47285293715. lake build and all 65 theorem axiom prints passed;
+134 declarations passed the namespace axiom audit. The Gramian marginal
+and reciprocity lemmas are machine-checked under their stated hypotheses.
+DampedContraction.lean adds 7 theorem drafts proving the two-observation
+energy criterion, the compactness step to strict operator contraction,
+and the block momentum observability implication. This criterion covers
+the deterministic fully damped chain in principle, but its physical
+matrix instantiation, the necessary specific damping estimate (or
+rescaling of the observation), and boundary-only observability are
+still outstanding. No thermodynamic-limit theorem or full disproof
+has been established. The new module awaits actual compilation.

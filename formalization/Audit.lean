@@ -68,3 +68,10 @@ import PC631
 #print axioms PC631.lyapunov_homogeneous_flow
 #print axioms PC631.lyapunov_injective_of_exp_contraction
 #print axioms PC631.lyapunov_exists_unique_of_exp_contraction
+#print axioms PC631.dampedFlow_zero
+#print axioms PC631.dampedFlow_deriv
+#print axioms PC631.dissipative_flow_strict
+#print axioms PC631.inverse_norm_smul_unit
+#print axioms PC631.dissipative_exp_strict_contraction
+#print axioms PC631.block_momentum_observable
+#print axioms PC631.block_damped_exp_contraction
