@@ -57,8 +57,8 @@ theorem concreteMomentumResponse_recurrence (n : ℕ) (w : ℝ)
       apply Fin.ext
       omega
   have hb : b i = if i = j then (1:ℂ) else 0 := by
-    exact PiLp.single_apply 2 j 1 i
-  rw [hb, if_congr he (fun _ => rfl) (fun _ => rfl)] at hi
+    simp [b, PiLp.single_apply]
+  rw [hb, if_congr he rfl rfl] at hi
   change ((matchedZ w)^2+2*matchedA w)*chainZeroPad p k -
     matchedA w*chainZeroPad p (k-1) - matchedA w*chainZeroPad p (k+1) =
     if k = (j.val : ℤ)+1 then matchedZ w else 0
