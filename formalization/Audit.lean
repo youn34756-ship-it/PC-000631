@@ -365,3 +365,9 @@ import PC631
 #print axioms PC631.compensatedPathRoot_factor
 #print axioms PC631.compensatedPathRoot_norm
 #print axioms PC631.compensatedPathRoot_tendsto
+#print axioms PC631.scaledPathDiagonal_nonneg
+#print axioms PC631.scaledPathDiagonal_measurable
+#print axioms PC631.matchedSinglePath_le_transfer
+#print axioms PC631.scaledPathDiagonal_upper
+#print axioms PC631.scaledPathDiagonal_tendsto
+#print axioms PC631.scaledPathDiagonal_integral_tendsto

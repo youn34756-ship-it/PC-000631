@@ -45,3 +45,4 @@ import PC631.ScaledConductanceIntegral
 import PC631.OscillatoryIntegral
 import PC631.GaussianMoment
 import PC631.MatchedPathLimit
+import PC631.MatchedPathDiagonal

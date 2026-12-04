@@ -669,3 +669,11 @@ and convergence of the compensated image root to its Gaussian
 amplitude whenever the path length divided by N converges and is
 bounded. Exact linear-phase factorization and the norm identity are
 included. Fresh CI required; no full continuum kernel asserted.
+
+## Stage 40: integrated individual image-path contribution
+
+MatchedPathDiagonal.lean adds 6 theorem drafts. It bounds each
+individual squared path by a transfer with zero auxiliary lengths,
+uses the verified Cauchy envelope for dominated convergence, and
+computes the exact single-path coefficient. Actual cross-term and
+infinite image-sum convergence are still required. Fresh CI required.
