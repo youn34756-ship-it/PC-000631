@@ -11,7 +11,7 @@ the frequency-limit calculation to the kernel used in the source
 marginal and in the final nonconstancy contradiction.
 -/
 
-open MeasureTheory
+open MeasureTheory Set
 open scoped BigOperators
 
 namespace PC631
@@ -32,11 +32,15 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     Summable (imagePathTerm b) ∧ Summable (imagePathTerm (2-b)) := by
   let f : ℤ → ℝ := fun j => 1/|b+2*(j:ℝ)|^(5/2:ℝ)
   have hf := imageSummands_summable b
-  have hnat : Summable (fun k : ℕ => f (k:ℤ)) :=
-    hf.comp_injective Int.natCast_injective
-  have hneg : Summable (fun k : ℕ => f (-(k:ℤ+1))) :=
+  have hinj : Function.Injective (fun k : ℕ => (k:ℤ)) := by
+    intro m n h
+    exact_mod_cast h
+  have hnat : Summable (fun k : ℕ => f (k:ℤ)) := hf.comp_injective hinj
+  have hneg : Summable (fun k : ℕ => f (Int.negSucc k)) :=
     hf.comp_injective Int.negSucc.inj
   have hpos (k : ℕ) : 0 ≤ b+2*(k:ℝ) := by positivity
+  have hnegcast (k : ℕ) : ((Int.negSucc k:ℤ):ℝ) = -((k:ℝ)+1) := by
+    simp [Int.negSucc]
   have hnegarg (k : ℕ) : b-2*((k:ℝ)+1) < 0 := by
     have hk : 1 ≤ (k:ℝ)+1 := by positivity
     nlinarith
@@ -49,7 +53,7 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply hneg.congr
     intro k
     dsimp [imagePathTerm,f]
-    rw [show b+2*((-(k:ℤ+1):ℤ):ℝ) = b-2*((k:ℝ)+1) by push_cast; ring,
+    rw [hnegcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
 
@@ -77,15 +81,25 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    rw [show b+2*((-(k:ℤ+1):ℤ):ℝ) = b-2*((k:ℝ)+1) by push_cast; ring,
+    rw [hnegcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
 
 theorem imageSum_neg (b : ℝ) : imageSum (-b) = imageSum b := by
   unfold imageSum
-  simpa only [neg_add, neg_mul, Int.cast_neg, abs_neg, neg_neg] using
-    (Equiv.tsum_eq (Equiv.neg ℤ)
-      (fun j : ℤ => 1/|b+2*(j:ℝ)|^(5/2:ℝ)))
+  have hterm (j : ℤ) :
+      1/| -b+2*(j:ℝ)|^(5/2:ℝ) =
+        1/|b+2*((-j:ℤ):ℝ)|^(5/2:ℝ) := by
+    have he : -b+2*(j:ℝ) = -(b+2*((-j:ℤ):ℝ)) := by
+      push_cast
+      ring
+    rw [he, abs_neg]
+  calc
+    _ = ∑' j : ℤ, 1/|b+2*((-j:ℤ):ℝ)|^(5/2:ℝ) := by
+      apply tsum_congr
+      intro j
+      exact hterm j
+    _ = _ := Equiv.tsum_eq (Equiv.neg ℤ) _
 
 theorem matchedImageCoefficient_path_summable (b : ℝ)
     (hb0 : 0 < b) (hb2 : b < 2) :
@@ -98,7 +112,7 @@ theorem matchedImageCoefficient_path_summable (b : ℝ)
   · apply h1'.congr
     intro k
     rw [matchedImageCoefficient_eq_pathTerm (b+2*(k:ℝ)) (by positivity)]
-    simp [matchedKernelPrefactor,imagePathTerm]
+    simp [matchedKernelPrefactor,imagePathTerm,div_eq_mul_inv]
   · apply h2'.congr
     intro k
     rw [matchedImageCoefficient_eq_pathTerm (2-b+2*(k:ℝ)) (by linarith [hb2])]
@@ -118,7 +132,7 @@ theorem matchedImageCoefficient_path_decomposition (b : ℝ)
         fun k => matchedKernelPrefactor*imagePathTerm b k := by
       funext k
       rw [matchedImageCoefficient_eq_pathTerm (b+2*(k:ℝ)) (by positivity)]
-      simp [imagePathTerm]
+      simp [imagePathTerm,div_eq_mul_inv]
     rw [he, tsum_mul_left]
   have h2' : (∑' k : ℕ, matchedImageCoefficient (2-b+2*(k:ℝ))) =
       matchedKernelPrefactor*(∑' k : ℕ, imagePathTerm (2-b) k) := by
@@ -141,7 +155,7 @@ theorem physicalImagePeriodCoefficient_eq_paths (x y : ℝ)
   unfold physicalImagePeriodCoefficient
   rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ]
   simp [physicalImageLimitLength,physicalImageBase]
-  <;> ring
+  ring_nf
 
 theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
     (hx : 0 < x) (hxy : x < y) (hy : y < 1) :
@@ -163,8 +177,11 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
       (∑' k : ℕ, A k) + (∑' k : ℕ, B k) +
         (∑' k : ℕ, C k) + (∑' k : ℕ, D k) := by
     have hper (k : ℕ) :
-        physicalImagePeriodCoefficient x y k = A k+B k+C k+D k := by
-      simpa [A,B,C,D] using physicalImagePeriodCoefficient_eq_paths x y hx hxy hy k
+        physicalImagePeriodCoefficient x y k = (A k+B k)+(C k+D k) := by
+      calc
+        _ = A k+B k+C k+D k := by
+          simpa [A,B,C,D] using physicalImagePeriodCoefficient_eq_paths x y hx hxy hy k
+        _ = _ := by ring
     have hA' : Summable A := by simpa [A] using hA.1
     have hB' : Summable B := by simpa [B] using hB.1
     have hC' : Summable C := by
@@ -175,21 +192,40 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
       have h := matchedImageCoefficient_path_summable (2-y+x)
         (by positivity) (by linarith [hy])
       simpa [D] using h.1
+    have hAB : HasSum (fun k : ℕ => A k+B k)
+        ((∑' k : ℕ, A k)+(∑' k : ℕ, B k)) :=
+      hA'.hasSum.add hB'.hasSum
+    have hCD : HasSum (fun k : ℕ => C k+D k)
+        ((∑' k : ℕ, C k)+(∑' k : ℕ, D k)) :=
+      hC'.hasSum.add hD'.hasSum
+    have hAll := hAB.add hCD
     calc
-      _ = ∑' k : ℕ, (A k+B k+C k+D k) := tsum_congr hper
-      _ = _ := by
-        rw [tsum_add hA' (hB'.add (hC'.add hD'))]
-        rw [tsum_add hB' (hC'.add hD')]
-        rw [tsum_add hC' hD']
-        ring
+      _ = ∑' k : ℕ, ((A k+B k)+(C k+D k)) := tsum_congr hper
+      _ = _ := hAll.tsum_eq
   have hAD := matchedImageCoefficient_path_decomposition (y-x)
     (sub_pos.mpr hxy) (by linarith [hy])
   have hBC := matchedImageCoefficient_path_decomposition (x+y)
     (add_pos hx (by linarith [hxy])) (by linarith [hy])
   have hneg := imageSum_neg (y-x)
+  have hAD' : matchedKernelPrefactor*imageSum (y-x) =
+      (∑' k : ℕ, A k)+(∑' k : ℕ, D k) := by
+    simpa [A,D] using hAD
+  have hBC' : matchedKernelPrefactor*imageSum (x+y) =
+      (∑' k : ℕ, B k)+(∑' k : ℕ, C k) := by
+    simpa [B,C] using hBC
+  have hseries :
+      (∑' k : ℕ, A k)+(∑' k : ℕ, B k)+
+        (∑' k : ℕ, C k)+(∑' k : ℕ, D k) =
+      ((∑' k : ℕ, A k)+(∑' k : ℕ, D k))+
+        ((∑' k : ℕ, B k)+(∑' k : ℕ, C k)) := by ring
   unfold matchedContinuumImageKernel imageKernel
-  rw [hsum, ← hAD, ← hBC, show x-y = -(y-x) by ring, hneg]
-  ring
+  calc
+    _ = (∑' k : ℕ, A k)+(∑' k : ℕ, B k)+
+        (∑' k : ℕ, C k)+(∑' k : ℕ, D k) := hsum
+    _ = _ := by
+      rw [hseries, ← hAD', ← hBC',
+        show x-y = -(y-x) by ring, imageSum_neg]
+      ring
 
 /-- Symmetric extension of the ordered-pair image limit to the full square. -/
 def matchedPhysicalImageKernel (x y : ℝ) : ℝ :=
@@ -208,7 +244,8 @@ theorem matchedPhysicalImageKernel_eq_imageKernel (x y : ℝ)
       have hs : imageKernel matchedKernelPrefactor y x =
           imageKernel matchedKernelPrefactor x y := by
         unfold imageKernel
-        rw [show x-y=-(y-x) by ring, imageSum_neg, add_comm]
+        rw [show x-y=-(y-x) by ring, imageSum_neg]
+        ring
       simp [matchedPhysicalImageKernel,hxy,hyx]
       exact h.trans hs
     · have he : x=y := le_antisymm (le_of_not_gt hyx) (le_of_not_gt hxy)
@@ -229,8 +266,7 @@ theorem ae_interior_of_restrict_Icc :
       y ∈ Ioo (0:ℝ) 1 := by
   filter_upwards [ (ae_ne_singleton_real 0).filter_mono ae_restrict_le,
     (ae_ne_singleton_real 1).filter_mono ae_restrict_le,
-    ae_restrict_mem (μ := (volume : Measure ℝ))
-      (s := Icc (0:ℝ) 1) measurableSet_Icc] with y h0 h1 hy
+    ae_restrict_mem measurableSet_Icc] with y h0 h1 hy
   exact ⟨lt_of_le_of_ne hy.1 (Ne.symm h0),
     lt_of_le_of_ne hy.2 h1⟩
 
