@@ -329,3 +329,10 @@ import PC631
 #print axioms PC631.concreteConductanceLowerConstant_pos
 #print axioms PC631.concretePhysicalConductance_lower
 #print axioms PC631.concretePhysicalConductance_pos
+#print axioms PC631.matchedPath_term_factor
+#print axioms PC631.matchedPathSum_factor
+#print axioms PC631.geom_sum_one_sub_mul
+#print axioms PC631.matchedPathSum_denominator
+#print axioms PC631.matchedBondTransfer_path_truncation
+#print axioms PC631.matchedBondTransfer_path_tail_sq
+#print axioms PC631.matchedBondTransfer_path_tail_upper

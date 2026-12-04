@@ -603,3 +603,11 @@ lower constant and positivity of every distinct pair of valid
 channels. These additions require fresh CI. The continuum image
 limit, variational convergence, stochastic moment estimates and
 original unconditional negation remain unproved in Lean.
+
+## Stage 34: exact finite image-path truncation
+
+MatchedPaths.lean adds 7 theorem drafts, expanding the four
+reflection paths and deriving their exact geometric remainder. The
+remainder has a quantitative Gaussian attenuation factor multiplying
+the previously verified Cauchy envelope. This is an input for the
+conductance continuum limit, not the limit itself. Fresh CI required.
