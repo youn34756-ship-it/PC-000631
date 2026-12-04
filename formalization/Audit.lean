@@ -342,3 +342,7 @@ import PC631
 #print axioms PC631.matchedScaledTransfer_rational_upper
 #print axioms PC631.matchedScaledPath_real_error
 #print axioms PC631.matchedScaledPath_phase_error
+#print axioms PC631.scaledMatchedDensity_integrable
+#print axioms PC631.scaledMatchedDensity_integral
+#print axioms PC631.scaledMatchedDensity_majorant_integrable
+#print axioms PC631.concretePhysicalConductance_scaled_integral

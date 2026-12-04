@@ -623,3 +623,15 @@ Fresh CI is required. Run 71 compiled MatchedLowerPhase; the sole
 MatchedLowerIntegral error was a definitionally equal composed
 function, corrected in a7d18ba. The last full audited baseline remains
 run 67 (309 theorem prints and 815 audited declarations).
+
+Run 73 compiled ConcreteConductanceFrequency, including reciprocity
+and the exact integral, but the full build remained blocked elsewhere.
+Commit 8d4a76e corrects the nested-power rewrite in MatchedPaths.
+
+## Stage 36: exact rescaled physical conductance integral
+
+ScaledConductanceIntegral.lean adds four theorem drafts for the
+Lebesgue frequency change of variable, integrability of the scaled
+squared transfer and its Cauchy majorant, and the exact identity for
+N^2*sqrt(N) times the physical conductance. These still require CI.
+The oscillatory cross terms and their continuum limit are not proved.
