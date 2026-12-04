@@ -51,7 +51,6 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     norm_cast
     rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
-    ring
 
 theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     imageSum b = (∑' k : ℕ, imagePathTerm b k) +
@@ -68,7 +67,7 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     norm_cast [Int.negSucc]
   have hpos (k : ℕ) : 0 ≤ b+2*(k:ℝ) := by positivity
   have hnegarg (k : ℕ) : b-2*((k:ℝ)+1) < 0 := by
-    have hk : 1 ≤ (k:ℝ)+1 := by positivity
+    have hk : 0 ≤ (k:ℝ) := Nat.cast_nonneg k
     nlinarith
   change (∑' j : ℤ, f j) = _
   rw [tsum_of_nat_of_neg_add_one hnat hneg]
@@ -100,7 +99,8 @@ theorem imageSum_neg (b : ℝ) : imageSum (-b) = imageSum b := by
       apply tsum_congr
       intro j
       exact hterm j
-    _ = _ := Equiv.tsum_eq (Equiv.neg ℤ) _
+    _ = _ := Equiv.tsum_eq (Equiv.neg ℤ)
+      (fun j : ℤ => 1/|b+2*(j:ℝ)|^(5/2:ℝ))
 
 theorem matchedImageCoefficient_path_summable (b : ℝ)
     (hb0 : 0 < b) (hb2 : b < 2) :
@@ -144,7 +144,6 @@ theorem matchedImageCoefficient_path_decomposition (b : ℝ)
       simp [imagePathTerm,div_eq_mul_inv]
     rw [he, tsum_mul_left]
   rw [h1',h2']
-  ring
 
 theorem physicalImagePeriodCoefficient_eq_paths (x y : ℝ)
     (hx : 0 < x) (hxy : x < y) (hy : y < 1) (k : ℕ) :
@@ -212,12 +211,28 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
     funext k
     apply congrArg matchedImageCoefficient
     ring
+  have hDsum : (∑' k : ℕ, matchedImageCoefficient (2-(y-x)+2*(k:ℝ))) =
+      (∑' k : ℕ, D k) := by
+    apply tsum_congr
+    intro k
+    dsimp [D]
+    congr 1
+    ring
+  have hCsum : (∑' k : ℕ, matchedImageCoefficient (2-(x+y)+2*(k:ℝ))) =
+      (∑' k : ℕ, C k) := by
+    apply tsum_congr
+    intro k
+    dsimp [C]
+    congr 1
+    ring
   have hAD' : matchedKernelPrefactor*imageSum (y-x) =
       (∑' k : ℕ, A k)+(∑' k : ℕ, D k) := by
-    simpa [A] using hAD.trans (congrArg (fun t => (∑' k : ℕ, matchedImageCoefficient (y-x+2*(k:ℝ)))+t) (by rw [← hDfun]; rfl))
+    simpa [A] using hAD.trans
+      (congrArg (fun t => (∑' k : ℕ, A k)+t) hDsum)
   have hBC' : matchedKernelPrefactor*imageSum (x+y) =
       (∑' k : ℕ, B k)+(∑' k : ℕ, C k) := by
-    simpa [B] using hBC.trans (congrArg (fun t => (∑' k : ℕ, matchedImageCoefficient (x+y+2*(k:ℝ)))+t) (by rw [← hCfun]; rfl))
+    simpa [B] using hBC.trans
+      (congrArg (fun t => (∑' k : ℕ, B k)+t) hCsum)
   have hseries :
       (∑' k : ℕ, A k)+(∑' k : ℕ, B k)+
         (∑' k : ℕ, C k)+(∑' k : ℕ, D k) =
