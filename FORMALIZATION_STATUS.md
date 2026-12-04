@@ -562,3 +562,17 @@ identity checks that the bath weight one is exactly recovered, so the
 upper estimate applies to actual weighted physical channels. Fresh CI
 is required. Lower bounds, continuum conductance convergence and
 stochastic covariance limits remain outstanding.
+
+Run 66 compiled ConcreteBondConductance successfully, but failed in
+bath endpoint rewriting and the conjugate norm. Commit 71a2583
+corrects these errors; fresh full audit still required.
+
+## Stage 31: quantitative reflection-phase lower estimate
+
+MatchedLowerPhase.lean adds 7 theorem drafts. A phase near
+cosine -1 has good cosine at both double and quadruple angles.
+Consequently two reflection factors cannot obstruct all three scales.
+This gives a uniform pointwise lower estimate at good phases, with
+an explicit positive constant. Integration over a phase interval
+using three tan changes of variables remains to be completed.
+No full conductance lower bound or original negation is claimed.

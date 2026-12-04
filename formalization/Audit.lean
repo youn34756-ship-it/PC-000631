@@ -309,3 +309,10 @@ import PC631
 #print axioms PC631.channelGramian_weight_rescale
 #print axioms PC631.concretePhysicalConductance_eq_padded
 #print axioms PC631.concretePhysicalConductance_upper
+#print axioms PC631.badReflectionPhase_doubles
+#print axioms PC631.goodReflectionPhase_pair
+#print axioms PC631.matchedR_pow_phase
+#print axioms PC631.matchedImageFactor_norm_sq_lower
+#print axioms PC631.matchedBondPrefactor_lower
+#print axioms PC631.matchedDenominator_sq_upper
+#print axioms PC631.matchedBondTransfer_good_lower
