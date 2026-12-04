@@ -711,3 +711,13 @@ import PC631
 #print axioms PC631.physicalFullRowDensity_error_integral
 #print axioms PC631.pc631_marginal_L1_contract
 #print axioms PC631.physicalInteriorRowDensity_L1_limit
+#print axioms PC631.oddTemperature_measurable
+#print axioms PC631.imageSum_measurable
+#print axioms PC631.physicalTemperatureEnergyDensity_measurable
+#print axioms PC631.physicalTemperatureEnergyDensity_integrable_of_total
+#print axioms PC631.physicalTemperatureEnergyDensity_integral_of_total
+#print axioms PC631.physicalSourceDensity_eq_open
+#print axioms PC631.physicalSourceDensity_integrable_of_total
+#print axioms PC631.physicalSourceDensity_integral_of_total
+#print axioms PC631.physicalSourceDensity_not_constant_of_total
+#print axioms PC631.physicalInteriorRowDensity_actual_L1_limit

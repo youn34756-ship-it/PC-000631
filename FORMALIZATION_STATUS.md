@@ -944,3 +944,7 @@ PhysicalCurrentLimit.lean adds 10 theorem drafts to squeeze the actual rescaled 
 ## Stage 74: strong energy and source-row convergence
 
 SourceMarginalConvergence.lean adds 9 theorem drafts for nonnegative L1 convergence from a.e. convergence and total masses (Scheffe), exact physical row integration, the right bath contribution, L1 contraction of the marginal, and the interior source-row limit under the explicit total energy and integrability inputs. This module depends on the verified stage 60 grid machinery and can compile independently of the new spectral minimizer modules. Pending CI. The inputs must still be discharged using the physical current proof.
+
+## Stage 75: instantiate the continuum source density and its nonconstancy
+
+PhysicalSourceLimit.lean adds 10 theorem drafts discharging the measurable and integrable density inputs by the actual total energy, computing the positive marginal integral, ruling out all a.e. constants, and assembling the actual L1 convergence of the interior source row. Pending CI. The stationary covariance equation and its continuum operator identification are still open.
