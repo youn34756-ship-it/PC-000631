@@ -15,3 +15,5 @@ import PC631.OddTemperature
 import PC631.ExplicitSource
 import PC631.GridBaire
 import PC631.GridDominatedLimit
+import PC631.NetworkVariation
+import PC631.PoissonLift

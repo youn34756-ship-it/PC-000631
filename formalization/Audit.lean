@@ -138,3 +138,15 @@ import PC631
 #print axioms PC631.covarianceSubsequence_dense_local_bound
 #print axioms PC631.rectangle_grid_integral_limit
 #print axioms PC631.rectangle_grid_test_identification
+#print axioms PC631.network_green
+#print axioms PC631.network_energy_pairing
+#print axioms PC631.network_energy_nonneg
+#print axioms PC631.network_energy_expand
+#print axioms PC631.network_poisson_variation
+#print axioms PC631.network_poisson_minimizes
+#print axioms PC631.rankOne_sandwich
+#print axioms PC631.exchangeAdjoint_smul
+#print axioms PC631.exchangeAdjoint_damped
+#print axioms PC631.gramian_row_laplacian
+#print axioms PC631.gramian_adjoint_lift
+#print axioms PC631.poisson_adjoint_corrector

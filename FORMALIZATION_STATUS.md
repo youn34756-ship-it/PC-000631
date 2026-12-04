@@ -256,3 +256,18 @@ Verified baseline: run 47290584775, commit 4f68721319d27fd67405150e7e0a5d89ac312
 failed at two calls to the product almost-everywhere theorem, which lives
 in MeasureTheory.Measure. The qualified identifier is now used; this
 revision needs CI. No full disproof has been established.
+
+## Stage 17: discrete Poisson correctors and their exact adjoint lift
+
+Verified baseline: run 47291198753, commit dc2ca02737819288a1db53e2d0d049aa67d042f2,
+all 138 theorem prints and 272 namespace declarations passed.
+NetworkVariation.lean and PoissonLift.lean add 12 theorem drafts:
+finite network Green identity, exact variational difference, Poisson
+minimality, rank-one matrix sandwich, swap expansion into damped drift
+and reinjection, and the scaled adjoint corrector identity (20).
+The lift is conditional on the physical Gramian equations, partition,
+unit rank-one channels and discrete Poisson equation, not on the desired
+macroscopic weak equation. Physical instantiation, positivity of the
+Gramians, conductance asymptotics (8)-(9), compactness (11), convergence
+(19)-(22) and the fourth-moment limit remain outstanding.
+The new modules require actual compilation and standard-axiom audit.
