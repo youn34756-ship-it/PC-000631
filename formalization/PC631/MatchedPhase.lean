@@ -45,6 +45,7 @@ theorem matchedPhase_cubic_error (w : ℝ) (hw : 0 ≤ w) :
       (x^2-1+1/(1+x^2)) x := by
     have h := (((hasDerivAt_pow 3 x).div_const 3).sub
       (hasDerivAt_id x)).add (Real.hasDerivAt_arctan x)
+    change HasDerivAt (fun t : ℝ => t^3/3-t+Real.arctan t) _ x at h
     convert h using 1 <;> norm_num <;> ring
   have hm1 : Monotone (fun t : ℝ => t-Real.arctan t) := by
     apply monotone_of_deriv_nonneg (fun x => (h1 x).differentiableAt)
@@ -64,6 +65,6 @@ theorem matchedPhase_cubic_error (w : ℝ) (hw : 0 ≤ w) :
   have hu := hm2 hw
   norm_num at hl hu
   rw [matchedK_im]
-  exact ⟨hl, by linarith⟩
+  exact ⟨sub_nonneg.mpr hl, by linarith⟩
 
 end PC631

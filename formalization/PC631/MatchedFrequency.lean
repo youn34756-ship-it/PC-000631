@@ -110,7 +110,7 @@ theorem matchedBondTransfer_rational_upper (w : ℝ) (ell d m n : ℕ)
       rw [he]
       have h3 : 1/(d : ℝ) ≤ 3/(d : ℝ) :=
         div_le_div_of_nonneg_right (by norm_num) hdR.le
-      exact add_le_add_left (h1.trans h3) _
+      exact add_le_add (le_refl (w^2)) (h1.trans h3)
     have hs : (w^2+1/(ell : ℝ))^2 ≤ ((3/(d : ℝ))*q)^2 := by
       gcongr
     have hp : q^3 ≤ (1+w^2)^(d+2) := three_block_bernoulli w d

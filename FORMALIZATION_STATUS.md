@@ -365,3 +365,8 @@ rational comparison, and a lambda application not reduced before
 rewriting. This revision handles those explicitly. The latest full
 axiom audit is still the 167-theorem baseline; the new combined build
 and phase/physical-integral modules await verification.
+
+Run 47296423136 reduced the new frequency and phase errors to an
+additive comparison and two function/inequality elaborations. This
+revision fixes these directly; fresh CI is necessary. MatchedRoot and
+MatchedBond compiled, but the project-wide audit did not run.
