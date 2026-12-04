@@ -387,3 +387,9 @@ import PC631
 #print axioms PC631.scaledTruncatedDensity_error
 #print axioms PC631.scaledTruncatedDensity_integrable
 #print axioms PC631.scaledTruncatedDensity_integral_error
+#print axioms PC631.scaledPathCross_diag
+#print axioms PC631.scaledFinitePathDensity_eq_cross
+#print axioms PC631.scaledPathCross_integrable
+#print axioms PC631.scaledFinitePathDensity_integral_eq_cross
+#print axioms PC631.pc631_finset_sum_tendsto
+#print axioms PC631.scaledFinitePathDensity_integral_tendsto

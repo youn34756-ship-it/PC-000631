@@ -700,3 +700,17 @@ inequality, without restricting to low frequency. The proposed uniform
 integral truncation error is (108/delta^2)*pi/sqrt(delta*K). This is
 the needed quantitative control for sending K to infinity after
 finite-image convergence. Fresh CI required.
+
+Run 87 compiled MatchedPathLimit but hit natural-index inference in
+MatchedPathDiagonal. Commit d1a3ccf annotates the index; 3fdaf4e does
+the same for eventual bounds in MatchedPathCross.
+
+## Stage 43: assembly of a finite image sum
+
+MatchedFinitePathLimit.lean adds 6 theorem drafts. It expands
+the finite squared transfer exactly into all complex cross terms,
+commutes the finite sum with integration and the limit, and uses the
+actual diagonal and cross limits. The result still requires CI and
+must be instantiated with the physical reflected lengths. The
+infinite image limit and remaining stochastic argument are not yet
+formalized.

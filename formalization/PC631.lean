@@ -48,3 +48,4 @@ import PC631.MatchedPathLimit
 import PC631.MatchedPathDiagonal
 import PC631.MatchedPathCross
 import PC631.MatchedTailUniform
+import PC631.MatchedFinitePathLimit
