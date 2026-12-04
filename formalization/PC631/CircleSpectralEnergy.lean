@@ -48,6 +48,11 @@ local instance physicalCirclePeriod : Fact (0 < (2:ℝ)) := ⟨by norm_num⟩
 def physicalCircleMeasure : Measure PhysicalCircle :=
   AddCircle.haarAddCircle
 
+instance physicalCircleMeasure_rightInvariant :
+    physicalCircleMeasure.IsAddRightInvariant := by
+  unfold physicalCircleMeasure
+  infer_instance
+
 instance physicalCircleMeasure_probability : IsProbabilityMeasure physicalCircleMeasure := by
   unfold physicalCircleMeasure
   infer_instance
@@ -125,6 +130,8 @@ theorem circle_continuous_parseval (g : C(PhysicalCircle,ℂ)) :
       (AddCircle.haarAddCircle : Measure PhysicalCircle) g] with x hx
     change G x = g x at hx
     rw [hx]
+  change HasSum (fun n : ℤ => ‖fourierCoeff g n‖^2)
+    (∫ x, ‖G x‖^2 ∂physicalCircleMeasure) at h
   rw [he] at h
   exact h
 
@@ -170,7 +177,13 @@ theorem circle_weighted_increment_spectral
       intro n
       rw [mul_assoc]
     _ = _ := by
-      rw [lintegral_tsum (fun n => ((hW.mul (hm n)).mul_const _).aemeasurable)]
+      let H : ℤ → PhysicalCircle → ℝ≥0∞ := fun n t =>
+        (W t * ENNReal.ofReal (‖fourier n t-1‖^2)) *
+          ENNReal.ofReal (‖fourierCoeff f n‖^2)
+      have hH (n : ℤ) : AEMeasurable (H n) physicalCircleMeasure :=
+        ((hW.mul (hm n)).mul_const _).aemeasurable
+      change (∫⁻ t, ∑' n : ℤ, H n t ∂physicalCircleMeasure) = _
+      rw [lintegral_tsum hH]
       apply tsum_congr
       intro n
       exact lintegral_mul_const _ (hW.mul (hm n))
