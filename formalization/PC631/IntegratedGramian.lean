@@ -78,10 +78,10 @@ theorem integratedGramian_lyapunov (F Ft Q : R)
       (L (gramianIntegrand F Ft Q t)) t := by
     have h := ((hasDerivAt_exp_smul_const' F t).mul_const Q).mul
       (hasDerivAt_exp_smul_const Ft t)
-    convert h using 1 <;> try rfl <;>
-      simp only [L, ContinuousLinearMap.add_apply,
-        ContinuousLinearMap.mul_apply', ContinuousLinearMap.flip_apply,
-        gramianIntegrand, timePropagator] <;> noncomm_ring
+    convert h using 1 <;> try rfl
+    change F * (exp (t • F) * Q * exp (t • Ft)) +
+      (exp (t • F) * Q * exp (t • Ft)) * Ft = _
+    noncomm_ring
   have h := integral_Ioi_of_hasDerivAt_of_tendsto'
     (f := gramianIntegrand F Ft Q)
     (fun t _ => hder t) (L.integrable_comp hi) hz
@@ -156,7 +156,7 @@ theorem channelGramian_quadratic (F : E →L[ℂ] E) (u v : E) (c : ℝ)
   filter_upwards [] with t
   unfold gramianIntegrand
   rw [← adjoint_timePropagator F t, rankOne_channel_square]
-  simp
+  exact Complex.ofReal_re _
 
 theorem causalChannel_square_integrable (F : E →L[ℂ] E) (u v : E)
     (hc : ‖exp F‖ < 1) :
@@ -229,7 +229,7 @@ theorem channelGramian_internal_upper (F : E →L[ℂ] E) (u v : E) (c : ℝ)
     (causalChannel_memLp_two F u v hc) hT
   rw [channelGramian_causal_energy F u v c hc]
   have hh := mul_le_mul_of_nonneg_left h hc'
-  convert hh using 1 <;> try dsimp [f] <;> ring
+  convert hh using 1 <;> try dsimp [f] <;> try rw [mul_div_assoc] <;> ring
 
 end Hilbert
 end
