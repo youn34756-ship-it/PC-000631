@@ -68,9 +68,10 @@ theorem concretePhysicalConductance_frequency_of_lt (n a b : ℕ)
   have hi : Integrable (fun w => ‖H w‖^2) := matchedPhysicalBond_integrable (n+2) a b hab (by omega)
   rw [concretePaddedConductance_frequency n a b H hm hi
     (fun w => concretePaddedBond_transfer n a b w (by omega) hb)]
-  unfold matchedFrequencyIntegral
-  dsimp [H]
-  simp_rw [matchedPhysicalBond_eq_transfer_all _ (n+2) a b hab (by omega)]
+  have he : H = fun w => matchedBondTransfer w (n+2) (b-a) (2*a+1) (2*(n+2-b)-1) :=
+    funext (fun w => matchedPhysicalBond_eq_transfer_all w (n+2) a b hab (by omega))
+  rw [he]
+  rfl
 
 theorem concretePhysicalConductance_nonneg (n a b : ℕ) :
     0 ≤ concretePhysicalConductance n a b := by
