@@ -303,3 +303,18 @@ complex frequency. It does not yet prove uniqueness of the physical
 matrix resolvent or its representation of the actual Gramians, the
 frequency branch estimates, Parseval, the d^(-5/2) conductance bounds,
 or the continuum limit. Compilation and axiom audit are pending.
+
+## Stage 19: exact critical matched-friction characteristic root
+
+Verified baseline: run 47294049492, commit a16bb9574dc34edf8b395500abf3ea7536147086;
+167 theorem prints and 373 namespace declarations passed all standard
+axiom checks. MatchedRoot.lean adds 29 theorem drafts specializing
+the existing admissible counterexample parameters K=lambda=gamma=1.
+At these parameters r(iw)=1/(1+iw), k=log(1+iw), exactly. The real
+attenuation bounds, quartic error, direct Gaussian bounds, repeated
+image denominator estimate, and pointwise internal transfer envelope
+are derived from elementary identities instead of a general complex
+branch expansion. Identification of the bond transfer with the physical
+resolvent, Parseval, phase estimates, frequency integration, lower
+conductance bound and continuum limit are still open. No full disproof
+or new verified theorem is claimed until CI returns.
