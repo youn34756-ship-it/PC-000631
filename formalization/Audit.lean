@@ -491,3 +491,9 @@ import PC631
 #print axioms PC631.gridHolderExtension_modulus
 #print axioms PC631.gridHolderExtension_continuous
 #print axioms PC631.concreteGrid_extension_at_node
+#print axioms PC631.gridHolderMap_apply
+#print axioms PC631.quarterRoot_one
+#print axioms PC631.quarterRoot_scaled_tendsto_zero
+#print axioms PC631.conductanceFloor_sample_error
+#print axioms PC631.gridHolderExtension_floor_error
+#print axioms PC631.concreteGrid_uniform_subseq

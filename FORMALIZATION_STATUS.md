@@ -847,3 +847,17 @@ the uniform discrete modulus and all grid values. This is an alternative
 to piecewise-linear interpolation; no change is made to physical data
 or the conductance energy. Fresh CI required. Compactness on [0,1]
 and the liminf/recovery proof still need to be completed.
+
+Run 135 passed the recursive discrete Morrey theorem and namespace
+axiom audit (1177 declarations). Run 136 found only an explicit
+quarter-root nonnegativity goal in the rescaling module, repaired
+in commit ed0dc0d.
+
+## Stage 57: physical grid compactness by Arzela-Ascoli
+
+ConcreteGridCompactness.lean adds 6 theorem drafts including
+the exact floor-grid error and uniform subsequential compactness for
+energy-bounded profiles with fixed endpoints. The continuous extension
+is used only for compactness and reproduces the grid values exactly.
+Fresh CI required; liminf, recovery, minimizer convergence and the
+microscopic covariance theorem remain outstanding.
