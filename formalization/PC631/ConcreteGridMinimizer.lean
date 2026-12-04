@@ -53,7 +53,19 @@ theorem concreteFullGridEnergy_eq_networkEnergy (N : ℕ) (f : ℕ → ℝ)
     (∑ a ∈ Finset.range (N+1), ∑ b ∈ Finset.range (N+1), concreteEdgeEnergy N f a b) =
       Real.sqrt (N:ℝ)*((1/2:ℝ)*∑ a : Fin (N+1), ∑ b : Fin (N+1),
         concreteEdgeEnergy N f a.val b.val)
-  simp_rw [pc631_sum_fin_eq_range]
+  have hs : (∑ a : Fin (N+1), ∑ b : Fin (N+1),
+      concreteEdgeEnergy N f a.val b.val) =
+      ∑ a ∈ Finset.range (N+1), ∑ b ∈ Finset.range (N+1),
+        concreteEdgeEnergy N f a b := by
+    calc
+      _ = ∑ a : Fin (N+1), ∑ b ∈ Finset.range (N+1),
+          concreteEdgeEnergy N f a.val b := by
+        apply Finset.sum_congr rfl
+        intro a _
+        exact pc631_sum_fin_eq_range (N+1) (concreteEdgeEnergy N f a.val)
+      _ = _ := pc631_sum_fin_eq_range (N+1)
+        (fun a => ∑ b ∈ Finset.range (N+1), concreteEdgeEnergy N f a b)
+  rw [hs]
   ring
 
 /-- A solution of the actual physical network harmonic equation with
