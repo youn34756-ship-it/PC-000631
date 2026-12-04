@@ -42,12 +42,18 @@ theorem timePropagator_add (F : R) (s t : ℝ) :
     timePropagator F (s+t) = timePropagator F s * timePropagator F t := by
   unfold timePropagator
   rw [add_smul]
-  exact exp_add_of_commute (((Commute.refl F).smul_left s).smul_right t)
+  exact exp_add_of_commute_of_mem_ball (𝕂 := ℝ)
+    (((Commute.refl F).smul_left s).smul_right t)
+    ((expSeries_radius_eq_top ℝ R).symm ▸ edist_lt_top _ _)
+    ((expSeries_radius_eq_top ℝ R).symm ▸ edist_lt_top _ _)
 
 theorem timePropagator_nat (F : R) (n : ℕ) :
     timePropagator F (n : ℝ) = (exp F)^n := by
-  unfold timePropagator
-  rw [Nat.cast_smul_eq_nsmul, exp_nsmul]
+  induction n with
+  | zero => simp [timePropagator, exp_zero]
+  | succ n ih =>
+    rw [Nat.cast_succ, timePropagator_add, ih, pow_succ]
+    simp [timePropagator]
 
 /-- No spectral decay assumption beyond the one-step norm contraction. -/
 theorem timePropagator_exp_decay (F : R) (hc : ‖exp F‖ < 1) :
@@ -154,8 +160,7 @@ theorem timePropagator_integral_inverse (F : R) (hc : ‖exp F‖ < 1) :
 end RealAlgebra
 
 section ComplexAlgebra
-variable {R : Type*} [NormedRing R] [NormOneClass R] [NormedAlgebra ℝ R]
-  [NormedAlgebra ℂ R] [IsScalarTower ℝ ℂ R] [CompleteSpace R]
+variable {R : Type*} [NormedRing R] [NormOneClass R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
 def shiftedGenerator (F : R) (w : ℝ) : R :=
   F-algebraMap ℂ R (matchedZ w)
@@ -165,16 +170,20 @@ theorem timePropagator_imag_shift (F : R) (w t : ℝ) :
       Complex.exp (-(t:ℂ)*(w:ℂ)*Complex.I) • timePropagator F t := by
   let z : ℂ := -(t:ℂ)*(w:ℂ)*Complex.I
   have he : t • shiftedGenerator F w = algebraMap ℂ R z + t • F := by
-    unfold shiftedGenerator
+    change (t:ℂ) • (F-algebraMap ℂ R (matchedZ w)) =
+      algebraMap ℂ R z + (t:ℂ) • F
     rw [smul_sub, sub_eq_add_neg, add_comm]
     congr 1
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
-      ← smul_assoc, ← neg_smul]
+      smul_smul, ← neg_smul]
     congr 1
-    change -(t • matchedZ w) = z
-    simp [z, matchedZ, Complex.real_smul] <;> ring
+    dsimp [z, matchedZ]
+    ring
   unfold timePropagator
-  rw [he, exp_add_of_commute (Algebra.commute_algebraMap_left z (t • F)),
+  rw [he, exp_add_of_commute_of_mem_ball (𝕂 := ℂ)
+    (Algebra.commute_algebraMap_left z (t • F))
+    ((expSeries_radius_eq_top ℂ R).symm ▸ edist_lt_top _ _)
+    ((expSeries_radius_eq_top ℂ R).symm ▸ edist_lt_top _ _),
     ← algebraMap_exp_comm, ← Complex.exp_eq_exp_ℂ, ← Algebra.smul_def]
 
 theorem timePropagator_imag_shift_norm (F : R) (w t : ℝ) :
@@ -192,7 +201,9 @@ theorem causalResolvent_two_sided (F : R) (w : ℝ) (hc : ‖exp F‖ < 1) :
     causalResolvent F w*(algebraMap ℂ R (matchedZ w)-F) = 1 := by
   have he := timePropagator_imag_shift_norm F w 1
   have hs : ‖exp (shiftedGenerator F w)‖ < 1 := by
-    simp only [timePropagator, one_smul] at he
+    change ‖exp ((1 : ℝ) • shiftedGenerator F w)‖ =
+      ‖exp ((1 : ℝ) • F)‖ at he
+    rw [one_smul, one_smul] at he
     exact he.trans_lt hc
   have h := timePropagator_integral_inverse (shiftedGenerator F w) hs
   simpa [causalResolvent, shiftedGenerator, neg_sub] using h
@@ -205,14 +216,17 @@ def causalChannel (F : R) (L : R →L[ℂ] ℂ) : ℝ → ℂ :=
 theorem causalChannel_integrable (F : R) (L : R →L[ℂ] ℂ)
     (hc : ‖exp F‖ < 1) : Integrable (causalChannel F L) := by
   unfold causalChannel
-  exact (L.integrable_comp (timePropagator_integrableOn F hc)).indicator measurableSet_Ioi
+  exact (integrable_indicator_iff measurableSet_Ioi).2
+    (L.integrable_comp (timePropagator_integrableOn F hc))
 
 theorem causalChannel_fourier (F : R) (L : R →L[ℂ] ℂ)
     (w : ℝ) (hc : ‖exp F‖ < 1) :
     angularFourier (causalChannel F L) w = L (causalResolvent F w) := by
   have he := timePropagator_imag_shift_norm F w 1
   have hs : ‖exp (shiftedGenerator F w)‖ < 1 := by
-    simp only [timePropagator, one_smul] at he
+    change ‖exp ((1 : ℝ) • shiftedGenerator F w)‖ =
+      ‖exp ((1 : ℝ) • F)‖ at he
+    rw [one_smul, one_smul] at he
     exact he.trans_lt hc
   have hi := timePropagator_integrableOn (shiftedGenerator F w) hs
   rw [angularFourier_integral]

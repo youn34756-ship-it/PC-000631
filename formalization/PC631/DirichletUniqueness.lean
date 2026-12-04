@@ -49,7 +49,7 @@ theorem homogeneous_dirichlet_zero (r : R) (ell : ℕ) (u : ℤ → R)
       · subst n
         rw [Nat.cast_one, hmode1]
         dsimp [c]
-        field_simp
+        exact (div_mul_cancel₀ (u 1) hA).symm
       have hn2 : 2 ≤ n := by omega
       have hp := ih (n-1) (by omega) (by omega)
       have hpp := ih (n-2) (by omega) (by omega)

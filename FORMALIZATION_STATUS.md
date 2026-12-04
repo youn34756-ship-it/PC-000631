@@ -424,3 +424,11 @@ Run 47298240241 left a final reflexive-looking complex cast equality in
 the norm integral. An explicit definitional equality step is now added.
 Neither the Parseval nor the subsequent causal-resolvent module has
 passed a complete build after the last 218-theorem verified baseline.
+
+Run 47298537279 successfully built AngularParseval (seven new theorems),
+but failed in CausalResolvent and one base case of DirichletUniqueness.
+This revision uses the real/complex exponential-series radius directly,
+avoids incompatible independently supplied real and complex algebra
+structures, explicitly normalizes the time-one shift, uses the
+indicator integrability equivalence, and cancels the nonzero Wronskian
+factor directly. A full fresh build and audit remain necessary.
