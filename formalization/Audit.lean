@@ -734,3 +734,16 @@ import PC631
 #print axioms PC631.network_endpoint_minimizer_exists
 #print axioms PC631.concreteGrid_minimizer_exists
 #print axioms PC631.canonicalPhysicalGridTemperature_spec
+#print axioms PC631.concreteSite_inner
+#print axioms PC631.concretePaddedSite_inner
+#print axioms PC631.concretePaddedBond_inner
+#print axioms PC631.pc631_rankOne_weighted_inner
+#print axioms PC631.concreteWeightedProjector_inner
+#print axioms PC631.concreteWeightedProjector_sum_inner
+#print axioms PC631.concreteGenerator_adjoint_sum
+#print axioms PC631.concreteForwardGramian_lyapunov
+#print axioms PC631.concreteAdjointGramian_lyapunov
+#print axioms PC631.concreteLyapunov_injective
+#print axioms PC631.concreteAdjointLyapunov_injective
+#print axioms PC631.concreteForwardGramian_partition
+#print axioms PC631.concreteAdjointGramian_partition

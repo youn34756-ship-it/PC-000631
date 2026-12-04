@@ -952,3 +952,7 @@ PhysicalSourceLimit.lean adds 10 theorem drafts discharging the measurable and i
 ## Stage 76: existence of actual finite physical minimizers
 
 ConcreteGridExistence.lean adds 12 theorem drafts for clipping to the unit interval, compact-box minimization of the nonnegative physical network energy and an actual canonical sequence of endpoint minimizers. This supplies existence independently of the pending spectral results; it does not identify the stationary microscopic mean with that sequence. Pending CI.
+
+## Stage 77: concrete Gramian partition
+
+ConcreteGramianPartition.lean derives the damping sum from the actual incidence coordinates, with the physical endpoint and internal channel weights, and applies the integrated Lyapunov and uniqueness proofs to derive both Gramian partitions. This targets a missing concrete microscopic premise rather than adding an independent partition assumption. Pending CI. Stage 69 compiled successfully in run 47403629761; stage 76 also compiled, while the aggregate build still fails in stage 70 and stage 74. Repairs are queued in 47404271134.
