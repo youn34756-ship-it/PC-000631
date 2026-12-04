@@ -470,3 +470,12 @@ import PC631
 #print axioms PC631.finiteBlockMean_right_to_union
 #print axioms PC631.finiteBlockMean_interval_point_bound
 #print axioms PC631.fractionalGrid_pointwise_morrey
+#print axioms PC631.quarterRoot_nonneg
+#print axioms PC631.quarterRoot_mono
+#print axioms PC631.quarterRoot_zero
+#print axioms PC631.quarterRoot_mul
+#print axioms PC631.quarterRoot_div
+#print axioms PC631.quarterRoot_two_le
+#print axioms PC631.fractionalBlockRadius_rescale
+#print axioms PC631.fractionalGrid_pointwise_morrey_scaled
+#print axioms PC631.concreteGrid_morrey_bound

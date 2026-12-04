@@ -829,3 +829,12 @@ to singleton blocks. The resulting grid oscillation estimate is
 |f(a)-f(b)| <= 120 sqrt(E) sqrt(sqrt(b-a+1)), where E is the unscaled
 fractional grid energy. Fresh CI required. The rescaling, continuous
 interpolant equicontinuity and compactness are subsequent obligations.
+
+## Stage 55: physical grid quarter-power modulus
+
+ConcreteMorrey.lean adds 9 theorem drafts rescaling the
+block-average inequality and applying the physical conductance lower
+bound. The target modulus is 240*sqrt(C/c)*|x-y|^(1/4) when the full
+rescaled energy is bounded by C and c is the positive physical lower
+conductance constant. Fresh CI required. A continuous extension and
+uniform subsequential compactness are still required.
