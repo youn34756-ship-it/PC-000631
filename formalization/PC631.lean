@@ -71,3 +71,4 @@ import PC631.ConcreteGridRecovery
 import PC631.ConcreteGridMinimizer
 import PC631.CircleSpectralEnergy
 import PC631.FractionalModeMultiplier
+import PC631.PhysicalCircleMultiplier

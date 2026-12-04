@@ -902,3 +902,7 @@ CircleSpectralEnergy.lean adds 10 theorem drafts for exact two-periodicity of th
 FractionalModeMultiplier.lean adds 13 theorem drafts giving integrability and strict positivity of the scalar increment weight at frequency one, exact Lebesgue scaling to every frequency, and the |n*pi|^(3/2) law. Periodization, physical form identification and stationary covariance remain outstanding. Pending fresh CI.
 
 Verified baseline: run 47361588983 passed stage 62, including Lipschitz recovery and minimizer subsequence comparison.
+
+## Stage 65: periodization and actual circle Fourier weights
+
+PhysicalCircleMultiplier.lean adds 12 theorem drafts: partition of the real line into length-two cells, Lebesgue translation, exact nonnegative periodization, physical circle weight, normalized Haar integration and the exact |pi*n|^(3/2) spectral weight. Pending CI. The remaining folding identity, continuum minimizer identification and microscopic covariance proof are not claimed.

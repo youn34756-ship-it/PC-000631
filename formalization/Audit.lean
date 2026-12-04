@@ -571,3 +571,15 @@ import PC631
 #print axioms PC631.fractionalModeDensity_integrable
 #print axioms PC631.fractionalModeDensity_integral
 #print axioms PC631.fractionalIntegerMode_integral
+#print axioms PC631.imagePeriodCell_measurable
+#print axioms PC631.imagePeriodCell_cover
+#print axioms PC631.imagePeriodCell_disjoint
+#print axioms PC631.imagePeriodCell_translate
+#print axioms PC631.imageSum_ofReal_measurable
+#print axioms PC631.imageSum_periodization
+#print axioms PC631.physicalCircleWeight_measurable
+#print axioms PC631.physicalCircle_add_period
+#print axioms PC631.physicalCircleWeight_coe
+#print axioms PC631.physicalCircle_lintegral_fundamental
+#print axioms PC631.circleFourier_increment_norm_sq
+#print axioms PC631.physicalCircleModeWeight_eq
