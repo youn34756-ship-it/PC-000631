@@ -861,3 +861,12 @@ energy-bounded profiles with fixed endpoints. The continuous extension
 is used only for compactness and reproduces the grid values exactly.
 Fresh CI required; liminf, recovery, minimizer convergence and the
 microscopic covariance theorem remain outstanding.
+
+## Stage 58: exact physical floor-grid cell integration
+
+PhysicalGridCells.lean adds 10 theorem drafts showing that
+half-open cells partition the full-measure interior and have exactly
+1/N marginal mass, with the first singleton endpoint null. The grid
+integral is then exactly N^-2 times the finite table sum. Fresh CI
+required. This will connect the continuum integral to the physical
+finite energy rather than only establish a pointwise density limit.

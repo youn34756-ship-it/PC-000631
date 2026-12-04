@@ -63,3 +63,4 @@ import PC631.DiscreteMorrey
 import PC631.ConcreteMorrey
 import PC631.GridHolderExtension
 import PC631.ConcreteGridCompactness
+import PC631.PhysicalGridCells

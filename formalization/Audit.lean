@@ -497,3 +497,13 @@ import PC631
 #print axioms PC631.conductanceFloor_sample_error
 #print axioms PC631.gridHolderExtension_floor_error
 #print axioms PC631.concreteGrid_uniform_subseq
+#print axioms PC631.conductanceCell_measurable
+#print axioms PC631.conductanceFloor_mem_cell_iff
+#print axioms PC631.conductanceFloor_lt_mesh
+#print axioms PC631.conductanceCell_subset_unit_halfopen
+#print axioms PC631.conductanceCell_restricted_mass
+#print axioms PC631.conductancePairCell_measurable
+#print axioms PC631.conductancePairCell_real_mass
+#print axioms PC631.floorGridTable_cell_expansion
+#print axioms PC631.floorGridTable_integrable
+#print axioms PC631.floorGridTable_integral
