@@ -44,7 +44,7 @@ theorem geom_sum_one_sub_mul (r : ℂ) (K : ℕ) :
 theorem matchedPathSum_denominator (r : ℂ) (ell d m n K : ℕ) :
     matchedPathSum r ell d m n K*(1-r^(2*ell)) =
       r^d*(1+r^m)*(1+r^n)*(1-r^(2*ell*K)) := by
-  rw [matchedPathSum_factor, mul_assoc, geom_sum_one_sub_mul, pow_mul]
+  rw [matchedPathSum_factor, mul_assoc, geom_sum_one_sub_mul, ← pow_mul]
 
 /-- Exact path truncation, including the finite-size remainder. -/
 theorem matchedBondTransfer_path_truncation (w : ℝ) (ell d m n K : ℕ)
