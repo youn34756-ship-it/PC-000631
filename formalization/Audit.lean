@@ -336,3 +336,9 @@ import PC631
 #print axioms PC631.matchedBondTransfer_path_truncation
 #print axioms PC631.matchedBondTransfer_path_tail_sq
 #print axioms PC631.matchedBondTransfer_path_tail_upper
+#print axioms PC631.scaledFrequency_sq
+#print axioms PC631.scaledFrequency_fourth
+#print axioms PC631.matchedScaledPrefactor
+#print axioms PC631.matchedScaledTransfer_rational_upper
+#print axioms PC631.matchedScaledPath_real_error
+#print axioms PC631.matchedScaledPath_phase_error

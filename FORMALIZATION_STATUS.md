@@ -611,3 +611,15 @@ reflection paths and deriving their exact geometric remainder. The
 remainder has a quantitative Gaussian attenuation factor multiplying
 the previously verified Cauchy envelope. This is an input for the
 conductance continuum limit, not the limit itself. Fresh CI required.
+
+## Stage 35: scaled-frequency quantitative envelopes
+
+MatchedScale.lean adds 6 theorem drafts: an exact scaled
+prefactor, an integrable scaled Cauchy envelope for d/N bounded away
+from zero, and explicit real attenuation and phase errors for path
+length O(N). These are inputs to dominated convergence and the
+oscillatory cross-term limit; neither limit is asserted yet.
+Fresh CI is required. Run 71 compiled MatchedLowerPhase; the sole
+MatchedLowerIntegral error was a definitionally equal composed
+function, corrected in a7d18ba. The last full audited baseline remains
+run 67 (309 theorem prints and 815 audited declarations).
