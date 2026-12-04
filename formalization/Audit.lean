@@ -346,3 +346,9 @@ import PC631
 #print axioms PC631.scaledMatchedDensity_integral
 #print axioms PC631.scaledMatchedDensity_majorant_integrable
 #print axioms PC631.concretePhysicalConductance_scaled_integral
+#print axioms PC631.angularPhase_norm
+#print axioms PC631.angularPhase_mul_integrable
+#print axioms PC631.angularFourier_L1_difference
+#print axioms PC631.angularFourier_vanishes_at_infinity
+#print axioms PC631.angularFourier_varying_amplitude
+#print axioms PC631.angularFourier_dominated_amplitude

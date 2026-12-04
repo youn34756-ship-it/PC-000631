@@ -635,3 +635,18 @@ Lebesgue frequency change of variable, integrability of the scaled
 squared transfer and its Cauchy majorant, and the exact identity for
 N^2*sqrt(N) times the physical conductance. These still require CI.
 The oscillatory cross terms and their continuum limit are not proved.
+
+Run 78 compiled MatchedLowerPhase, MatchedLowerIntegral,
+ConcreteConductanceFrequency, ConcreteConductanceLower and MatchedPaths.
+Thus the scalar and physical two-sided conductance proofs have compiled;
+the aggregate audit was still blocked by the newer MatchedScale module.
+Commit 3d200e4 fixes the remaining fourth/cubic power rewrites.
+
+## Stage 37: varying-amplitude oscillatory integrals
+
+OscillatoryIntegral.lean adds 6 theorem drafts, deriving the
+angular-frequency Riemann--Lebesgue limit and its robustness under
+L1/dominated amplitude perturbations. This is the analytic mechanism
+for eliminating cross terms of distinct reflected path lengths.
+The concrete amplitude convergence and continuum kernel have not yet
+been formalized. Fresh CI is required.

@@ -42,3 +42,4 @@ import PC631.ConcreteConductanceLower
 import PC631.MatchedPaths
 import PC631.MatchedScale
 import PC631.ScaledConductanceIntegral
+import PC631.OscillatoryIntegral
