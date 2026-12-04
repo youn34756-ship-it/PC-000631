@@ -352,3 +352,7 @@ import PC631
 #print axioms PC631.angularFourier_vanishes_at_infinity
 #print axioms PC631.angularFourier_varying_amplitude
 #print axioms PC631.angularFourier_dominated_amplitude
+#print axioms PC631.gaussianFourth_integrable
+#print axioms PC631.gaussianFourth_one
+#print axioms PC631.gaussianFourth_integral
+#print axioms PC631.matchedImage_continuum_coefficient

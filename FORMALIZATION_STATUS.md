@@ -650,3 +650,9 @@ L1/dominated amplitude perturbations. This is the analytic mechanism
 for eliminating cross terms of distinct reflected path lengths.
 The concrete amplitude convergence and continuum kernel have not yet
 been formalized. Fresh CI is required.
+
+Verified baseline: run 79, commit 3d200e4, passed full build and axiom audit (346 theorem prints / 897 namespace declarations). Both physical conductance bounds, reciprocity, path truncation, scaling and the integrable majorant are verified. Run 80 found a constant-inference error in OscillatoryIntegral, corrected in b775aaf; fresh CI is required.
+
+## Stage 38: exact fourth Gaussian moment
+
+GaussianMoment.lean adds four theorem drafts computing the exact single-path continuum coefficient using the Gamma integral and Lebesgue scaling. The actual continuum image limit and unconditional conjecture negation remain unproved. Fresh CI required.
