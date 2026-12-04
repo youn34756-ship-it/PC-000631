@@ -33,7 +33,7 @@ theorem complexDampedFlow_zero (F : E →L[ℂ] E) (x : E) :
 theorem complexDampedFlow_deriv (F : E →L[ℂ] E) (x : E) (t : ℝ) :
     HasDerivAt (complexDampedFlow F x) (F (complexDampedFlow F x t)) t := by
   let L := (ContinuousLinearMap.apply ℂ E x).restrictScalars ℝ
-  exact L.hasFDerivAt.comp_hasDerivAt (hasDerivAt_exp_smul_const' F t)
+  exact L.hasFDerivAt.comp_hasDerivAt t (hasDerivAt_exp_smul_const' F t)
 
 /-- A dissipative trajectory cannot preserve a nonzero initial norm
 over a unit interval if two observations determine the state. -/
@@ -81,7 +81,7 @@ theorem complex_dissipative_flow_strict (F : E →L[ℂ] E) (D : E →L[ℂ] V)
     filter_upwards [Ioo_mem_nhds hm.1 hm.2] with s hs
     exact hD s hs
   have hDder : HasDerivAt (fun t => D (u t)) (D (F (u m))) m := by
-    exact (D.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt (complexDampedFlow_deriv F x m)
+    exact (D.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt m (complexDampedFlow_deriv F x m)
   have hDz : HasDerivAt (fun t => D (u t)) 0 m :=
     (hasDerivAt_const m (0 : V)).congr_of_eventuallyEq hDloc
   have huz : u m = 0 := hobs (u m) (hD m hm) (hDder.unique hDz)
