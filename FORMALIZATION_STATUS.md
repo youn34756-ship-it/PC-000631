@@ -775,3 +775,12 @@ conductance upper bound. Fresh CI required.
 The short-bond estimate has also been sharpened to a uniform O(sqrt(delta)) bound whenever M≤delta*N, making the near-diagonal limit passage quantitative. Fresh CI required.
 
 The short-bond O(sqrt(delta)) estimate has now also been instantiated directly for samples of any continuum Lipschitz profile, completing the regularity-to-discrete-energy step. Fresh CI required.
+
+## Stage 49: concrete separated-grid energy limit
+
+ConcreteGridEnergy.lean adds 7 theorem drafts for the
+actual rescaled floor-grid conductance: nonnegativity, symmetry,
+pointwise convergence off the diagonal and reflection line, an explicit
+uniform bound on separated pairs, and the sampled continuous-profile
+energy-density limit. Fresh CI required. Dominated integration and the
+form-domain compactness and recovery arguments remain outstanding.

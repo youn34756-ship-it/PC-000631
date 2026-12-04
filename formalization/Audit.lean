@@ -434,3 +434,10 @@ import PC631
 
 #print axioms PC631.concreteShortBondEnergy_small_fraction
 #print axioms PC631.concreteSampledShortBondEnergy_small_fraction
+#print axioms PC631.scaledConductanceGrid_nonneg
+#print axioms PC631.scaledConductanceGrid_symm
+#print axioms PC631.scaledConductanceGrid_limit_ordered
+#print axioms PC631.scaledConductanceGrid_limit
+#print axioms PC631.conductanceFloor_gap_lower
+#print axioms PC631.scaledConductanceGrid_separated_upper
+#print axioms PC631.sampledGridEnergyDensity_limit
