@@ -196,3 +196,10 @@ import PC631
 #print axioms PC631.matchedBondPrefactor_global_bound
 #print axioms PC631.matchedBondTransfer_envelope
 #print axioms PC631.matchedBondTransfer_gaussian_upper
+#print axioms PC631.imageNumerator_separable
+#print axioms PC631.leftPath_difference
+#print axioms PC631.rightPath_difference
+#print axioms PC631.matchedMomentumTransfer_separable
+#print axioms PC631.matchedPhysicalBond_formula
+#print axioms PC631.matchedPhysicalBond_eq_transfer
+#print axioms PC631.matchedPhysicalBond_gaussian_upper

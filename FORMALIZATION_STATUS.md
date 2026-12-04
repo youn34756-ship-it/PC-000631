@@ -318,3 +318,10 @@ branch expansion. Identification of the bond transfer with the physical
 resolvent, Parseval, phase estimates, frequency integration, lower
 conductance bound and continuum limit are still open. No full disproof
 or new verified theorem is claimed until CI returns.
+
+MatchedBond.lean adds 7 theorem drafts connecting the matched-root
+transfer to the actual normalized mixed difference of four scalar
+Dirichlet Green entries. This transfers the small-frequency envelope
+to the discrete resolvent, rather than an independently defined kernel.
+CI remains pending. Matrix-resolvent identification, actual Gramian
+frequency representation, integration and lower bounds are still open.
