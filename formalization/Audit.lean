@@ -126,3 +126,15 @@ import PC631
 #print axioms PC631.gridIndex_eventually_constant
 #print axioms PC631.covarianceGrid_continuous
 #print axioms PC631.covarianceGrid_dense_local_bound
+#print axioms PC631.realCovarianceGrid_measurable
+#print axioms PC631.realCovarianceGrid_restrict
+#print axioms PC631.ae_irrational_real
+#print axioms PC631.rectangleMeasure_ae_mem
+#print axioms PC631.rectangleMeasure_ae_irr
+#print axioms PC631.realOffDiagonalInterior_open
+#print axioms PC631.liftInteriorPair_point
+#print axioms PC631.interiorPair_open_lift
+#print axioms PC631.commonBound_ambient_patch
+#print axioms PC631.covarianceSubsequence_dense_local_bound
+#print axioms PC631.rectangle_grid_integral_limit
+#print axioms PC631.rectangle_grid_test_identification

@@ -238,3 +238,15 @@ error for covarianceGrid, due to the real floor function. The fix marks
 the definition noncomputable; the theorem statements are unchanged.
 Run 47289235077 is the last confirmed full success: 114 theorem prints
 and 232 namespace declarations within the standard axiom allowlist.
+
+## Stage 16: local dominated convergence of actual covariance grids
+
+GridDominatedLimit.lean adds 12 theorem drafts: measurability of
+floor-indexed real grids, null rational coordinate lines, the ambient
+open lift of common-bound relative interiors, the subsequence Baire
+argument, local dominated convergence against bounded test weights,
+and equality of tested integrals when the microscopic weak limit is
+known. The measure is explicitly the product of restricted Lebesgue
+measures. Microscopic weak convergence, cell-average sampling and
+identification of continuous kernels from tests remain to be proved.
+The new module requires CI; no full disproof is claimed.
