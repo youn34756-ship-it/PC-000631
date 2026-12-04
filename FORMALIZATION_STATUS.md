@@ -878,3 +878,7 @@ actual distance-indexed energy, using reciprocity to pass to the full
 square, and identifying the precise right-bath term omitted by floor
 cells. Fresh CI required. This is the finite identity for the liminf
 and recovery steps, which are not yet proved.
+
+## Stage 60: physical energy liminf by Fatou
+
+ConcreteGridLiminf.lean adds 8 theorem drafts for the exact physical floor energy: nonnegativity, measurability, integrability, diagonal nullity, pointwise convergence along diverging meshes, the extended-real full energy liminf inequality, and finite limiting energy under uniform bounds. The actual bath term is nonnegative. These are pending fresh CI. Recovery, minimizer identification, the stationary measure bridge, and the unconditional original negation remain outstanding.

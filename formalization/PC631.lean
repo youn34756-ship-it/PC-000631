@@ -65,3 +65,5 @@ import PC631.GridHolderExtension
 import PC631.ConcreteGridCompactness
 import PC631.PhysicalGridCells
 import PC631.PhysicalEnergyIntegral
+
+import PC631.ConcreteGridLiminf

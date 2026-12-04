@@ -513,3 +513,12 @@ import PC631
 #print axioms PC631.concreteFullGridEnergy_eq_double_sum
 #print axioms PC631.actualFloorEnergyDensity_integral
 #print axioms PC631.concreteFullGridEnergy_eq_integral_plus_bath
+
+#print axioms PC631.actualFloorEnergyDensity_nonneg
+#print axioms PC631.actualFloorEnergyDensity_measurable
+#print axioms PC631.actualFloorEnergyDensity_integrable
+#print axioms PC631.rectangleMeasure_ae_off_diagonal
+#print axioms PC631.actualFloorEnergyDensity_le_full
+#print axioms PC631.actualFloorEnergyDensity_limit_profile
+#print axioms PC631.concreteGridEnergy_liminf
+#print axioms PC631.concreteGridEnergy_limit_bounded
