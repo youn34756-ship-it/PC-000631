@@ -924,3 +924,7 @@ PhysicalFourierEndpoints.lean adds 26 theorem drafts proving real and even coeff
 ## Stage 69: sharp physical spectral lower bound and equality characterization
 
 PhysicalSpectralMinimizer.lean adds 18 theorem drafts splitting the actual folded Fourier energy into even and odd positive frequencies, applying the exact endpoint constraint, proving the sharp lower bound, and reconstructing the explicit temperature from every profile achieving that bound. The normalized finite competitor energy is still needed to establish attainment for the discrete cluster point. Pending CI.
+
+## Stage 70: exact normalized finite Fourier competitor energy
+
+PhysicalSpectralCompetitors.lean adds 17 theorem drafts proving the actual finite cosine competitors are Lipschitz, computing their Fourier coefficients by orthogonality, proving finite spectral energy, and evaluating it as 1/(8*oddPartialWeight N). These competitors retain the exact two endpoints. Pending CI.
