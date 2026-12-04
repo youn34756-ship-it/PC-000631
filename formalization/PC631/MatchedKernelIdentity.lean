@@ -43,12 +43,12 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply hnat.congr
     intro k
     dsimp [imagePathTerm,f]
-    simp only [Int.cast_natCast]
+    norm_cast
     rw [abs_of_nonneg (hpos k)]
   · apply hneg.congr
     intro k
     dsimp [imagePathTerm,f]
-    push_cast
+    norm_cast
     rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
@@ -65,7 +65,7 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   have hneg : Summable (fun k : ℕ => f (Int.negSucc k)) :=
     hf.comp_injective Int.negSucc.inj
   have hnegcast (k : ℕ) : ((Int.negSucc k:ℤ):ℝ) = -((k:ℝ)+1) := by
-    simp [Int.negSucc]
+    norm_cast [Int.negSucc]
   have hpos (k : ℕ) : 0 ≤ b+2*(k:ℝ) := by positivity
   have hnegarg (k : ℕ) : b-2*((k:ℝ)+1) < 0 := by
     have hk : 1 ≤ (k:ℝ)+1 := by positivity
@@ -76,12 +76,12 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    simp only [Int.cast_natCast]
+    norm_cast
     rw [abs_of_nonneg (hpos k)]
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    push_cast
+    norm_cast
     rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
