@@ -677,3 +677,17 @@ individual squared path by a transfer with zero auxiliary lengths,
 uses the verified Cauchy envelope for dominated convergence, and
 computes the exact single-path coefficient. Actual cross-term and
 infinite image-sum convergence are still required. Fresh CI required.
+
+Verified baseline: run 84 (356 theorem prints / 908 audited declarations),
+including the exact fourth Gaussian moment and coefficient.
+Run 85 found two limit/coercion normalization issues in the new
+MatchedPathLimit module; commit 45cc429 repairs them.
+
+## Stage 41: actual distinct image-path cross terms
+
+MatchedPathCross.lean adds 9 theorem drafts, extending the
+oscillatory lemma to eventual dominated bounds and identifying the
+actual complex cross amplitude. Positive distinct limiting lengths
+imply a diverging relative frequency. The proposed integrated cross
+limit is zero. Fresh CI required. Finite/infinite path assembly and
+identification with the macroscopic conductance remain outstanding.

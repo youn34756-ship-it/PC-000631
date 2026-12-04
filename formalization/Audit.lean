@@ -371,3 +371,12 @@ import PC631
 #print axioms PC631.scaledPathDiagonal_upper
 #print axioms PC631.scaledPathDiagonal_tendsto
 #print axioms PC631.scaledPathDiagonal_integral_tendsto
+#print axioms PC631.angularFourier_eventually_dominated
+#print axioms PC631.angularPhase_star
+#print axioms PC631.angularPhase_add
+#print axioms PC631.scaledPathCross_factor
+#print axioms PC631.scaledPathCrossAmplitude_upper
+#print axioms PC631.scaledPathCrossAmplitude_measurable
+#print axioms PC631.scaledPathCrossAmplitude_tendsto
+#print axioms PC631.pathRelativeFrequency_diverges
+#print axioms PC631.scaledPathCross_integral_tendsto_zero
