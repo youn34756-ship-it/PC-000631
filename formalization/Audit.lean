@@ -104,3 +104,11 @@ import PC631
 #print axioms PC631.oddDeficit_upper_at_scale
 #print axioms PC631.oddDeficit_upper
 #print axioms PC631.oddTemperature_boundary_bounds
+#print axioms PC631.temperature_boundary_separation_wide
+#print axioms PC631.source_density_boundary_lower_wide
+#print axioms PC631.imageSummands_summable
+#print axioms PC631.imageSum_nonneg
+#print axioms PC631.imageSum_direct_lower
+#print axioms PC631.imageKernel_nonneg
+#print axioms PC631.imageKernel_direct_lower
+#print axioms PC631.explicit_source_not_ae_constant

@@ -191,3 +191,16 @@ separation ratio than [4x,5x], or sharpen the envelope. The identification
 of this normalized series with the continuum variational minimizer,
 physical covariance limit, and full conjecture negation remain open.
 These new theorem drafts require compilation and axiom checks.
+
+## Stage 13: explicit continuum source
+
+Verified baseline: run 47287578786, commit e31f57aecd9fa28f41c32a19e52d27163e9b39e0,
+86 printed theorem checks and 180 audited declarations all passed.
+ExplicitSource.lean adds 8 theorem drafts: a fixed larger boundary
+band, summability and direct lower bound of the fractional image kernel,
+and the nonconstancy of the source for the explicit normalized odd
+cosine temperature and image kernel, conditional on integrability.
+The new modules remain uncompiled pending CI. Identification of the
+variational minimizer, source-integrand integrability, microscopic
+source convergence, fourth-order covariance limit and full original
+negation remain outstanding.
