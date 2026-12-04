@@ -124,10 +124,9 @@ theorem finiteBlockMean_cross_square (f : ℕ → ℝ) (S T : Finset ℕ)
   change (∑ p ∈ S ×ˢ T, z p)^2 ≤ m*(∑ p ∈ S ×ˢ T, z p^2) at hc
   rw [hsum, hsq, mul_pow] at hc
   apply (le_div_iff₀ hm).2
-  apply (mul_le_mul_left₀ hm).1
-  calc
-    _ = m^2*(finiteBlockMean f S-finiteBlockMean f T)^2 := by ring
-    _ ≤ m*(∑ i ∈ S, ∑ j ∈ T, (f i-f j)^2) := hc
+  by_contra! hbad
+  have hh := mul_lt_mul_of_pos_left hbad hm
+  nlinarith only [hc,hh]
 
 theorem finiteBlockMean_ordered_square_bound (N : ℕ) (f : ℕ → ℝ)
     (S T : Finset ℕ) (hS : S.Nonempty) (hT : T.Nonempty)
