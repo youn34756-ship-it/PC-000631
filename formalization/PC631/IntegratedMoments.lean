@@ -90,7 +90,7 @@ theorem integral_centered_shift (μ : Measure Ω) [IsProbabilityMeasure μ]
     _ = probabilityMean μ
       (Z * ContinuousMap.const Ω H * Z +
         Z * ContinuousMap.const Ω H * ContinuousMap.const Ω d +
-        (ContinuousMap.const Ω d * ContinuousMap.const Ω H * Z +
+        (ContinuousMap.const Ω d * (ContinuousMap.const Ω H * Z) +
           ContinuousMap.const Ω d * ContinuousMap.const Ω H *
             ContinuousMap.const Ω d)) := by
       congr 1
@@ -154,7 +154,7 @@ theorem integral_centered_continuous_drift (μ : Measure Ω) [IsProbabilityMeasu
         (Z * ContinuousMap.const Ω H * Z) * ContinuousMap.const Ω Ft +
         (Z * (ContinuousMap.const Ω Ft * ContinuousMap.const Ω H +
           ContinuousMap.const Ω H * ContinuousMap.const Ω F) * Z +
-          (ContinuousMap.const Ω b * ContinuousMap.const Ω H * Z +
+          (ContinuousMap.const Ω b * (ContinuousMap.const Ω H * Z) +
             Z * (ContinuousMap.const Ω H * ContinuousMap.const Ω b)))) := by
       congr 1
       noncomm_ring

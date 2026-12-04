@@ -72,3 +72,16 @@ zero mean, affine exchange offset, centered drift, and first moment
 balance from the original observable W. The integrated generator
 stationarity hypotheses remain explicit. These drafts and the refined
 finite-sum step in IntegratedMoments require fresh compilation.
+
+## Stage 5: invariance and uniform generator convergence
+
+Run 47284187932 reported two unresolved associativity simplifications and
+a finite sum rewriting mismatch. The constant left factors in the
+centered shift and drift have been regrouped, retaining all terms.
+InvariantGenerator.lean adds 5 theorem drafts: expectation is a
+sup-norm bounded linear map, stationarity passes to uniform limits of
+difference quotients, and the first and fourth moment equations follow
+from invariant approximations. The uniform short-time expansion of the
+actual covariance PDMP and existence/identification of its invariant law
+are still required, as is the relation to the official phase-space
+stationarity predicate. These drafts require fresh CI verification.

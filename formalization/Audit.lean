@@ -43,3 +43,8 @@ import PC631
 #print axioms PC631.centeredObservable_jump
 #print axioms PC631.centeredObservable_drift
 #print axioms PC631.averaged_first_moment_equation
+#print axioms PC631.probabilityMean_norm_le
+#print axioms PC631.stationary_difference_mean
+#print axioms PC631.stationary_generator_mean_of_uniform_limit
+#print axioms PC631.first_moment_of_invariant_approximation
+#print axioms PC631.fourth_moment_of_invariant_approximation

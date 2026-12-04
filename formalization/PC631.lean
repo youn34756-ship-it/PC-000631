@@ -4,3 +4,4 @@ import PC631.SpectralObstruction
 import PC631.CenteredMoments
 import PC631.IntegratedMoments
 import PC631.PhysicalCentering
+import PC631.InvariantGenerator
