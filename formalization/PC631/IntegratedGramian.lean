@@ -229,7 +229,11 @@ theorem channelGramian_internal_upper (F : E →L[ℂ] E) (u v : E) (c : ℝ)
     (causalChannel_memLp_two F u v hc) hT
   rw [channelGramian_causal_energy F u v c hc]
   have hh := mul_le_mul_of_nonneg_left h hc'
-  convert hh using 1 <;> try dsimp [f] <;> try rw [mul_div_assoc] <;> ring
+  calc
+    2*c*(∫ t : ℝ, ‖f t‖^2) = c*(2*(∫ t : ℝ, ‖f t‖^2)) :=
+      (mul_assoc 2 c _).trans (mul_left_comm 2 c _)
+    _ ≤ c*(36/(((j-i : ℕ):ℝ)^2*Real.sqrt (((j-i : ℕ):ℝ)/3))) := hh
+    _ = _ := (mul_div_assoc c 36 _).symm
 
 end Hilbert
 end
