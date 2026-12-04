@@ -226,8 +226,10 @@ theorem integrated_fourth_moment_equation {ι : Type*} [Fintype ι]
         integralSecondMap μ Z (J i * H * J i - H)) + d i * H * d i := by
     intro i
     exact integral_centered_jump_split μ Z (J i) (d i) H hZ
-  simp_rw [hj, Finset.sum_add_distrib, smul_add] at h
-  exact eq_neg_of_add_eq_zero_left (by simpa only [add_assoc] using h)
+  simp_rw [hj] at h
+  rw [Finset.sum_add_distrib, smul_add] at h
+  apply eq_neg_of_add_eq_zero_left
+  simpa only [add_assoc] using h
 
 end
 end PC631

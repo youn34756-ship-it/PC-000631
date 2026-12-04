@@ -66,3 +66,9 @@ The new module is not yet verified. The existence of the HCME invariant
 law, its identification with the compact covariance space and the
 stationarity identity itself, as well as the entire continuum limit,
 remain to be proved. No official or complete disproof is claimed.
+
+PhysicalCentering.lean adds 4 theorem drafts deriving the
+zero mean, affine exchange offset, centered drift, and first moment
+balance from the original observable W. The integrated generator
+stationarity hypotheses remain explicit. These drafts and the refined
+finite-sum step in IntegratedMoments require fresh compilation.

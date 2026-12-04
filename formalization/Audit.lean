@@ -39,3 +39,7 @@ import PC631
 #print axioms PC631.integral_centered_continuous_drift
 #print axioms PC631.integral_centered_jump_split
 #print axioms PC631.integrated_fourth_moment_equation
+#print axioms PC631.centeredObservable_mean
+#print axioms PC631.centeredObservable_jump
+#print axioms PC631.centeredObservable_drift
+#print axioms PC631.averaged_first_moment_equation
