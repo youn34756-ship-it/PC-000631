@@ -357,3 +357,11 @@ The zero-frequency equality uses totalized division only at the single
 point w=0 and does not alter any integral. All new proofs require CI.
 The physical Parseval identity, bath edges, lower conductance bound,
 oscillatory cross integrals and macroscopic limits remain outstanding.
+
+Run 47296116901 built MatchedRoot and MatchedBond successfully (36
+new theorems typechecked in those modules). MatchedFrequency reported
+three elaboration errors: a denominator nonnegativity subgoal, a
+rational comparison, and a lambda application not reduced before
+rewriting. This revision handles those explicitly. The latest full
+axiom audit is still the 167-theorem baseline; the new combined build
+and phase/physical-integral modules await verification.

@@ -63,9 +63,10 @@ theorem matchedBondTransfer_full_envelope (w : ℝ) (ell d m n : ℕ)
       field_simp <;> ring
     _ ≤ _ := by
       apply div_le_div_of_nonneg_left (by positivity) (by positivity)
-      rw [pow_add, pow_two]
-      gcongr
-      linarith
+      rw [pow_add, pow_two (1+w^2)]
+      calc
+        _ = ((1+w^2)^d*(1+w^2))*(1+w^2) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 /-- Three Bernoulli blocks, with m=ceil(d/3), control the denominator
 for every positive distance, including adjacent bonds. -/
@@ -107,8 +108,9 @@ theorem matchedBondTransfer_rational_upper (w : ℝ) (ell d m n : ℕ)
         dsimp [q]
         field_simp <;> ring
       rw [he]
-      have h3 : 0 ≤ 1/(d : ℝ) := by positivity
-      linarith
+      have h3 : 1/(d : ℝ) ≤ 3/(d : ℝ) :=
+        div_le_div_of_nonneg_right (by norm_num) hdR.le
+      exact add_le_add_left (h1.trans h3) _
     have hs : (w^2+1/(ell : ℝ))^2 ≤ ((3/(d : ℝ))*q)^2 := by
       gcongr
     have hp : q^3 ≤ (1+w^2)^(d+2) := three_block_bernoulli w d
@@ -162,6 +164,8 @@ theorem matchedFrequencyIntegral_upper (ell d m n : ℕ)
     _ ≤ ∫ w : ℝ, (36/(d : ℝ)^2)*(1+(s*w)^2)⁻¹ := by
       apply integral_mono (matchedBondTransfer_integrable ell d m n hd hde) hi
       intro w
+      change ‖matchedBondTransfer w ell d m n‖^2 ≤
+        (36/(d : ℝ)^2)*(1+(s*w)^2)⁻¹
       rw [mul_pow, hs2, show (d : ℝ)/3*w^2 = (d : ℝ)*w^2/3 by ring]
       exact matchedBondTransfer_rational_upper w ell d m n hd hde
     _ = _ := by
