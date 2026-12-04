@@ -42,7 +42,11 @@ theorem scaledTan_integral_bound (f : ℝ → ℝ) (hf : Integrable f)
   have hd (x : ℝ) (hx : x ∈ uIcc a b) : HasDerivAt g (D x) x := by
     have h := (Real.hasDerivAt_tan (hcos x hx).ne').comp x
       ((hasDerivAt_id x).const_mul k)
-    convert h using 1 <;> try rfl <;> dsimp [g,D,Function.comp_def] <;> ring
+    have he : D x = 1 / Real.cos (k*x)^2 * (k*1) := by
+      change k / Real.cos (k*x)^2 = _
+      ring
+    rw [he]
+    exact h
   have hg : ContinuousOn g (uIcc a b) := fun x hx =>
     (hd x hx).continuousAt.continuousWithinAt
   have hD : ContinuousOn D (uIcc a b) := by
