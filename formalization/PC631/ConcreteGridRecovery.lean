@@ -32,12 +32,12 @@ theorem recoverySingularity_measurable : Measurable recoverySingularity := by
 theorem recoverySingularity_intervalIntegrable :
     IntervalIntegrable recoverySingularity volume (-1:ℝ) 1 := by
   have hp : IntervalIntegrable (fun t : ℝ => t ^ (-(1/2):ℝ)) volume 0 1 :=
-    intervalIntegrable_rpow' (by norm_num)
+    intervalIntegral.intervalIntegrable_rpow' (by norm_num)
   have hpos : IntervalIntegrable recoverySingularity volume 0 1 := by
     apply hp.congr_uIoo
     intro t ht
     rw [uIoo_of_le (by norm_num : (0:ℝ) ≤ 1)] at ht
-    unfold recoverySingularity
+    change t ^ (-(1/2):ℝ) = (Real.sqrt |t|)⁻¹
     rw [abs_of_nonneg ht.1.le, Real.sqrt_eq_rpow, Real.rpow_neg ht.1.le]
   have hn := hpos.comp_sub_left (0:ℝ)
   have he : (fun t : ℝ => recoverySingularity (0-t)) = recoverySingularity := by
@@ -287,7 +287,8 @@ theorem concreteSampledFullGridEnergy_limit (F : ℝ → ℝ) (L : NNReal)
     Tendsto (fun N : ℕ => concreteFullGridEnergy N (fun a => F ((a:ℝ)/(N:ℝ))))
       atTop (𝓝 ((1/2:ℝ)*(∫ z, imageKernel matchedKernelPrefactor z.1 z.2*
         (F z.1-F z.2)^2 ∂rectangleMeasure 0 1 0 1))) := by
-  have h := (tendsto_const_nhds.mul (sampledGridEnergyDensity_full_integral_limit F L hLip)).add
+  have h := ((tendsto_const_nhds : Tendsto (fun _ : ℕ => (1/2:ℝ)) atTop
+    (𝓝 (1/2:ℝ))).mul (sampledGridEnergyDensity_full_integral_limit F L hLip)).add
     (concreteSampledRightBathRemainder_tendsto_zero F L hLip)
   have h' : Tendsto (fun N : ℕ =>
       (1/2:ℝ)*(∫ z, sampledGridEnergyDensity F N z.1 z.2 ∂rectangleMeasure 0 1 0 1)+
@@ -302,8 +303,7 @@ theorem concreteSampledFullGridEnergy_limit (F : ℝ → ℝ) (L : NNReal)
     funext z
     simp only [actualFloorEnergyDensity, concreteEdgeEnergy,
       sampledGridEnergyDensity, scaledConductanceGrid, mul_assoc]
-  rw [concreteFullGridEnergy_eq_integral_plus_bath N _ hN,he]
-  rfl
+  rw [concreteFullGridEnergy_eq_integral_plus_bath N _ hN,he] <;> rfl
 
 end
 end PC631
