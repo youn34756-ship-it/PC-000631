@@ -150,3 +150,8 @@ import PC631
 #print axioms PC631.gramian_row_laplacian
 #print axioms PC631.gramian_adjoint_lift
 #print axioms PC631.poisson_adjoint_corrector
+#print axioms PC631.inverseSqrt_step
+#print axioms PC631.inverseSqrt_sum_le
+#print axioms PC631.fractional_edge_energy_le
+#print axioms PC631.shortBondEnergy_bound
+#print axioms PC631.boundaryBondEnergy_bound

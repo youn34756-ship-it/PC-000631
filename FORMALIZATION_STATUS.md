@@ -271,3 +271,11 @@ macroscopic weak equation. Physical instantiation, positivity of the
 Gramians, conductance asymptotics (8)-(9), compactness (11), convergence
 (19)-(22) and the fourth-moment limit remain outstanding.
 The new modules require actual compilation and standard-axiom audit.
+
+ShortBondEnergy.lean adds 5 theorem drafts for the actual unordered
+near-diagonal lattice sum and bath-incident energy, using the upper
+conductance bound (8) and sampled Lipschitz difference. The estimates
+are explicit: 2 C L² sqrt(M)/sqrt(N) and 2 C L²/N respectively.
+The conductance upper bound is still a premise, and the remaining
+Gamma-convergence and fourth-order estimates are not proved.
+Compilation is pending.
