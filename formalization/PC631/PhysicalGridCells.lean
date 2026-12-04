@@ -152,7 +152,7 @@ theorem floorGridTable_integral (N : ℕ) (A : ℕ → ℕ → ℝ) (hN : 0 < N)
       rw [integral_finsetSum]
       exact fun p _ => hi p
     _ = _ := by
-      rw [← Finset.sum_product,Finset.mul_sum]
+      rw [← Finset.sum_product (Finset.range N) (Finset.range N) (fun p : ℕ × ℕ => A p.1 p.2),Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro p hp
       obtain ⟨hp1,hp2⟩ := Finset.mem_product.mp hp
