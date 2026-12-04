@@ -203,3 +203,9 @@ import PC631
 #print axioms PC631.matchedPhysicalBond_formula
 #print axioms PC631.matchedPhysicalBond_eq_transfer
 #print axioms PC631.matchedPhysicalBond_gaussian_upper
+#print axioms PC631.matchedBondTransfer_full_envelope
+#print axioms PC631.three_block_bernoulli
+#print axioms PC631.matchedBondTransfer_rational_upper
+#print axioms PC631.matchedBondTransfer_measurable
+#print axioms PC631.matchedBondTransfer_integrable
+#print axioms PC631.matchedFrequencyIntegral_upper

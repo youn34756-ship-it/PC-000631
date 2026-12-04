@@ -330,3 +330,16 @@ Runs 47294967334 and 47295212462 failed at a single numeral normalization
 (2^2=4) in MatchedRoot.lean. This revision fixes that mismatch. MatchedBond
 was blocked by the failed import, so it is not yet verified. The last
 full success remains run 47294049492 (167 theorems / 373 declarations).
+
+## Stage 20: full-axis rational frequency estimate
+
+MatchedFrequency.lean adds 6 theorem drafts. The exact prefactor
+contributes two extra denominator powers, allowing three Bernoulli
+blocks to yield the uniform integrable Cauchy majorant
+(36/d²)/(1+d*w²/3) for every 1 <= d <= ell, including adjacent bonds.
+The actual squared-transfer integral is bounded by
+36*pi/(d²*sqrt(d/3)), with integrability separately proved. This removes
+the need for a low/high-frequency split in the internal upper bound.
+This module requires fresh compilation. Physical Parseval identification,
+bath edges, lower bounds, phase interference and macroscopic limits
+remain open; the official conjecture is not closed.
