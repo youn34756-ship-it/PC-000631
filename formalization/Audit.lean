@@ -292,3 +292,7 @@ import PC631
 #print axioms PC631.concreteMomentumResponse_recurrence
 #print axioms PC631.concreteMomentumResponse_eq_green
 #print axioms PC631.concreteSite_transfer
+#print axioms PC631.normalizedDifference_transfer
+#print axioms PC631.concreteBond_transfer
+#print axioms PC631.concreteBond_gramian_upper
+#print axioms PC631.concreteInternalConductance_upper

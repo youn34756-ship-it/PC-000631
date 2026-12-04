@@ -529,3 +529,21 @@ including zero. It assumes no independent transfer identity. The
 normalized bond-channel identification and conductance bounds remain
 next. Fresh build and audit are required; the original conjecture
 is still not formally disproved.
+
+Verified baseline: run 47327944535 (commit 2ca3f01) completed
+all imports and axiom checks, with 289 theorem prints and 734
+namespace declarations inside the standard allowlist. Run 61 failed
+only in the site response recurrence's PiLp.single_apply and if_congr
+applications; commit 33d83d0 corrects both.
+
+## Stage 29: physical internal bond conductance upper bound
+
+ConcreteBondConductance.lean adds four theorem drafts, obtaining the
+normalized four-entry transfer identity and applying the integrated
+Gramian estimate to the actual physical generator. With internal
+channel weights 2 it derives a uniform bound 144/(d^2 sqrt(d/3)),
+where d is the bond separation. This is a draft until CI succeeds.
+It covers only distinct internal/internal pairs and the upper bound,
+not bath edges, the lower estimate, the continuum network convergence,
+or the covariance limit. The full conjecture is not yet formally
+resolved.
