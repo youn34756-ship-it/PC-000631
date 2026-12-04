@@ -191,21 +191,49 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
   rw [hsum, ← hAD, ← hBC, show x-y = -(y-x) by ring, hneg]
   ring
 
-theorem matchedSource_nonconstant (x y : ℝ)
-    (hx : 0 < x) (hxy : x < y) (hy : y < 1) :
-    0 < matchedKernelPrefactor ∧
-      (∀ k : ℝ, ¬ (∀ᵐ z ∂volume.restrict (Ioo (0 : ℝ) 1),
-        sourceDensity oddTemperature (matchedContinuumImageKernel x y) z = k)) := by
-  constructor
-  · unfold matchedKernelPrefactor
+/-- Symmetric extension of the ordered-pair image limit to the full square. -/
+def matchedPhysicalImageKernel (x y : ℝ) : ℝ :=
+  if x<y then matchedContinuumImageKernel x y
+  else if y<x then matchedContinuumImageKernel y x
+  else imageKernel matchedKernelPrefactor x y
+
+theorem matchedPhysicalImageKernel_eq_imageKernel (x y : ℝ)
+    (hx : 0 < x) (hy : y < 1) :
+    matchedPhysicalImageKernel x y = imageKernel matchedKernelPrefactor x y := by
+  by_cases hxy : x<y
+  · simp [matchedPhysicalImageKernel,hxy,
+      matchedContinuumImageKernel_eq_imageKernel x y hx hxy hy]
+  · by_cases hyx : y<x
+    · have h := matchedContinuumImageKernel_eq_imageKernel y x
+        (by linarith) hyx (by linarith)
+      have hs : imageKernel matchedKernelPrefactor y x =
+          imageKernel matchedKernelPrefactor x y := by
+        unfold imageKernel
+        rw [show x-y=-(y-x) by ring, imageSum_neg, add_comm]
+      simp [matchedPhysicalImageKernel,hxy,hyx]
+      exact h.trans hs
+    · have he : x=y := le_antisymm (le_of_not_gt hyx) (le_of_not_gt hxy)
+      subst y
+      simp [matchedPhysicalImageKernel]
+
+/-- The source marginal built from the actual continuum image limit
+cannot be a positive constant almost everywhere. This is the precise
+source-side obstruction needed in the final covariance contradiction. -/
+theorem matchedSource_not_ae_positive_constant (k : ℝ) (hk : 0 < k) :
+    ¬ (∀ᵐ z ∂volume.restrict (Ioo (0 : ℝ) 1),
+      sourceDensity oddTemperature matchedPhysicalImageKernel z = k) := by
+  have hb : 0 < matchedKernelPrefactor := by
+    unfold matchedKernelPrefactor
     positivity
-  · have he := matchedContinuumImageKernel_eq_imageKernel x y hx hxy hy
-    have hb : 0 < matchedKernelPrefactor := by unfold matchedKernelPrefactor; positivity
-    intro k hk
-    apply explicit_source_not_ae_positive_constant matchedKernelPrefactor k hb
-      (lt_of_eq_of_lt rfl (by positivity))
-    filter_upwards [hk] with z hz
-    simpa only [he] using hz
+  have he : matchedPhysicalImageKernel = imageKernel matchedKernelPrefactor := by
+    funext x y
+    exact matchedPhysicalImageKernel_eq_imageKernel x y
+      (by positivity) (by linarith [y.2])
+  have h := explicit_source_not_ae_positive_constant matchedKernelPrefactor k hb hk
+  intro hae
+  apply h
+  filter_upwards [hae] with z hz
+  simpa only [he] using hz
 
 end
 end PC631
