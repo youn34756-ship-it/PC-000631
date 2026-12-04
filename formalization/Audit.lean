@@ -320,3 +320,12 @@ import PC631
 #print axioms PC631.matchedBondTransfer_continuousOn_pos
 #print axioms PC631.matchedLowerConstant_pos
 #print axioms PC631.matchedFrequencyIntegral_lower
+#print axioms PC631.matchedPhysicalBond_symm
+#print axioms PC631.matchedPhysicalBond_measurable
+#print axioms PC631.concretePaddedConductance_frequency
+#print axioms PC631.concretePhysicalConductance_frequency_of_lt
+#print axioms PC631.concretePhysicalConductance_nonneg
+#print axioms PC631.concretePhysicalConductance_symm
+#print axioms PC631.concreteConductanceLowerConstant_pos
+#print axioms PC631.concretePhysicalConductance_lower
+#print axioms PC631.concretePhysicalConductance_pos

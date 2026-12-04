@@ -587,3 +587,19 @@ positive lower constant is exp(-1)/(3*163840*16^5). The full uniform
 lower estimate is still a draft until fresh CI and axiom audit.
 It must subsequently be connected to the physical Gramian and
 continuum limit; the original conjecture is not yet formally solved.
+
+Verified baseline: run 67, commit 71a2583, passed full build and
+axiom audit (309 theorem prints / 815 namespace declarations).
+The verified physical upper bound includes both reservoirs.
+
+## Stage 33: exact conductance frequency integral and lower bound
+
+ConcreteConductanceFrequency.lean and ConcreteConductanceLower.lean
+add 9 theorem drafts. The exact physical conductance is
+4/pi times the squared image-transfer integral. The Green symmetry
+implies reciprocal conductance, and Parseval gives nonnegativity.
+Applying the new scalar lower estimate gives a positive uniform
+lower constant and positivity of every distinct pair of valid
+channels. These additions require fresh CI. The continuum image
+limit, variational convergence, stochastic moment estimates and
+original unconditional negation remain unproved in Lean.

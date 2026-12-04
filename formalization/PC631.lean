@@ -37,3 +37,5 @@ import PC631.ConcreteBondConductance
 import PC631.ConcreteBoundaryConductance
 import PC631.MatchedLowerPhase
 import PC631.MatchedLowerIntegral
+import PC631.ConcreteConductanceFrequency
+import PC631.ConcreteConductanceLower
