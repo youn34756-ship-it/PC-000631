@@ -158,5 +158,48 @@ theorem inverse_sqrt_lower_not_ae_const (e : ℝ → ℝ) (c δ : ℝ)
     simp [hε]
   exact (ne_of_gt hp) hz
 
+
+/-- Combined continuum obstruction with the exact fractional exponent.
+The actual temperature and kernel must be shown to satisfy the stated
+envelope and kernel estimates. No equality of the microscopic
+covariance with this continuum density is claimed. -/
+theorem source_density_not_ae_constant (t : ℝ → ℝ) (B : ℝ → ℝ → ℝ)
+    (a b δ : ℝ) (ha : 0 < a) (hb : 0 < b) (hδ : 0 < δ)
+    (ht : ∀ z ∈ Ioo (0 : ℝ) δ,
+      a * Real.sqrt z ≤ 1 - t z ∧
+        1 - t z ≤ (3/2 : ℝ)*a*Real.sqrt z)
+    (hB : ∀ x ∈ Ioo (0 : ℝ) 1, ∀ y ∈ Ioo (0 : ℝ) 1,
+      x < y → b ≤ B x y * (y-x) ^ (5/2 : ℝ))
+    (hn : ∀ x ∈ Ioo (0 : ℝ) 1, ∀ y ∈ Icc (0 : ℝ) 1,
+      0 ≤ B x y * (t x - t y)^2)
+    (hi : ∀ x ∈ Ioo (0 : ℝ) 1,
+      IntegrableOn (fun y => B x y * (t x - t y)^2)
+        (Icc (0 : ℝ) 1)) :
+    ∀ k : ℝ, ¬ (∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) 1),
+      sourceDensity t B x = k) := by
+  let η : ℝ := min δ 1 / 5
+  have hη : 0 < η := by dsimp [η]; positivity
+  apply inverse_sqrt_lower_not_ae_const (sourceDensity t B)
+    (b*a^2/128) η (by positivity) hη
+  intro x hx
+  have hsmall : 5*x < min δ 1 := by
+    have hh : x < min δ 1 / 5 := hx.2
+    linarith
+  have hδx : 5*x < δ := hsmall.trans_le (min_le_left _ _)
+  have h1x : 5*x < 1 := hsmall.trans_le (min_le_right _ _)
+  have hxI : x ∈ Ioo (0 : ℝ) 1 := ⟨hx.1, by linarith [hx.1]⟩
+  have hK (y : ℝ) (hy : y ∈ Icc (4*x) (5*x)) :
+      b ≤ B x y * ((y-x)^2 * Real.sqrt (y-x)) := by
+    have hyI : y ∈ Ioo (0 : ℝ) 1 :=
+      ⟨by linarith [hx.1, hy.1], hy.2.trans_lt h1x⟩
+    have hxy : x < y := by linarith [hx.1, hy.1]
+    have hh := hB x hxI y hyI hxy
+    rw [fractional_distance_power (y-x) (sub_pos.mpr hxy)] at hh
+    exact hh
+  calc
+    (b*a^2/128)/Real.sqrt x = b*a^2/(128*Real.sqrt x) := by ring
+    _ ≤ _ := source_density_boundary_lower t B a b δ x ha hb hx.1 hδx h1x
+      ht hK (hn x hxI) (hi x hxI)
+
 end
 end PC631

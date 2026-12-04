@@ -171,3 +171,9 @@ simple quantitative estimates. The actual cosine-series asymptotic,
 continuum kernel identification, integrability, microscopic-to-macroscopic
 source convergence, weak equation and final official negation remain
 unproved. This module and the contraction fix require fresh CI.
+
+The combined source_density_not_ae_constant theorem states the obstruction
+using the 5/2 fractional exponent and the explicit temperature envelope,
+with no separate nonconstant-marginal premise. Compilation is pending.
+The envelope and kernel/integrability hypotheses still require proof for
+the actual continuum objects. This is not the full disproof.
