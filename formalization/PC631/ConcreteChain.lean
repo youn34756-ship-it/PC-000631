@@ -14,6 +14,8 @@ map used in the matched-friction generator.
 open scoped BigOperators ComplexInnerProductSpace
 open InnerProductSpace NormedSpace
 
+set_option maxHeartbeats 2000000
+
 namespace PC631
 noncomputable section
 
@@ -35,6 +37,9 @@ def chainStretchSpace (n : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Fin (n+1)))
     rw [← Finset.mul_sum, hx, mul_zero]
 
 abbrev ChainStretch (n : ℕ) := ↥(chainStretchSpace n)
+
+instance chainStretchComplete (n : ℕ) : CompleteSpace (ChainStretch n) :=
+  FiniteDimensional.complete ℂ (ChainStretch n)
 
 theorem chainStretch_sum_zero {n : ℕ} (r : ChainStretch n) :
     ∑ j, r.val j = 0 := r.property
@@ -124,11 +129,13 @@ theorem chainGradient_bijective (n : ℕ) : Function.Bijective (chainGradient n)
 /-- Choosing the overall sign of the incidence map as in the block
 generator, its adjoint is the concrete discrete gradient. -/
 def chainIncidence (n : ℕ) : ChainMomentum n →L[ℂ] ChainStretch n :=
-  (chainGradient n).adjoint
+  ContinuousLinearMap.adjoint (𝕜 := ℂ) (E := ChainStretch n)
+    (F := ChainMomentum n) (chainGradient n)
 
 theorem chainIncidence_adjoint (n : ℕ) :
-    (chainIncidence n).adjoint = chainGradient n := by
-  exact ContinuousLinearMap.adjoint_adjoint _
+    ContinuousLinearMap.adjoint (𝕜 := ℂ) (E := ChainMomentum n)
+      (F := ChainStretch n) (chainIncidence n) = chainGradient n := by
+  exact ContinuousLinearMap.adjoint_adjoint (chainGradient n)
 
 theorem chainIncidence_injective (n : ℕ) : Function.Injective (chainIncidence n) := by
   intro p q he
@@ -154,13 +161,14 @@ theorem chainIncidence_bijective (n : ℕ) : Function.Bijective (chainIncidence 
 abbrev ChainEnergySpace (n : ℕ) := WithLp 2 (ChainStretch n × ChainMomentum n)
 
 def concreteMatchedGenerator (n : ℕ) : ChainEnergySpace n →L[ℂ] ChainEnergySpace n :=
-  matchedBlockGenerator (chainIncidence n)
+  matchedBlockGenerator (S := ChainStretch n) (V := ChainMomentum n) (chainIncidence n)
 
 /-- The finite-chain generator is strictly contractive on its actual
 energy space, with no remaining abstract injectivity assumption. -/
 theorem concreteMatchedGenerator_exp_contraction (n : ℕ) :
     ‖NormedSpace.exp (concreteMatchedGenerator n)‖ < 1 :=
-  matchedBlock_exp_contraction (chainIncidence n) (chainIncidence_bijective n)
+  matchedBlock_exp_contraction (S := ChainStretch n) (V := ChainMomentum n)
+    (chainIncidence n) (chainIncidence_bijective n)
 
 end
 end PC631
