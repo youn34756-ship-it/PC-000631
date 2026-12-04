@@ -409,3 +409,13 @@ Run 47297527588 left one complex cast normalization in the L2 norm
 lemma. The angular frequency change of variables elaborated without
 errors. This revision fixes the remaining cast and makes the unit-time
 shift equality explicit before applying contractivity. CI is pending.
+
+DirichletUniqueness.lean adds 8 theorem drafts proving the
+homogeneous Dirichlet problem has zero kernel, nonvanishing of the
+matched Wronskian for nonzero real frequency, unique forced momentum
+solution, and elimination of position in the matched block equations.
+These connect the explicit Green expression to any solution of the
+physical block equations, rather than merely checking a candidate.
+The concrete matrix/operator instantiation and Gramian identification
+remain open. New code requires CI and the full original theorem is
+not proved.

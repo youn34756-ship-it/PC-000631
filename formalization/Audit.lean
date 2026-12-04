@@ -237,3 +237,11 @@ import PC631
 #print axioms PC631.causalResolvent_two_sided
 #print axioms PC631.causalChannel_integrable
 #print axioms PC631.causalChannel_fourier
+#print axioms PC631.homogeneous_dirichlet_zero
+#print axioms PC631.matchedWronskian_ne_zero
+#print axioms PC631.matchedMomentumTransfer_left
+#print axioms PC631.matchedMomentumTransfer_right
+#print axioms PC631.matchedMomentumTransfer_equation
+#print axioms PC631.matchedMomentum_unique
+#print axioms PC631.matched_block_eliminate
+#print axioms PC631.matched_block_momentum_identification
