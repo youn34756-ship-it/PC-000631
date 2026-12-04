@@ -678,3 +678,13 @@ import PC631
 #print axioms PC631.circlePairEnergy_eq_ofReal_spectral
 #print axioms PC631.partialTemperature_circleEnergy_finite
 #print axioms PC631.partialTemperature_spectralEnergy
+#print axioms PC631.physicalIntervalEnergy_eq_circle
+#print axioms PC631.physicalEnergyPrefactor_pos
+#print axioms PC631.physicalSpectralScale_pos
+#print axioms PC631.physicalIntervalEnergy_eq_ofReal
+#print axioms PC631.physicalIntervalEnergy_finite_circle
+#print axioms PC631.partialTemperature_intervalEnergy
+#print axioms PC631.partialTemperature_integral_le_intervalEnergy
+#print axioms PC631.partialTemperature_intervalEnergy_limit
+#print axioms PC631.physicalVariationalCluster_temperature
+#print axioms PC631.concreteGrid_minimizer_temperature_subseq

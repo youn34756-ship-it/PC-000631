@@ -928,3 +928,7 @@ PhysicalSpectralMinimizer.lean adds 18 theorem drafts splitting the actual folde
 ## Stage 70: exact normalized finite Fourier competitor energy
 
 PhysicalSpectralCompetitors.lean adds 17 theorem drafts proving the actual finite cosine competitors are Lipschitz, computing their Fourier coefficients by orthogonality, proving finite spectral energy, and evaluating it as 1/(8*oddPartialWeight N). These competitors retain the exact two endpoints. Pending CI.
+
+## Stage 71: identify actual physical variational cluster point
+
+PhysicalTemperatureLimit.lean adds 10 theorem drafts assembling the actual physical interval energy, normalized finite competitor limit, sharp spectral minimization and explicit temperature profile. In particular the cluster point's finite energy follows from the genuine Lipschitz comparison, and the original finite grid minimizers admit a subsequence tending uniformly to the explicit temperature. Pending CI; full-sequence convergence and the stationary covariance remain to be proved.
