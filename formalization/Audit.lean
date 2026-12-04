@@ -268,3 +268,13 @@ import PC631
 #print axioms PC631.matchedBlock_energy
 #print axioms PC631.matchedBlock_observable
 #print axioms PC631.matchedBlock_exp_contraction
+#print axioms PC631.chainStretch_sum_zero
+#print axioms PC631.chainGradient_apply
+#print axioms PC631.chainGradient_zero_kernel
+#print axioms PC631.chainGradient_injective
+#print axioms PC631.chainGradient_surjective
+#print axioms PC631.chainGradient_bijective
+#print axioms PC631.chainIncidence_adjoint
+#print axioms PC631.chainIncidence_injective
+#print axioms PC631.chainIncidence_bijective
+#print axioms PC631.concreteMatchedGenerator_exp_contraction

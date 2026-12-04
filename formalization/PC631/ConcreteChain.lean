@@ -1,0 +1,166 @@
+import PC631.ComplexMatchedBlock
+
+/-!
+# Concrete zero-sum stretch space of the fixed-end chain
+
+The complex stretch coordinates lie in the actual zero-sum subspace
+of the N+1-dimensional Euclidean energy space. The adjacent-difference
+map onto N momentum coordinates is bijective: its kernel consists of
+constants, and a primitive of any momentum vector can be centered
+without changing its differences. Its adjoint is the signed incidence
+map used in the matched-friction generator.
+-/
+
+open scoped BigOperators ComplexInnerProductSpace
+open InnerProductSpace NormedSpace
+
+namespace PC631
+noncomputable section
+
+abbrev ChainMomentum (n : ℕ) := EuclideanSpace ℂ (Fin n)
+
+def chainStretchSpace (n : ℕ) : Submodule ℂ (EuclideanSpace ℂ (Fin (n+1))) where
+  carrier := {r | ∑ j, r j = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro x y hx hy
+    change (∑ j, x j) = 0 at hx
+    change (∑ j, y j) = 0 at hy
+    change (∑ j, (x j + y j)) = 0
+    rw [Finset.sum_add_distrib, hx, hy, add_zero]
+  smul_mem' := by
+    intro a x hx
+    change (∑ j, x j) = 0 at hx
+    change (∑ j, a * x j) = 0
+    rw [← Finset.mul_sum, hx, mul_zero]
+
+abbrev ChainStretch (n : ℕ) := ↥(chainStretchSpace n)
+
+theorem chainStretch_sum_zero {n : ℕ} (r : ChainStretch n) :
+    ∑ j, r.val j = 0 := r.property
+
+def chainGradientLinear (n : ℕ) : ChainStretch n →ₗ[ℂ] ChainMomentum n where
+  toFun r := WithLp.toLp 2 (fun i => r.val i.succ - r.val i.castSucc)
+  map_add' r s := by
+    apply PiLp.ext
+    intro i
+    change (r.val i.succ + s.val i.succ) -
+      (r.val i.castSucc + s.val i.castSucc) =
+        (r.val i.succ - r.val i.castSucc) + (s.val i.succ - s.val i.castSucc)
+    ring
+  map_smul' a r := by
+    apply PiLp.ext
+    intro i
+    change a * r.val i.succ - a * r.val i.castSucc =
+      a * (r.val i.succ - r.val i.castSucc)
+    ring
+
+def chainGradient (n : ℕ) : ChainStretch n →L[ℂ] ChainMomentum n :=
+  (chainGradientLinear n).toContinuousLinearMap
+
+theorem chainGradient_apply {n : ℕ} (r : ChainStretch n) (i : Fin n) :
+    chainGradient n r i = r.val i.succ - r.val i.castSucc := rfl
+
+theorem chainGradient_zero_kernel {n : ℕ} (r : ChainStretch n)
+    (h : chainGradient n r = 0) : r = 0 := by
+  have hd (i : Fin n) : r.val i.succ = r.val i.castSucc := by
+    have he := congrArg (fun p : ChainMomentum n => p i) h
+    change r.val i.succ - r.val i.castSucc = 0 at he
+    exact sub_eq_zero.mp he
+  have hc (j : Fin (n+1)) : r.val j = r.val 0 := by
+    induction j using Fin.induction with
+    | zero => rfl
+    | succ i hi => exact (hd i).trans hi
+  have ht : (∑ j : Fin (n+1), r.val j) = ((n+1 : ℕ) : ℂ) * r.val 0 := by
+    calc
+      _ = ∑ _j : Fin (n+1), r.val 0 := Finset.sum_congr rfl (fun j _ => hc j)
+      _ = _ := by simp [nsmul_eq_mul]
+  rw [chainStretch_sum_zero r] at ht
+  have hn : ((n+1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+  have hz : r.val 0 = 0 := (mul_eq_zero.mp ht.symm).resolve_left hn
+  apply Subtype.ext
+  apply PiLp.ext
+  intro j
+  exact (hc j).trans hz
+
+theorem chainGradient_injective (n : ℕ) : Function.Injective (chainGradient n) := by
+  intro r s hrs
+  apply sub_eq_zero.mp
+  apply chainGradient_zero_kernel
+  rw [map_sub, hrs, sub_self]
+
+/-- Center the discrete primitive of an arbitrary prescribed momentum
+vector. This proves surjectivity without a dimension assumption. -/
+theorem chainGradient_surjective (n : ℕ) : Function.Surjective (chainGradient n) := by
+  intro p
+  let pad : ℕ → ℂ := fun k => if h : k < n then p ⟨k,h⟩ else 0
+  let raw : Fin (n+1) → ℂ := fun j => ∑ k ∈ Finset.range j.val, pad k
+  let avg : ℂ := (∑ j, raw j) / ((n+1 : ℕ) : ℂ)
+  have hn : ((n+1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+  have hcenter : (∑ j, (raw j - avg)) = 0 := by
+    rw [Finset.sum_sub_distrib]
+    have hconst : (∑ _j : Fin (n+1), avg) = ((n+1 : ℕ) : ℂ) * avg := by
+      simp [nsmul_eq_mul]
+    rw [hconst]
+    dsimp [avg]
+    rw [mul_div_cancel₀ _ hn, sub_self]
+  let r : ChainStretch n := ⟨WithLp.toLp 2 (fun j => raw j - avg), hcenter⟩
+  refine ⟨r, ?_⟩
+  apply PiLp.ext
+  intro i
+  rw [chainGradient_apply]
+  change (raw i.succ - avg) - (raw i.castSucc - avg) = p i
+  have hr : raw i.succ = raw i.castSucc + p i := by
+    change (∑ k ∈ Finset.range (i.val+1), pad k) =
+      (∑ k ∈ Finset.range i.val, pad k) + p i
+    rw [Finset.sum_range_succ]
+    simp [pad, i.isLt]
+  rw [hr]
+  ring
+
+theorem chainGradient_bijective (n : ℕ) : Function.Bijective (chainGradient n) :=
+  ⟨chainGradient_injective n, chainGradient_surjective n⟩
+
+/-- Choosing the overall sign of the incidence map as in the block
+generator, its adjoint is the concrete discrete gradient. -/
+def chainIncidence (n : ℕ) : ChainMomentum n →L[ℂ] ChainStretch n :=
+  (chainGradient n).adjoint
+
+theorem chainIncidence_adjoint (n : ℕ) :
+    (chainIncidence n).adjoint = chainGradient n := by
+  exact ContinuousLinearMap.adjoint_adjoint _
+
+theorem chainIncidence_injective (n : ℕ) : Function.Injective (chainIncidence n) := by
+  intro p q he
+  have hz : chainIncidence n (p-q) = 0 := by rw [map_sub, he, sub_self]
+  obtain ⟨r, hr⟩ := chainGradient_surjective n (p-q)
+  have hi : inner ℂ (p-q) (p-q) = 0 := by
+    calc
+      _ = inner ℂ (p-q) (chainGradient n r) := by rw [hr]
+      _ = inner ℂ (chainIncidence n (p-q)) r :=
+        (ContinuousLinearMap.adjoint_inner_left (chainGradient n) r (p-q)).symm
+      _ = 0 := by rw [hz, inner_zero_left]
+  exact sub_eq_zero.mp (inner_self_eq_zero.mp hi)
+
+theorem chainIncidence_bijective (n : ℕ) : Function.Bijective (chainIncidence n) := by
+  let e : ChainStretch n ≃ₗ[ℂ] ChainMomentum n :=
+    LinearEquiv.ofBijective (chainGradient n).toLinearMap (chainGradient_bijective n)
+  have hd : Module.finrank ℂ (ChainMomentum n) = Module.finrank ℂ (ChainStretch n) :=
+    e.finrank_eq.symm
+  refine ⟨chainIncidence_injective n, ?_⟩
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
+    (f := (chainIncidence n).toLinearMap)).mp (chainIncidence_injective n)
+
+abbrev ChainEnergySpace (n : ℕ) := WithLp 2 (ChainStretch n × ChainMomentum n)
+
+def concreteMatchedGenerator (n : ℕ) : ChainEnergySpace n →L[ℂ] ChainEnergySpace n :=
+  matchedBlockGenerator (chainIncidence n)
+
+/-- The finite-chain generator is strictly contractive on its actual
+energy space, with no remaining abstract injectivity assumption. -/
+theorem concreteMatchedGenerator_exp_contraction (n : ℕ) :
+    ‖NormedSpace.exp (concreteMatchedGenerator n)‖ < 1 :=
+  matchedBlock_exp_contraction (chainIncidence n) (chainIncidence_bijective n)
+
+end
+end PC631

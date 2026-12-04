@@ -459,3 +459,20 @@ then concludes strict one-step operator norm contraction. The concrete
 finite-chain incidence realization, resolvent identification, remaining
 conductance estimates and macroscopic limits are still open. No new
 verified result is claimed until CI and axiom audit succeed.
+
+Verified baseline: run 47313546870, commit 9dda8e0, completed the
+full build with 258 theorem prints and 610 audited declarations, all
+within the standard axiom allowlist. Run 52 found two missing explicit
+derivative evaluation points in ComplexMatchedBlock; commit 954fe7e
+supplies them. Stage 24 still requires a successful fresh audit.
+
+## Stage 25: concrete finite-chain energy space
+
+ConcreteChain.lean adds ten theorem drafts. It constructs the zero-sum
+stretch subspace, proves the concrete gradient injective and surjective
+by a centered discrete primitive, takes its Hilbert adjoint as the
+incidence operator, and instantiates the matched-block contraction
+criterion. These proofs require fresh CI. Identification of C†C with
+the tridiagonal Dirichlet Laplacian, the channel frequency identity,
+the boundary-only generator stability and all continuum limits remain
+open. The full conjecture is not yet formally disproved.
