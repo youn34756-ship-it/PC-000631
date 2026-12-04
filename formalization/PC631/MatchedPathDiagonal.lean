@@ -66,7 +66,7 @@ theorem scaledPathDiagonal_upper (N L : ℕ) (s δ : ℝ)
     (matchedScaledTransfer_rational_upper N L L 0 0 s δ hN hδ hLnat le_rfl hL)
 
 theorem scaledPathDiagonal_tendsto (L : ℕ → ℕ) (b s C : ℝ)
-    (hC : 0 ≤ C) (hL : ∀ᶠ N in atTop, (L N:ℝ) ≤ C*(N:ℝ))
+    (hC : 0 ≤ C) (hL : ∀ᶠ N : ℕ in atTop, (L N:ℝ) ≤ C*(N:ℝ))
     (hb : Tendsto (fun N : ℕ => (L N:ℝ)/(N:ℝ)) atTop (𝓝 b)) :
     Tendsto (fun N => scaledPathDiagonal N (L N) s)
       atTop (𝓝 (s^4/16*Real.exp (-b*s^2))) := by
@@ -82,8 +82,8 @@ theorem scaledPathDiagonal_tendsto (L : ℕ → ℕ) (b s C : ℝ)
 
 theorem scaledPathDiagonal_integral_tendsto (L : ℕ → ℕ) (b C δ : ℝ)
     (hbpos : 0 < b) (hC : 0 ≤ C) (hδ : 0 < δ)
-    (hlo : ∀ᶠ N in atTop, δ*(N:ℝ) ≤ (L N:ℝ))
-    (hhi : ∀ᶠ N in atTop, (L N:ℝ) ≤ C*(N:ℝ))
+    (hlo : ∀ᶠ N : ℕ in atTop, δ*(N:ℝ) ≤ (L N:ℝ))
+    (hhi : ∀ᶠ N : ℕ in atTop, (L N:ℝ) ≤ C*(N:ℝ))
     (hb : Tendsto (fun N : ℕ => (L N:ℝ)/(N:ℝ)) atTop (𝓝 b)) :
     Tendsto (fun N => (4/Real.pi)*(∫ s : ℝ, scaledPathDiagonal N (L N) s))
       atTop (𝓝 (3/(16*Real.sqrt Real.pi*b^2*Real.sqrt b))) := by
