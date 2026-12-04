@@ -149,6 +149,7 @@ theorem pc631_marginal_L1_contract {X Y : Type*} [MeasurableSpace X] [Measurable
   apply integral_mono_ae (hf.integral_prod_left.sub hg.integral_prod_left).abs
     hfg.abs.integral_prod_left
   filter_upwards [hfi.1,hgi.1] with x hx hgx
+  change |(∫ y,f (x,y) ∂ν)-(∫ y,g (x,y) ∂ν)|≤∫ y,|f (x,y)-g (x,y)| ∂ν
   rw [← integral_sub hx hgx]
   simpa only [Real.norm_eq_abs] using
     (norm_integral_le_integral_norm (μ := ν) (fun y => f (x,y)-g (x,y)))

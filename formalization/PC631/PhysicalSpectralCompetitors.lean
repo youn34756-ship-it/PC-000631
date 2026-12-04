@@ -12,6 +12,8 @@ density theorem or assuming that the infinite minimizer is Lipschitz.
 open MeasureTheory Filter Set ContinuousMap
 open scoped Topology ENNReal BigOperators ComplexConjugate
 
+set_option maxHeartbeats 1800000
+
 namespace PC631
 noncomputable section
 
@@ -42,10 +44,11 @@ theorem oddPartialTemperature_cosine (N : ℕ) (hN : 0<N) (x : ℝ) :
     unfold partialOddAmplitude
     field_simp <;> ring
   rw [hcos]
-  field_simp <;> ring
+  generalize (∑ n ∈ Finset.range N, Real.cos (Real.pi*oddMode n*x)*oddWeight n)=C
+  field_simp [hW] <;> ring
 
 def partialLipschitzReal (N : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range N, |2*partialOddAmplitude N n|*(Real.pi*oddMode n)
+  ∑ n ∈ Finset.range N, |2*partialOddAmplitude N n| *(Real.pi*oddMode n)
 
 theorem partialLipschitzReal_nonneg (N : ℕ) : 0≤partialLipschitzReal N :=
   Finset.sum_nonneg (fun n _ => mul_nonneg (abs_nonneg _)
@@ -70,7 +73,7 @@ theorem oddPartialTemperature_lipschitz (N : ℕ) (hN : 0<N) :
     _ ≤ ∑ n ∈ Finset.range N, |2*partialOddAmplitude N n*
         Real.cos (Real.pi*oddMode n*x)-2*partialOddAmplitude N n*
         Real.cos (Real.pi*oddMode n*y)| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ n ∈ Finset.range N, (|2*partialOddAmplitude N n|*(Real.pi*oddMode n))*|x-y| := by
+    _ ≤ ∑ n ∈ Finset.range N, (|2*partialOddAmplitude N n| *(Real.pi*oddMode n))*|x-y| := by
       apply Finset.sum_le_sum
       intro n _
       rw [← mul_sub,abs_mul]
@@ -119,17 +122,23 @@ theorem partialCircleFunction_coe (N : ℕ) (hN : 0<N) (x : ℝ) :
   have hterm (n : ℕ) :
       partialCircleTerm N n (x:PhysicalCircle) =
         ((2*partialOddAmplitude N n*Real.cos (Real.pi*oddMode n*x):ℝ):ℂ) := by
+    let c : ℝ := partialOddAmplitude N n
+    let z : ℂ := fourier (2*(n:ℤ)+1) (x:PhysicalCircle)
+    have hz : z.re=Real.cos (Real.pi*oddMode n*x) := by
+      unfold z
+      rw [circleFourier_coe_real]
+      push_cast
+      rfl
     unfold partialCircleTerm
     rw [fourier_neg]
+    change (c:ℂ)*(z+conj z)=((2*c*Real.cos (Real.pi*oddMode n*x):ℝ):ℂ)
     apply Complex.ext
-    · rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero,
-        Complex.add_re,Complex.conj_re,circleFourier_coe_real]
-      push_cast
-      change partialOddAmplitude N n*(Real.cos (Real.pi*(2*(n:ℝ)+1)*x)+
-        Real.cos (Real.pi*(2*(n:ℝ)+1)*x))=_
-      unfold oddMode
+    · simp only [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,Complex.add_re,
+        Complex.conj_re,zero_mul,sub_zero,hz]
       ring
-    · simp
+    · simp only [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.add_im,
+        Complex.conj_im]
+      ring
   unfold partialCircleFunction
   simp_rw [hterm]
   rw [oddPartialTemperature_cosine N hN x]
@@ -181,7 +190,7 @@ theorem partialCircleFunction_coeff (N : ℕ) (m : ℤ) :
     (partialCircleTerm_continuous N n).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hg : Integrable g μ := by
     unfold g
-    exact integrable_finsetSum _ (fun n _ => hterm n)
+    exact integrable_finsetSum (Finset.range N) (fun n _ => hterm n)
   have hfg : partialCircleFunction N=f+g := by
     funext x
     simp [partialCircleFunction,f,g,Finset.sum_apply]
@@ -209,7 +218,7 @@ theorem partialCircleFunction_coeff_odd (N j : ℕ) :
       if n=j then (partialOddAmplitude N j:ℂ) else 0 := by
     by_cases h : n=j
     · subst n
-      simp [show (2*(j:ℤ)+1)≠ -(2*(j:ℤ)+1) by omega]
+      simp only [if_pos rfl,if_neg (show (2*(j:ℤ)+1)≠ -(2*(j:ℤ)+1) by omega),add_zero,mul_one]
     · rw [if_neg h,if_neg (by omega : 2*(j:ℤ)+1≠2*(n:ℤ)+1),
         if_neg (by omega : 2*(j:ℤ)+1≠ -(2*(n:ℤ)+1))]
       ring
