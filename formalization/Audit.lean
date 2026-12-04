@@ -692,3 +692,13 @@ import PC631
 #print axioms PC631.concreteGrid_minimizer_subseq_mesh
 #print axioms PC631.concreteGrid_minimizer_temperature_subseq_mesh
 #print axioms PC631.concreteGrid_minimizer_temperature_limit
+#print axioms PC631.physicalSharpEnergy_pos
+#print axioms PC631.physicalIntervalEnergy_eq_sharp_of_comparison
+#print axioms PC631.physicalTemperatureEnergyDensity_nonneg
+#print axioms PC631.physicalTemperatureEnergyDensity_total
+#print axioms PC631.physicalGridEnergy_limsup_upper
+#print axioms PC631.physicalGridEnergy_total_limit
+#print axioms PC631.concreteFullGridEnergy_nonneg
+#print axioms PC631.physicalGridCurrent_limit
+#print axioms PC631.physicalFloorEnergy_integral_limit
+#print axioms PC631.physicalGridRightBath_limit

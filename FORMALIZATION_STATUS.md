@@ -936,3 +936,7 @@ PhysicalTemperatureLimit.lean adds 10 theorem drafts assembling the actual physi
 ## Stage 72: arbitrary meshes and full uniform convergence
 
 PhysicalTemperatureFullLimit.lean adds 4 theorem drafts generalizing compactness and comparison to arbitrary diverging positive meshes, identifying every resulting variational cluster point, and using the subsequence criterion to establish full uniform temperature convergence for the actual physical minimizers. Pending CI. The next independent obligation is the connection to the actual stationary covariance.
+
+## Stage 73: total energy and right-bath mass convergence
+
+PhysicalCurrentLimit.lean adds 10 theorem drafts to squeeze the actual rescaled energy between Fatou and the normalized finite cosine competitors, identify the limiting current as half the full directed energy, prove that the floor-cell energy retains the full limiting mass and the right-bath energy vanishes. Pending CI. These are prerequisites to the source marginal, not the stationary covariance theorem.
