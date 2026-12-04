@@ -37,7 +37,7 @@ theorem imagePeriodCell_cover : (⋃ k : ℤ, imagePeriodCell k) = univ := by
   push_cast
   constructor <;> linarith
 
-theorem imagePeriodCell_disjoint : Pairwise (Disjoint on imagePeriodCell) := by
+theorem imagePeriodCell_disjoint : Pairwise (fun j k : ℤ => Disjoint (imagePeriodCell j) (imagePeriodCell k)) := by
   intro j k hjk
   apply Set.disjoint_left.2
   intro t hj hk
@@ -113,9 +113,8 @@ theorem imageSum_periodization (H : ℝ → ℝ≥0∞)
       intro k
       exact (imagePeriodCell_translate F hm k).symm
     _ = _ := by
-      rw [← lintegral_iUnion imagePeriodCell_measurable imagePeriodCell_disjoint,
-        imagePeriodCell_cover,Measure.restrict_univ]
-      rfl
+      rw [← lintegral_iUnion imagePeriodCell_measurable imagePeriodCell_disjoint F,
+        imagePeriodCell_cover,Measure.restrict_univ] <;> rfl
 
 def physicalCircleWeight : PhysicalCircle → ℝ≥0∞ :=
   AddCircle.liftIoc 2 0 (fun t : ℝ => ENNReal.ofReal (imageSum t))
@@ -162,7 +161,7 @@ theorem circleFourier_increment_norm_sq (n : ℤ) (t : ℝ) :
     ‖fourier n (t:PhysicalCircle)-1‖^2 =
       2*(1-Real.cos (Real.pi*(n:ℝ)*t)) := by
   rw [fourier_coe_apply]
-  have he : (2:ℂ)*(Real.pi:ℂ)*Complex.I*(n:ℂ)*(t:ℂ)/(2:ℂ) =
+  have he : (2:ℂ)*(Real.pi:ℂ)*Complex.I*(n:ℂ)*(t:ℂ)/((2:ℝ):ℂ) =
       ((Real.pi*(n:ℝ)*t:ℝ):ℂ)*Complex.I := by
     push_cast
     ring
@@ -185,10 +184,11 @@ theorem physicalCircleModeWeight_eq (n : ℤ) :
   have hm : Measurable H := by
     unfold H
     exact ENNReal.continuous_ofReal.measurable.comp
-      ((((fourier n).continuous.comp AddCircle.continuous_mk').sub continuous_const).norm.pow 2).measurable
+      ((((fourier n).continuous.comp (AddCircle.continuous_mk' (2:ℝ))).sub continuous_const).norm.pow 2).measurable
   have hp : ∀ t : ℝ, ∀ k : ℤ, H (t+2*(k:ℝ)) = H t := by
     intro t k
-    dsimp [H]
+    change ENNReal.ofReal (‖fourier n ((t+2*(k:ℝ):ℝ):PhysicalCircle)-1‖^2) =
+      ENNReal.ofReal (‖fourier n (t:PhysicalCircle)-1‖^2)
     rw [physicalCircle_add_period]
   have hperiod := imageSum_periodization H hm hp
   have hfund := physicalCircle_lintegral_fundamental
@@ -202,7 +202,7 @@ theorem physicalCircleModeWeight_eq (n : ℤ) :
       _ = ∫⁻ t : ℝ, ENNReal.ofReal (2*fractionalModeDensity (Real.pi*(n:ℝ)) t) := by
         apply lintegral_congr
         intro t
-        dsimp [H]
+        change ENNReal.ofReal (1/|t|^(5/2:ℝ))*ENNReal.ofReal (‖fourier n (t:PhysicalCircle)-1‖^2) = _
         rw [circleFourier_increment_norm_sq,← ENNReal.ofReal_mul (by positivity)]
         congr 1
         unfold fractionalModeDensity
