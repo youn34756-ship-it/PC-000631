@@ -232,3 +232,9 @@ grid. This is the first step of Section 8. Lifting relative open sets
 to ambient rectangles, null rational lines, local dominated convergence,
 identification of weak covariance measures, and the microscopic limit
 remain separate obligations. New drafts need CI.
+
+Run 47289560011 reported only a noncomputable-definition compilation
+error for covarianceGrid, due to the real floor function. The fix marks
+the definition noncomputable; the theorem statements are unchanged.
+Run 47289235077 is the last confirmed full success: 114 theorem prints
+and 232 namespace declarations within the standard axiom allowlist.

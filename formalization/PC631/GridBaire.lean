@@ -121,7 +121,7 @@ theorem gridIndex_eventually_constant (N : ℕ) (x : ℝ)
 
 /-- Arbitrary arrays of microscopic covariances, including the factor N
 if desired, are continuous grid functions on the irrational domain. -/
-def covarianceGrid (A : ℕ → ℕ → ℕ → ℝ) (N : ℕ) (z : IrrInteriorPair) : ℝ :=
+noncomputable def covarianceGrid (A : ℕ → ℕ → ℕ → ℝ) (N : ℕ) (z : IrrInteriorPair) : ℝ :=
   A N ⌊(N : ℝ)*(interiorPairPoint z).1⌋₊
     ⌊(N : ℝ)*(interiorPairPoint z).2⌋₊
 
