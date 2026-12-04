@@ -119,8 +119,8 @@ theorem physicalTruncated_integral_tendsto (ell d m n : ℕ → ℕ)
     have h : ((p.1:ℕ),p.2) = ((q.1:ℕ),q.2) :=
       @physicalImageLimitLength_injective x y hx hxy hy hne
         ((p.1:ℕ),p.2) ((q.1:ℕ),q.2) hpq
-    have h1 : (p.1:ℕ) = (q.1:ℕ) := congrArg Prod.fst h
-    have h2 : p.2 = q.2 := congrArg Prod.snd h
+    have h1 : (p.1:ℕ) = (q.1:ℕ) := congrArg (fun t : ℕ × Fin 4 => t.1) h
+    have h2 : p.2 = q.2 := congrArg (fun t : ℕ × Fin 4 => t.2) h
     exact Prod.ext (Fin.ext h1) h2
   have hlo : ∀ᶠ N : ℕ in atTop, ∀ p, δ*(N:ℝ) ≤ (L N p:ℝ) := by
     have hlow : ∀ᶠ N : ℕ in atTop, δ < (d N:ℝ)/(N:ℝ) :=
