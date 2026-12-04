@@ -916,3 +916,7 @@ PhysicalIntervalSpectral.lean adds 13 theorem drafts: the actual continuous inte
 OddSpectralMinimization.lean adds 20 theorem drafts for absolute summability from finite weighted energy, exact completion of squares, sharp minimization and equality characterization in the odd Fourier sector, and the actual normalized cosine truncations with exact endpoints and pointwise convergence. The identification of the endpoint Fourier sum and full physical spectral minimization remain to be connected. Pending CI.
 
 Verified baseline: run 47365932040 passed stage 65 with 1410 declarations audited inside the standard allowlist.
+
+## Stage 68: derive actual endpoint constraint by Fourier reconstruction
+
+PhysicalFourierEndpoints.lean adds 26 theorem drafts proving real and even coefficients of the reflected physical profile, summability of actual weighted coefficients and absolute Fourier reconstruction from finite circle energy, and the endpoint constraint that the odd positive-frequency coefficients sum to 1/4. Pending CI. The physical minimizer, energy convergence, source marginal and microscopic covariance remain to be assembled.

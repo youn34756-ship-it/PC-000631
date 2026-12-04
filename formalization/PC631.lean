@@ -74,3 +74,4 @@ import PC631.FractionalModeMultiplier
 import PC631.PhysicalCircleMultiplier
 import PC631.PhysicalIntervalSpectral
 import PC631.OddSpectralMinimization
+import PC631.PhysicalFourierEndpoints
