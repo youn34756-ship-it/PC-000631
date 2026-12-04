@@ -576,3 +576,14 @@ This gives a uniform pointwise lower estimate at good phases, with
 an explicit positive constant. Integration over a phase interval
 using three tan changes of variables remains to be completed.
 No full conductance lower bound or original negation is claimed.
+
+## Stage 32: integrated uniform lower bound
+
+MatchedLowerIntegral.lean adds 4 theorem drafts. It integrates
+the three-scale phase estimate on [arctan(1/sqrt(d))/8,
+arctan(1/sqrt(d))/4], using the tangent Jacobian bound and the
+verified integrability of the transfer. The proposed explicit
+positive lower constant is exp(-1)/(3*163840*16^5). The full uniform
+lower estimate is still a draft until fresh CI and axiom audit.
+It must subsequently be connected to the physical Gramian and
+continuum limit; the original conjecture is not yet formally solved.

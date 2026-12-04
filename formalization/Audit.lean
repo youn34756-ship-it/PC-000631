@@ -316,3 +316,7 @@ import PC631
 #print axioms PC631.matchedBondPrefactor_lower
 #print axioms PC631.matchedDenominator_sq_upper
 #print axioms PC631.matchedBondTransfer_good_lower
+#print axioms PC631.scaledTan_integral_bound
+#print axioms PC631.matchedBondTransfer_continuousOn_pos
+#print axioms PC631.matchedLowerConstant_pos
+#print axioms PC631.matchedFrequencyIntegral_lower
