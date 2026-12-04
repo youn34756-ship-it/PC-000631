@@ -159,3 +159,15 @@ mismatch. ChainGeometry.lean compiled in run 47286233595 (six theorems),
 but the whole-project axiom audit did not run. This revision uses the
 explicit real inner product and exposes the exponential trajectory in
 the derivative proof. Further compilation is needed.
+
+## Stage 11: continuum source obstruction
+
+BoundarySource.lean adds 4 theorem drafts for the boundary argument
+after Eq. (13): a square-root temperature deficit envelope implies
+separation on [4x,5x]; integrating a positive kernel lower bound yields
+a multiple of 1/sqrt(x), which excludes every almost-everywhere constant
+marginal. The interval [4x,5x] and nonoptimal constants are chosen for
+simple quantitative estimates. The actual cosine-series asymptotic,
+continuum kernel identification, integrability, microscopic-to-macroscopic
+source convergence, weak equation and final official negation remain
+unproved. This module and the contraction fix require fresh CI.

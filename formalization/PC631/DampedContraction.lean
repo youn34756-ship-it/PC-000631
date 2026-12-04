@@ -40,7 +40,7 @@ theorem dampedFlow_deriv (F : E →L[ℝ] E) (x : E) (t : ℝ) :
 /-- A dissipative trajectory cannot preserve a nonzero initial norm
 over a unit interval if two observations determine the state. -/
 theorem dissipative_flow_strict (F : E →L[ℝ] E) (D : E →L[ℝ] V)
-    (henergy : ∀ y : E, 2 * ⟪y, F y⟫_ℝ ≤ -‖D y‖ ^ 2)
+    (henergy : ∀ y : E, 2 * inner ℝ y (F y) ≤ -‖D y‖ ^ 2)
     (hobs : ∀ y : E, D y = 0 → D (F y) = 0 → y = 0)
     (x : E) (hx : x ≠ 0) :
     ‖dampedFlow F x 1‖ < ‖x‖ := by
@@ -104,7 +104,7 @@ theorem inverse_norm_smul_unit (x : E) (hx : ‖x‖ ≠ 0) :
 in a finite-dimensional Hilbert space. -/
 theorem dissipative_exp_strict_contraction [FiniteDimensional ℝ E]
     (F : E →L[ℝ] E) (D : E →L[ℝ] V)
-    (henergy : ∀ y : E, 2 * ⟪y, F y⟫_ℝ ≤ -‖D y‖ ^ 2)
+    (henergy : ∀ y : E, 2 * inner ℝ y (F y) ≤ -‖D y‖ ^ 2)
     (hobs : ∀ y : E, D y = 0 → D (F y) = 0 → y = 0) :
     ‖NormedSpace.exp F‖ < 1 := by
   let U : E →L[ℝ] E := NormedSpace.exp F
@@ -163,7 +163,7 @@ HCME matrices on the physical stretch subspace. -/
 theorem block_damped_exp_contraction [FiniteDimensional ℝ E]
     (F : E →L[ℝ] E) (Q : E →L[ℝ] S) (P : E →L[ℝ] V)
     (C : S →L[ℝ] V) (B : V →L[ℝ] V)
-    (henergy : ∀ y : E, 2 * ⟪y, F y⟫_ℝ ≤ -‖P y‖ ^ 2)
+    (henergy : ∀ y : E, 2 * inner ℝ y (F y) ≤ -‖P y‖ ^ 2)
     (hC : Function.Injective C)
     (hjoint : ∀ x : E, Q x = 0 → P x = 0 → x = 0)
     (hblock : ∀ x : E, P (F x) = -C (Q x) - B (P x)) :
