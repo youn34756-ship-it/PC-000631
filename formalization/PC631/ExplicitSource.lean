@@ -33,7 +33,7 @@ theorem source_density_boundary_lower_wide (t : ℝ → ℝ) (B : ℝ → ℝ �
     (a b δ x : ℝ) (ha : 0 < a) (hb : 0 < b) (hx : 0 < x)
     (hδ : 65537*x < δ) (hx1 : 65537*x < 1)
     (ht : ∀ z ∈ Ioo (0 : ℝ) δ,
-      a * Real.sqrt z ≤ 1 - t z ∧ 1 - t z ≤ 1099511627776*a*Real.sqrt z)
+      a * Real.sqrt z ≤ 1 - t z ∧ 1 - t z ≤ 128*a*Real.sqrt z)
     (hB : ∀ y ∈ Icc (65536*x) (65537*x),
       b ≤ B x y * ((y-x)^2 * Real.sqrt (y-x)))
     (hn : ∀ y ∈ Icc (0 : ℝ) 1, 0 ≤ B x y * (t x - t y)^2)
