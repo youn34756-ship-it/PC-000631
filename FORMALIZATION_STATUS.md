@@ -870,3 +870,11 @@ half-open cells partition the full-measure interior and have exactly
 integral is then exactly N^-2 times the finite table sum. Fresh CI
 required. This will connect the continuum integral to the physical
 finite energy rather than only establish a pointwise density limit.
+
+## Stage 59: exact integral representation of the physical energy
+
+PhysicalEnergyIntegral.lean adds 6 theorem drafts reindexing the
+actual distance-indexed energy, using reciprocity to pass to the full
+square, and identifying the precise right-bath term omitted by floor
+cells. Fresh CI required. This is the finite identity for the liminf
+and recovery steps, which are not yet proved.

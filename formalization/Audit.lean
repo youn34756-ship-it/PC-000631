@@ -507,3 +507,9 @@ import PC631
 #print axioms PC631.floorGridTable_cell_expansion
 #print axioms PC631.floorGridTable_integrable
 #print axioms PC631.floorGridTable_integral
+#print axioms PC631.distanceIndexed_sum_eq_ordered
+#print axioms PC631.symmetric_pair_sum_twice_ordered
+#print axioms PC631.concreteEdgeEnergy_symm
+#print axioms PC631.concreteFullGridEnergy_eq_double_sum
+#print axioms PC631.actualFloorEnergyDensity_integral
+#print axioms PC631.concreteFullGridEnergy_eq_integral_plus_bath
