@@ -198,14 +198,13 @@ def matchedPhysicalImageKernel (x y : ℝ) : ℝ :=
   else imageKernel matchedKernelPrefactor x y
 
 theorem matchedPhysicalImageKernel_eq_imageKernel (x y : ℝ)
-    (hx : 0 < x) (hy : y < 1) :
+    (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
     matchedPhysicalImageKernel x y = imageKernel matchedKernelPrefactor x y := by
   by_cases hxy : x<y
   · simp [matchedPhysicalImageKernel,hxy,
-      matchedContinuumImageKernel_eq_imageKernel x y hx hxy hy]
+      matchedContinuumImageKernel_eq_imageKernel x y hx0 hxy hy1]
   · by_cases hyx : y<x
-    · have h := matchedContinuumImageKernel_eq_imageKernel y x
-        (by linarith) hyx (by linarith)
+    · have h := matchedContinuumImageKernel_eq_imageKernel y x hy0 hyx hx1
       have hs : imageKernel matchedKernelPrefactor y x =
           imageKernel matchedKernelPrefactor x y := by
         unfold imageKernel
@@ -216,6 +215,34 @@ theorem matchedPhysicalImageKernel_eq_imageKernel (x y : ℝ)
       subst y
       simp [matchedPhysicalImageKernel]
 
+theorem ae_ne_singleton_real (a : ℝ) :
+    ∀ᵐ x ∂(volume : Measure ℝ), x ≠ a := by
+  rw [ae_iff]
+  have hset : {x : ℝ | ¬ x ≠ a} = ({a} : Set ℝ) := by
+    ext x
+    simp
+  rw [hset]
+  exact measure_singleton a
+
+theorem ae_interior_of_restrict_Icc :
+    ∀ᵐ y ∂(volume : Measure ℝ).restrict (Icc (0:ℝ) 1),
+      y ∈ Ioo (0:ℝ) 1 := by
+  filter_upwards [ (ae_ne_singleton_real 0).filter_mono ae_restrict_le,
+    (ae_ne_singleton_real 1).filter_mono ae_restrict_le,
+    ae_restrict_mem (μ := (volume : Measure ℝ))
+      (s := Icc (0:ℝ) 1) measurableSet_Icc] with y h0 h1 hy
+  exact ⟨lt_of_le_of_ne hy.1 (Ne.symm h0),
+    lt_of_le_of_ne hy.2 h1⟩
+
+theorem matchedSourceDensity_eq_explicit (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
+    sourceDensity oddTemperature (matchedPhysicalImageKernel) x =
+      sourceDensity oddTemperature (imageKernel matchedKernelPrefactor) x := by
+  unfold sourceDensity
+  apply setIntegral_congr_ae
+  filter_upwards [ae_interior_of_restrict_Icc,
+    (ae_ne_singleton_real x).filter_mono ae_restrict_le] with y hy hxy
+  rw [matchedPhysicalImageKernel_eq_imageKernel x y hx.1 hx.2 hy.1 hy.2]
+
 /-- The source marginal built from the actual continuum image limit
 cannot be a positive constant almost everywhere. This is the precise
 source-side obstruction needed in the final covariance contradiction. -/
@@ -225,15 +252,12 @@ theorem matchedSource_not_ae_positive_constant (k : ℝ) (hk : 0 < k) :
   have hb : 0 < matchedKernelPrefactor := by
     unfold matchedKernelPrefactor
     positivity
-  have he : matchedPhysicalImageKernel = imageKernel matchedKernelPrefactor := by
-    funext x y
-    exact matchedPhysicalImageKernel_eq_imageKernel x y
-      (by positivity) (by linarith [y.2])
   have h := explicit_source_not_ae_positive_constant matchedKernelPrefactor k hb hk
   intro hae
   apply h
-  filter_upwards [hae] with z hz
-  simpa only [he] using hz
+  filter_upwards [hae, ae_restrict_mem measurableSet_Ioo] with z hz hzi
+  rw [matchedSourceDensity_eq_explicit z hzi] at hz
+  exact hz
 
 end
 end PC631
