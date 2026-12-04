@@ -96,7 +96,8 @@ theorem angularFourier_dominated_amplitude (F : ℕ → ℝ → ℂ) (f : ℝ �
       exact hs)
     (by
       filter_upwards [hlim] with s hs
-      simpa using (hs.sub tendsto_const_nhds).norm)
+      have hconst : Tendsto (fun _ : ℕ => f s) atTop (𝓝 (f s)) := tendsto_const_nhds
+      simpa using (hs.sub hconst).norm)
   simpa using h
 
 end
