@@ -278,3 +278,10 @@ import PC631
 #print axioms PC631.chainIncidence_injective
 #print axioms PC631.chainIncidence_bijective
 #print axioms PC631.concreteMatchedGenerator_exp_contraction
+#print axioms PC631.chainZeroPad_left
+#print axioms PC631.chainZeroPad_right
+#print axioms PC631.chainZeroPad_site
+#print axioms PC631.chainIncidenceCoordinates_apply
+#print axioms PC631.chainIncidenceCoordinates_inner
+#print axioms PC631.chainIncidence_eq_coordinates
+#print axioms PC631.chainIncidence_laplacian

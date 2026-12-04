@@ -476,3 +476,20 @@ criterion. These proofs require fresh CI. Identification of C†C with
 the tridiagonal Dirichlet Laplacian, the channel frequency identity,
 the boundary-only generator stability and all continuum limits remain
 open. The full conjecture is not yet formally disproved.
+
+Verified baseline: run 47314652022, commit 954fe7e, succeeded with
+268 theorem prints and 644 audited declarations in the allowlist.
+Run 54 exposed missing stretch-space completeness and adjoint type
+inference; commit 905f3d3 explicitly supplies both and increases the
+elaboration heartbeat budget. These fixes await a new build.
+
+## Stage 26: concrete Dirichlet Laplacian
+
+ConcreteLaplacian.lean adds seven theorem drafts. Zero-padded momentum
+on sites 1..n yields an explicit telescoping incidence vector in the
+zero-sum stretch space. Discrete summation by parts identifies this
+vector with the Hilbert adjoint of the gradient, and taking another
+gradient identifies C†C with the actual scalar Dirichlet Laplacian.
+Fresh CI and axiom audit are required. The physical resolvent transfer,
+boundary-only stability, remaining conductance bounds and continuum
+limits are not yet proved in Lean. No full original negation is claimed.
