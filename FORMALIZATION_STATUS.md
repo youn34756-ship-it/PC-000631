@@ -882,3 +882,7 @@ and recovery steps, which are not yet proved.
 ## Stage 60: physical energy liminf by Fatou
 
 ConcreteGridLiminf.lean adds 8 theorem drafts for the exact physical floor energy: nonnegativity, measurability, integrability, diagonal nullity, pointwise convergence along diverging meshes, the extended-real full energy liminf inequality, and finite limiting energy under uniform bounds. The actual bath term is nonnegative. These are pending fresh CI. Recovery, minimizer identification, the stationary measure bridge, and the unconditional original negation remain outstanding.
+
+## Stage 61: global recovery for Lipschitz samples
+
+ConcreteGridRecovery.lean adds 17 theorem drafts: integrability of the inverse square-root diagonal singularity, the global physical floor-energy majorant, dominated convergence on the whole square, exact right-bath reindexing and its vanishing contribution, and full sampled Lipschitz recovery. Pending fresh CI. The density of Lipschitz profiles in the continuum form domain, minimizer convergence and the microscopic covariance bridge are not yet proved.
