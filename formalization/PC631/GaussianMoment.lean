@@ -29,6 +29,7 @@ theorem gaussianFourth_one :
     have hp : (x^(2:ℝ))^((5:ℝ)/2-1) = x^3 := by
       rw [← Real.rpow_mul hx0.le, show (2:ℝ)*(5/2-1)=3 by norm_num]
       exact_mod_cast Real.rpow_natCast x 3
+    dsimp only
     rw [smul_eq_mul, hp, Real.rpow_two]
     norm_num [f, Real.rpow_one]
     <;> ring
@@ -39,10 +40,13 @@ theorem gaussianFourth_one :
     ring
   have hf : Integrable f := by simpa [f] using gaussianFourth_integrable 1 (by norm_num)
   have he : (∫ s in Iic (0:ℝ), f s) = ∫ s in Ioi (0:ℝ), f s := by
-    rw [← integral_comp_neg_Ioi 0 f]
-    apply setIntegral_congr_fun measurableSet_Ioi
-    intro x hx
-    simp [f, neg_pow]
+    calc
+      (∫ s in Iic (0:ℝ), f s) = ∫ s in Ioi (0:ℝ), f (-s) := by
+        simpa only [neg_zero] using (integral_comp_neg_Ioi 0 f).symm
+      _ = _ := by
+        apply setIntegral_congr_fun measurableSet_Ioi
+        intro x hx
+        simp [f, neg_pow]
   change (∫ s : ℝ, f s) = _
   rw [← integral_add_compl (s := Ioi 0) measurableSet_Ioi hf, compl_Ioi, he]
   linarith [hhalf, hgamma]
@@ -62,7 +66,7 @@ theorem gaussianFourth_integral (b : ℝ) (hb : 0 < b) :
     ring
   have h := Measure.integral_comp_mul_left
     (fun s : ℝ => s^4*Real.exp (-s^2)) q
-  rw [he, integral_const_mul, abs_of_pos hq, smul_eq_mul, gaussianFourth_one] at h
+  rw [he, integral_const_mul, abs_of_pos (inv_pos.mpr hq), smul_eq_mul, gaussianFourth_one] at h
   calc
     _ = (q^4)⁻¹*(q^4*(∫ s : ℝ, s^4*Real.exp (-b*s^2))) := by
       field_simp
