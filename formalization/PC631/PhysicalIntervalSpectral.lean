@@ -15,6 +15,8 @@ so no unproved finiteness or form-domain density is used.
 open MeasureTheory Set Filter ContinuousMap
 open scoped Topology ENNReal BigOperators
 
+set_option maxHeartbeats 1800000
+
 namespace PC631
 noncomputable section
 
@@ -62,7 +64,8 @@ theorem foldedCircle_coe (u : BoundedContinuousFunction PC631UnitInterval ℝ)
   change AddCircle.liftIoc 2 (-1) (fun t : ℝ => (foldedUnitReal u t:ℂ))
     (x:PhysicalCircle) = _
   apply AddCircle.liftIoc_coe_apply
-  simpa using hx
+  change -1 < x ∧ x ≤ (-1:ℝ)+2
+  exact ⟨hx.1,by linarith [hx.2]⟩
 
 theorem foldedCircle_coe_closed (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 1) :
@@ -70,7 +73,9 @@ theorem foldedCircle_coe_closed (u : BoundedContinuousFunction PC631UnitInterval
   rcases eq_or_lt_of_le hx.1 with h | h
   · subst x
     have he : ((1:ℝ):PhysicalCircle) = ((-1:ℝ):PhysicalCircle) := by
-      simpa using physicalCircle_add_period (-1) 1
+      have h := physicalCircle_add_period (-1) 1
+      rw [show (-1:ℝ)+2*(1:ℤ)=1 by norm_num] at h
+      exact h
     rw [← he,foldedCircle_coe u 1 (by norm_num : (1:ℝ) ∈ Ioc (-1:ℝ) 1),
       foldedUnitReal_neg]
   · exact foldedCircle_coe u x ⟨h,hx.2⟩
@@ -82,6 +87,7 @@ theorem circle_lintegral_fold (f : PhysicalCircle → ℝ≥0∞) (hf : Measurab
   rw [AddCircle.volume_eq_smul_haarAddCircle,lintegral_smul_measure] at hfund
   have hfund' : (∫⁻ t in Ioc (-1:ℝ) 1, f (t:PhysicalCircle)) =
       (2:ℝ≥0∞)*(∫⁻ t, f t ∂physicalCircleMeasure) := by
+    rw [show (-1:ℝ)+2=1 by norm_num] at hfund
     simpa [physicalCircleMeasure,smul_eq_mul] using hfund
   have hu : Ioc (0:ℝ) 1 ∪ Ioc (-1:ℝ) 0 = Ioc (-1:ℝ) 1 := by
     ext x
@@ -101,7 +107,7 @@ theorem circle_lintegral_fold (f : PhysicalCircle → ℝ≥0∞) (hf : Measurab
   have hm : Measurable (fun t : ℝ => f (t:PhysicalCircle)) :=
     hf.comp (AddCircle.continuous_mk' (2:ℝ)).measurable
   have hn : MeasurePreserving (fun t : ℝ => -t) volume volume :=
-    measurePreserving_neg volume
+    Measure.measurePreserving_neg volume
   have hneg := setLIntegral_map (μ := (volume : Measure ℝ))
     (s := Ioc (-1:ℝ) 0) (f := fun t : ℝ => f (t:PhysicalCircle))
     (g := fun t : ℝ => -t) measurableSet_Ioc hm hn.measurable
@@ -149,7 +155,8 @@ theorem circlePairEnergy_spectral (f : C(PhysicalCircle,ℂ)) :
           (∫ x, ‖f (x+t)-f x‖^2 ∂physicalCircleMeasure) := by
     have hc : Continuous (fun x : PhysicalCircle => ‖f (x+t)-f x‖^2) :=
       ((f.continuous.comp (continuous_id.add continuous_const)).sub f.continuous).norm.pow 2
-    have hi := hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+    have hi : Integrable (fun x : PhysicalCircle => ‖f (x+t)-f x‖^2) physicalCircleMeasure :=
+      hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     change (∫⁻ x, physicalCircleWeight t*ENNReal.ofReal (‖f (x+t)-f x‖^2)
       ∂physicalCircleMeasure) = _
     rw [lintegral_const_mul _ (ENNReal.continuous_ofReal.measurable.comp hc.measurable),
@@ -167,8 +174,7 @@ theorem circlePairEnergy_spectral (f : C(PhysicalCircle,ℂ)) :
           apply lintegral_congr
           intro t
           change physicalCircleWeight (t+x-x)*ENNReal.ofReal (‖f (t+x)-f x‖^2) = _
-          rw [add_sub_cancel_right,add_comm t x]
-          rfl
+          rw [add_sub_cancel_right,add_comm t x] <;> rfl
     _ = ∫⁻ t, ∫⁻ x, A t x ∂physicalCircleMeasure ∂physicalCircleMeasure := by
       symm
       exact lintegral_lintegral_swap hm.aemeasurable
@@ -262,8 +268,9 @@ theorem foldedCircleEnergy_fold (u : BoundedContinuousFunction PC631UnitInterval
   have hR : Measurable R := hm.lintegral_prod_right'
   have hrow (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
       (2:ℝ≥0∞)*R (x:PhysicalCircle) = J x := by
-    have h := circle_lintegral_fold (P (x:PhysicalCircle))
-      (hm.comp (measurable_const.prodMk measurable_id))
+    have hs : Measurable (P (x:PhysicalCircle)) := hm.comp
+      (measurable_const.prodMk measurable_id : Measurable (fun y : PhysicalCircle => ((x:PhysicalCircle),y)))
+    have h := circle_lintegral_fold (P (x:PhysicalCircle)) hs
     change (2:ℝ≥0∞)*R (x:PhysicalCircle) =
       ∫⁻ y in Ioo (0:ℝ) 1, P (x:PhysicalCircle) (y:PhysicalCircle)+
         P (x:PhysicalCircle) ((-y:ℝ):PhysicalCircle) at h
@@ -273,8 +280,9 @@ theorem foldedCircleEnergy_fold (u : BoundedContinuousFunction PC631UnitInterval
     exact foldedCirclePairDensity_pos u x y hx hy
   have hrowNeg (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
       (2:ℝ≥0∞)*R ((-x:ℝ):PhysicalCircle) = J x := by
-    have h := circle_lintegral_fold (P ((-x:ℝ):PhysicalCircle))
-      (hm.comp (measurable_const.prodMk measurable_id))
+    have hs : Measurable (P ((-x:ℝ):PhysicalCircle)) := hm.comp
+      (measurable_const.prodMk measurable_id : Measurable (fun y : PhysicalCircle => (((-x:ℝ):PhysicalCircle),y)))
+    have h := circle_lintegral_fold (P ((-x:ℝ):PhysicalCircle)) hs
     change (2:ℝ≥0∞)*R ((-x:ℝ):PhysicalCircle) =
       ∫⁻ y in Ioo (0:ℝ) 1, P ((-x:ℝ):PhysicalCircle) (y:PhysicalCircle)+
         P ((-x:ℝ):PhysicalCircle) ((-y:ℝ):PhysicalCircle) at h
@@ -328,10 +336,12 @@ theorem physicalIntervalEnergy_spectral (u : BoundedContinuousFunction PC631Unit
   rw [he,lintegral_const_mul _ (foldedUnitDensity_measurable u)]
   unfold rectangleMeasure
   rw [lintegral_prod _ (foldedUnitDensity_measurable u).aemeasurable,
-    ← foldedCircleEnergy_fold u,circlePairEnergy_spectral,
-    ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤2)]
-  norm_num
-  ac_rfl
+    ← foldedCircleEnergy_fold u,circlePairEnergy_spectral]
+  have htwo : ENNReal.ofReal (2*matchedKernelPrefactor) =
+      (2:ℝ≥0∞)*ENNReal.ofReal matchedKernelPrefactor := by
+    rw [ENNReal.ofReal_mul (by norm_num : (0:ℝ)≤2)]
+    norm_num
+  rw [htwo,← mul_assoc,mul_comm (ENNReal.ofReal matchedKernelPrefactor) (2:ℝ≥0∞)]
 
 end
 end PC631
