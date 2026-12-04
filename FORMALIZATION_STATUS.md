@@ -800,3 +800,11 @@ ConcreteReservoirEnergy.lean adds 5 theorem drafts for the
 actual reservoir strips and their convergence to zero along samples of
 a fixed Lipschitz profile. Their sum includes the bath-to-bath bond twice,
 so it bounds the union of bath-incident edges. Fresh CI required.
+
+## Stage 52: physical discrete fractional coercivity
+
+ConcreteCoercivity.lean adds 5 theorem drafts for the
+full rescaled energy, its lower bound by the discrete fractional
+seminorm, and the uniform upper bound for sampled Lipschitz profiles.
+This supplies the conductance-comparison part of (11), not yet its
+interpolation compactness part. Fresh CI required.

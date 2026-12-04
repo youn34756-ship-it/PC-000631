@@ -451,3 +451,8 @@ import PC631
 #print axioms PC631.concreteReservoirEnergy_tendsto_zero
 #print axioms PC631.sampledGrid_difference_bound
 #print axioms PC631.concreteSampledReservoirEnergy_tendsto_zero
+#print axioms PC631.fractionalGridEnergy_nonneg
+#print axioms PC631.concretePhysicalConductance_lower_rpow
+#print axioms PC631.concreteFullGridEnergy_coercive
+#print axioms PC631.fractionalGridEnergy_le_concrete
+#print axioms PC631.concreteSampledFullGridEnergy_uniform
