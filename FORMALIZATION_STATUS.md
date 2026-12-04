@@ -793,3 +793,10 @@ its uniform bound on separated rectangles, and a dominated convergence
 theorem for sampled continuous profiles. Fresh CI required. The equality
 between cell integrals and network sums, global recovery, interpolation
 compactness and microscopic covariance limit remain outstanding.
+
+## Stage 51: vanishing total reservoir-strip energy
+
+ConcreteReservoirEnergy.lean adds 5 theorem drafts for the
+actual reservoir strips and their convergence to zero along samples of
+a fixed Lipschitz profile. Their sum includes the bath-to-bath bond twice,
+so it bounds the union of bath-incident edges. Fresh CI required.

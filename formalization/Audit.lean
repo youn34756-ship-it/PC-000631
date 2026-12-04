@@ -446,3 +446,8 @@ import PC631
 #print axioms PC631.conductanceFloor_sample_mem_Icc
 #print axioms PC631.sampledGridEnergyDensity_separated_upper
 #print axioms PC631.sampledGridEnergyDensity_rectangle_limit
+#print axioms PC631.concreteReservoirEnergy_nonneg
+#print axioms PC631.concreteReservoirEnergy_bound
+#print axioms PC631.concreteReservoirEnergy_tendsto_zero
+#print axioms PC631.sampledGrid_difference_bound
+#print axioms PC631.concreteSampledReservoirEnergy_tendsto_zero
