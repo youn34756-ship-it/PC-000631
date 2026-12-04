@@ -30,7 +30,8 @@ theorem scaledPathCross_diag (N L : ℕ) (s : ℝ) :
     change z*(starRingEnd ℂ) z = _
     simpa only [Complex.ofReal_pow] using Complex.mul_conj' z
   rw [mul_assoc,hz]
-  exact (Complex.ofReal_mul p (‖z‖^2)).symm
+  change (p:ℂ)*((‖z‖^2:ℝ):ℂ) = ((p*‖z‖^2:ℝ):ℂ)
+  exact Complex.ofReal_mul p (‖z‖^2)
 
 theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
     (N : ℕ) (L : ι → ℕ) (s : ℝ) :
@@ -45,7 +46,7 @@ theorem scaledFinitePathDensity_eq_cross {ι : Type*} [Fintype ι]
     simpa only [Complex.ofReal_pow] using (Complex.mul_conj' (∑ i, z i)).symm
   rw [Complex.ofReal_mul,hz]
   change (p:ℂ)*((∑ i, z i)*(starRingEnd ℂ) (∑ j, z j)) = _
-  simp only [map_sum, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+  simp only [map_sum, Finset.sum_mul, Finset.mul_sum, mul_assoc, starRingEnd_apply]
   rw [Finset.sum_comm]
 
 theorem scaledPathCross_integrable (N L M : ℕ) (δ : ℝ)
