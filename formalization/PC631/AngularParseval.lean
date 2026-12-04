@@ -53,11 +53,12 @@ theorem classical_fourier_agrees_L2 (f : ℝ → ℂ)
 theorem lp_two_norm_sq_integral (f : ℝ → ℂ) (hf : MemLp f 2 volume) :
     ‖hf.toLp f‖^2 = ∫ x : ℝ, ‖f x‖^2 := by
   apply Complex.ofReal_injective
+  rw [Complex.ofReal_pow]
   calc
     _ = inner ℂ (hf.toLp f) (hf.toLp f) :=
       (inner_self_eq_norm_sq_to_K _).symm
     _ = ∫ x : ℝ, inner ℂ ((hf.toLp f) x) ((hf.toLp f) x) :=
-      Lp.inner_def _ _
+      L2.inner_def _ _
     _ = ∫ x : ℝ, ((‖f x‖^2 : ℝ) : ℂ) := by
       apply integral_congr_ae
       filter_upwards [hf.coeFn_toLp] with x hx
@@ -118,7 +119,8 @@ theorem angular_parseval_of_transfer (f H : ℝ → ℂ)
   rw [classical_parseval_L1_L2 f h1 h2 hF]
   simp_rw [he]
   rw [Measure.integral_comp_mul_left (fun w : ℝ => ‖H w‖^2) (2*Real.pi)]
-  simp only [abs_of_pos hscale, smul_eq_mul]
+  rw [abs_of_pos (inv_pos.mpr hscale)]
+  simp only [smul_eq_mul]
   field_simp <;> ring
 
 /-- Once the causal scalar time response is identified with the

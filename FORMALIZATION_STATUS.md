@@ -383,3 +383,10 @@ This is not yet the actual matrix Gramian identity: the causal matrix
 exponential integrability, scalar resolvent identification and channel
 contraction still require proof. New source awaits CI. The original
 conjecture remains unclosed.
+
+Run 47297253221 reached the Parseval module. The classical-to-L2
+identification proof elaborated without errors; the remaining reported
+errors were the L2.inner_def namespace, a complex cast of a real
+square, and an absolute value of the inverse angular scale. These are
+addressed in this revision. Fresh CI is necessary. The last complete
+success remains run 47296875569 (218 theorem prints, 484 declarations).
