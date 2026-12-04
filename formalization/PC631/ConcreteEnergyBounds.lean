@@ -1,0 +1,115 @@
+import PC631.ConcreteBoundaryConductance
+import PC631.ShortBondEnergy
+
+/-!
+# Actual short-bond and reservoir energy estimates
+
+The exact physical conductance upper bound implies the d^(-5/2)
+majorant required by the discrete variational argument. Consequently
+the energy near the diagonal is O(sqrt(M/N)) for sampled Lipschitz
+profiles, while either reservoir strip costs O(1/N).
+-/
+
+open scoped BigOperators
+
+namespace PC631
+noncomputable section
+
+def physicalConductanceUpperConstant : ℝ := 144*Real.sqrt 3
+
+theorem physicalConductanceUpperConstant_nonneg :
+    0 ≤ physicalConductanceUpperConstant := by
+  unfold physicalConductanceUpperConstant
+  positivity
+
+theorem concretePhysicalConductance_upper_rpow (N a b : ℕ)
+    (hN : 0 < N) (hab : a < b) (hb : b ≤ N) :
+    concretePhysicalConductance (N-1) a b ≤
+      physicalConductanceUpperConstant/(((b-a:ℕ):ℝ)^(5/2:ℝ)) := by
+  have h := concretePhysicalConductance_upper (N-1) a b hab (by omega)
+  let r : ℝ := ((b-a:ℕ):ℝ)
+  have hr : 0 < r := by dsimp [r]; exact_mod_cast (Nat.sub_pos_of_lt hab)
+  have hs : Real.sqrt (r/3)*Real.sqrt 3 = Real.sqrt r := by
+    rw [← Real.sqrt_mul (by positivity : 0 ≤ r/3)]
+    congr 1
+    ring
+  have hs' : Real.sqrt (r/3) = Real.sqrt r/Real.sqrt 3 := by
+    apply (eq_div_iff (ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0:ℝ)<3)))).2
+    exact hs
+  have h' : concretePhysicalConductance (N-1) a b ≤
+      144/(r^2*Real.sqrt (r/3)) := by
+    simpa [r] using h
+  calc
+    _ ≤ 144/(r^2*Real.sqrt (r/3)) := h'
+    _ = physicalConductanceUpperConstant/(r^(5/2:ℝ)) := by
+      rw [hs', fractional_distance_power r hr]
+      unfold physicalConductanceUpperConstant
+      field_simp
+      <;> ring
+
+theorem concreteShortBondEnergy_bound (N M : ℕ)
+    (f : ℕ → ℝ) (L : ℝ) (hN : 0 < N) (hL : 0 ≤ L)
+    (hf : ∀ a d : ℕ, a+d+1 ≤ N →
+      |f a-f (a+d+1)| ≤ L*((d:ℝ)+1)/(N:ℝ)) :
+    shortBondEnergy N M
+      (fun a b => concretePhysicalConductance (N-1) a b) f ≤
+      2*physicalConductanceUpperConstant*L^2*
+        Real.sqrt (M:ℝ)/Real.sqrt (N:ℝ) := by
+  apply shortBondEnergy_bound N M
+    (fun a b => concretePhysicalConductance (N-1) a b) f
+    physicalConductanceUpperConstant L hN
+    physicalConductanceUpperConstant_nonneg hL
+  · intro a d hab
+    have h := concretePhysicalConductance_upper_rpow N a (a+d+1) hN
+      (by omega) hab
+    have hdist : a+d+1-a = d+1 := by omega
+    rw [hdist] at h
+    simpa [physicalConductanceUpperConstant,Nat.cast_add] using h
+  · exact hf
+
+theorem concreteLeftBathEnergy_bound (N : ℕ) (f : ℕ → ℝ) (L : ℝ)
+    (hN : 0 < N) (hL : 0 ≤ L)
+    (hf : ∀ d ∈ Finset.range N,
+      |f 0-f (d+1)| ≤ L*((d:ℝ)+1)/(N:ℝ)) :
+    Real.sqrt (N:ℝ)*
+      (∑ d ∈ Finset.range N,
+        concretePhysicalConductance (N-1) 0 (d+1)*
+          (f 0-f (d+1))^2) ≤
+      2*physicalConductanceUpperConstant*L^2/(N:ℝ) := by
+  apply boundaryBondEnergy_bound N
+    (fun d => concretePhysicalConductance (N-1) 0 (d+1)) f
+    physicalConductanceUpperConstant L hN
+    physicalConductanceUpperConstant_nonneg hL
+  · intro d hd
+    have hdlt : d < N := Finset.mem_range.mp hd
+    have h := concretePhysicalConductance_upper_rpow N 0 (d+1) hN
+      (by omega) (by omega)
+    simpa [physicalConductanceUpperConstant,Nat.cast_add] using h
+  · exact hf
+
+theorem concreteRightBathEnergy_bound (N : ℕ) (f : ℕ → ℝ) (L : ℝ)
+    (hN : 0 < N) (hL : 0 ≤ L)
+    (hf : ∀ d ∈ Finset.range N,
+      |f N-f (N-(d+1))| ≤ L*((d:ℝ)+1)/(N:ℝ)) :
+    Real.sqrt (N:ℝ)*
+      (∑ d ∈ Finset.range N,
+        concretePhysicalConductance (N-1) (N-(d+1)) N*
+          (f N-f (N-(d+1)))^2) ≤
+      2*physicalConductanceUpperConstant*L^2/(N:ℝ) := by
+  apply boundaryBondEnergy_bound N
+    (fun d => concretePhysicalConductance (N-1) (N-(d+1)) N)
+    (fun a => f (N-a)) physicalConductanceUpperConstant L hN
+    physicalConductanceUpperConstant_nonneg hL
+  · intro d hd
+    have hdlt : d < N := Finset.mem_range.mp hd
+    have ha : N-(d+1) < N := by omega
+    have h := concretePhysicalConductance_upper_rpow N (N-(d+1)) N
+      hN ha (by omega)
+    have hdist : N-(N-(d+1)) = d+1 := by omega
+    rw [hdist] at h
+    simpa [physicalConductanceUpperConstant,Nat.cast_add] using h
+  · intro d hd
+    simpa using hf d hd
+
+end
+end PC631

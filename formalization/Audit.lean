@@ -422,3 +422,8 @@ import PC631
 #print axioms PC631.physicalImagePeriodCoefficient_eq_paths
 #print axioms PC631.matchedContinuumImageKernel_eq_imageKernel
 #print axioms PC631.matchedSource_nonconstant
+#print axioms PC631.physicalConductanceUpperConstant_nonneg
+#print axioms PC631.concretePhysicalConductance_upper_rpow
+#print axioms PC631.concreteShortBondEnergy_bound
+#print axioms PC631.concreteLeftBathEnergy_bound
+#print axioms PC631.concreteRightBathEnergy_bound

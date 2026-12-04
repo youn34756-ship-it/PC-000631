@@ -761,3 +761,13 @@ boundary singularity obstruction to the identified kernel. This is
 a key bridge from the scalar conductance limit to the nonconstant
 source marginal. Fresh CI required; it does not yet prove variational
 convergence or the microscopic covariance weak limit.
+
+## Stage 48: actual conductance control of variational short bonds
+
+ConcreteEnergyBounds.lean adds 5 theorem drafts deriving
+the d^(-5/2) majorant from the exact physical upper bound and
+instantiating the discrete short-bond energy estimate. Both left and
+right reservoir strips are shown to cost O(1/N) for sampled Lipschitz
+profiles. This closes the elementary near-diagonal and bath estimates
+from Section 2.2, conditional only on the already proved physical
+conductance upper bound. Fresh CI required.
