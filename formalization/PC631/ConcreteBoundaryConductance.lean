@@ -133,9 +133,8 @@ theorem chainPaddedBond_eq_scaled (n a : ℕ) :
     have hs : chainPaddedSite n (n+1) = chainMomentumSite n (Fin.last n) := by
       rw [chainPaddedSite_interior n (n+1) (by omega) (by omega)]
       congr 1
-      apply Fin.ext
-      simp
-    rw [chainPaddedBond, hs, show n+1+1=n+2 by omega, chainPaddedSite_right]
+    have hz : chainPaddedSite n (n+1+1) = 0 := chainPaddedSite_right n
+    rw [chainPaddedBond, hs, hz]
     simp [chainChannelScale, chainPhysicalChannel, normalizedDifference]
   simp [chainChannelScale, chainPhysicalChannel, h0, hN]
 
@@ -161,7 +160,8 @@ theorem channelFunctional_scaled_norm_sq (u v : E) (s t : ℂ) (U : E →L[ℂ] 
     ‖channelFunctional (s • u) (t • v) U‖^2 =
       (‖s‖^2*‖t‖^2)*‖channelFunctional u v U‖^2 := by
   simp only [channelFunctional_apply, map_smul, inner_smul_left, inner_smul_right,
-    norm_mul, norm_star]
+    norm_mul]
+  rw [show ‖(starRingEnd ℂ) s‖ = ‖s‖ from norm_star s]
   ring
 
 theorem channelGramian_weight_rescale (F : E →L[ℂ] E) (u v : E) (s t : ℂ)
