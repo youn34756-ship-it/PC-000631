@@ -356,3 +356,12 @@ import PC631
 #print axioms PC631.gaussianFourth_one
 #print axioms PC631.gaussianFourth_integral
 #print axioms PC631.matchedImage_continuum_coefficient
+#print axioms PC631.matchedScale_nat_tendsto
+#print axioms PC631.matchedScale_sqrt_tendsto
+#print axioms PC631.matchedScaledPrefactor_tendsto
+#print axioms PC631.matchedScaledPath_phase_error_abs
+#print axioms PC631.matchedScaledPath_real_tendsto
+#print axioms PC631.matchedScaledPath_phase_tendsto
+#print axioms PC631.compensatedPathRoot_factor
+#print axioms PC631.compensatedPathRoot_norm
+#print axioms PC631.compensatedPathRoot_tendsto

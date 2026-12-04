@@ -656,3 +656,16 @@ Verified baseline: run 79, commit 3d200e4, passed full build and axiom audit (34
 ## Stage 38: exact fourth Gaussian moment
 
 GaussianMoment.lean adds four theorem drafts computing the exact single-path continuum coefficient using the Gamma integral and Lebesgue scaling. The actual continuum image limit and unconditional conjecture negation remain unproved. Fresh CI required.
+
+Run 81 passed full CI (352 theorem prints / 904 audited declarations).
+Run 83 reported Gaussian symmetry simplification and cancellation issues;
+commit 08abc8f attempts targeted repairs without changing statements.
+
+## Stage 39: actual compensated path amplitude limit
+
+MatchedPathLimit.lean adds 9 theorem drafts: the scaled
+prefactor limit, an absolute cubic phase bound on the full real axis,
+and convergence of the compensated image root to its Gaussian
+amplitude whenever the path length divided by N converges and is
+bounded. Exact linear-phase factorization and the norm identity are
+included. Fresh CI required; no full continuum kernel asserted.
