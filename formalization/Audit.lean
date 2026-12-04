@@ -114,3 +114,15 @@ import PC631
 #print axioms PC631.explicit_source_not_ae_constant
 #print axioms PC631.explicit_source_boundary_lower
 #print axioms PC631.explicit_source_not_ae_positive_constant
+#print axioms PC631.commonBoundSet_closed
+#print axioms PC631.commonBoundSet_cover
+#print axioms PC631.dense_commonBound_interiors
+#print axioms PC631.bound_on_commonBound_interior
+#print axioms PC631.irrPairSet_dense
+#print axioms PC631.irrPairSet_gdelta
+#print axioms PC631.offDiagonalInterior_open
+#print axioms PC631.irrInteriorPair_baire
+#print axioms PC631.interiorPairPoint_continuous
+#print axioms PC631.gridIndex_eventually_constant
+#print axioms PC631.covarianceGrid_continuous
+#print axioms PC631.covarianceGrid_dense_local_bound

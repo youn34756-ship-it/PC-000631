@@ -221,3 +221,14 @@ constant without assuming integrability as an independent premise.
 This does not prove integrability everywhere: that is still needed
 for the heat-kernel and covariance-limit analysis. The full original
 negation remains unproved. This revision needs fresh CI.
+
+## Stage 15: Baire localization of actual floor grids
+
+GridBaire.lean adds 12 theorem drafts for closed common-bound sets,
+the Baire property of the irrational-coordinate interior off-diagonal
+subspace, local constancy of the actual floor indices, and dense local
+uniform boundedness of an arbitrary pointwise convergent covariance
+grid. This is the first step of Section 8. Lifting relative open sets
+to ambient rectangles, null rational lines, local dominated convergence,
+identification of weak covariance measures, and the microscopic limit
+remain separate obligations. New drafts need CI.
