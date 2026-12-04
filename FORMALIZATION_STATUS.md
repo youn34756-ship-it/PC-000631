@@ -920,3 +920,7 @@ Verified baseline: run 47365932040 passed stage 65 with 1410 declarations audite
 ## Stage 68: derive actual endpoint constraint by Fourier reconstruction
 
 PhysicalFourierEndpoints.lean adds 26 theorem drafts proving real and even coefficients of the reflected physical profile, summability of actual weighted coefficients and absolute Fourier reconstruction from finite circle energy, and the endpoint constraint that the odd positive-frequency coefficients sum to 1/4. Pending CI. The physical minimizer, energy convergence, source marginal and microscopic covariance remain to be assembled.
+
+## Stage 69: sharp physical spectral lower bound and equality characterization
+
+PhysicalSpectralMinimizer.lean adds 18 theorem drafts splitting the actual folded Fourier energy into even and odd positive frequencies, applying the exact endpoint constraint, proving the sharp lower bound, and reconstructing the explicit temperature from every profile achieving that bound. The normalized finite competitor energy is still needed to establish attainment for the discrete cluster point. Pending CI.

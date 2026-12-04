@@ -75,3 +75,4 @@ import PC631.PhysicalCircleMultiplier
 import PC631.PhysicalIntervalSpectral
 import PC631.OddSpectralMinimization
 import PC631.PhysicalFourierEndpoints
+import PC631.PhysicalSpectralMinimizer
