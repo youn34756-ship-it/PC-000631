@@ -236,7 +236,8 @@ theorem concreteGrid_minimizer_harmonic (N : ℕ) (f : ℕ → ℝ)
     rw [concreteFullGridEnergy_eq_networkEnergy N f hN,
       concreteFullGridEnergy_eq_networkEnergy N W hN,show (fun j : Fin (N+1) => W j.val)=w from funext hnode] at hh
     have hp : 0<Real.sqrt (N:ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hN)
-    exact (mul_le_mul_left₀ hp).mp hh
+    by_contra! hbad
+    exact (not_lt_of_ge hh) (mul_lt_mul_of_pos_left hbad hp)
   have hi0 : i≠(0:Fin (N+1)) := by
     intro h
     rw [h,Fin.val_zero] at hi

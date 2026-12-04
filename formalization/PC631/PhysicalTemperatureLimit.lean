@@ -137,8 +137,9 @@ theorem physicalVariationalCluster_temperature
   have hreal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hlim
   rw [ENNReal.toReal_ofReal (mul_nonneg physicalSpectralScale_pos.le hnonneg),
     ENNReal.toReal_ofReal hright] at hreal
-  have hsharp : foldedSpectralEnergy u≤1/(8*oddWeightSum) :=
-    (mul_le_mul_left₀ physicalSpectralScale_pos).mp hreal
+  have hsharp : foldedSpectralEnergy u≤1/(8*oddWeightSum) := by
+    by_contra! hbad
+    exact (not_lt_of_ge hreal) (mul_lt_mul_of_pos_left hbad physicalSpectralScale_pos)
   exact foldedSpectralEnergy_sharp_temperature u hE h0 h1 hsharp
 
 /-- There exists a subsequence of the genuine finite-grid minimizers
