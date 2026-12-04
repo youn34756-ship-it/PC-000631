@@ -88,8 +88,7 @@ theorem chainPhysicalChannel_self_inner (n a : ℕ) (ha : a≤n+1) :
     inner ℂ (chainPhysicalChannel n a) (chainPhysicalChannel n a)=1 := by
   by_cases h0 : a=0
   · subst a
-    simp only [chainPhysicalChannel,if_pos rfl,concreteSite_inner_site]
-    simp
+    simp [chainPhysicalChannel,concreteSite_inner_site]
   by_cases hN : a=n+1
   · simp [chainPhysicalChannel,h0,hN,concreteSite_inner_site]
   simp only [chainPhysicalChannel,if_neg h0,if_neg hN,chainPaddedBond]
@@ -121,7 +120,7 @@ theorem concretePhysicalConductance_row_sum (n : ℕ) (a : Fin (n+2)) :
   have h : (∑ b : Fin (n+2),(channelFunctional u u (concreteForwardGramian n b)).re)=1 := by
     rw [← pc631_channelFunctional_sum_re,concreteForwardGramian_partition]
     change (inner ℂ u u).re=1
-    rw [show inner ℂ u u=1 from chainPhysicalChannel_self_inner n a.val (by omega),
+    rw [show inner ℂ u u=1 from chainPhysicalChannel_self_inner n a.val (by have := a.isLt; omega),
       Complex.one_re]
   change (∑ b : Fin (n+2),chainPhysicalWeight n a.val*
     (channelFunctional u u (concreteForwardGramian n b)).re)=_
@@ -135,7 +134,7 @@ theorem concreteGramianMean_lyapunov (n : ℕ) (θ : Fin (n+2) → ℝ) :
       concreteGramianMean n θ*star (concreteMatchedGenerator (n+1))=
       (-2:ℝ) • (∑ b,θ b • concreteWeightedProjector n b) :=
   pc631_weighted_gramians_lyapunov (concreteMatchedGenerator (n+1))
-    (fun b => chainPhysicalChannel n b.val) (fun b => chainPhysicalWeight n b.val)
+    (fun b : Fin (n+2) => chainPhysicalChannel n b.val) (fun b => chainPhysicalWeight n b.val)
     θ (concreteMatchedGenerator_exp_contraction (n+1))
 
 theorem concreteGramianMean_scalar (n : ℕ) (θ : Fin (n+2) → ℝ) (a : Fin (n+2)) :
@@ -172,7 +171,7 @@ theorem concreteGramianMean_self_consistent (n : ℕ) (θ : Fin (n+2) → ℝ) (
 /-- The canonical harmonic network supplies the consistent internal
 channel moments, with the exact endpoint bath contrast. -/
 theorem canonicalConcreteGramianMean_self_consistent (n : ℕ) (a : Fin (n+2))
-    (ha : 0<a.val) (hb : a.val<n+1) :
+    (ha : 0 < a.val) (hb : a.val < n+1) :
     (channelFunctional (chainPhysicalChannel n a.val) (chainPhysicalChannel n a.val)
       (concreteGramianMean n (fun b => canonicalPhysicalGridTemperature n b.val))).re=
       canonicalPhysicalGridTemperature n a.val := by

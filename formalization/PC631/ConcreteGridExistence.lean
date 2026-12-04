@@ -218,7 +218,7 @@ theorem concreteGrid_minimizer_harmonic (N : ℕ) (f : ℕ → ℝ)
     (hN : 0<N) (h0 : f 0=1) (h1 : f N=0)
     (hmin : ∀ g : ℕ → ℝ,g 0=1 → g N=0 →
       concreteFullGridEnergy N f≤concreteFullGridEnergy N g)
-    (i : Fin (N+1)) (hi : 0<i.val) (hj : i.val<N) :
+    (i : Fin (N+1)) (hi : 0 < i.val) (hj : i.val < N) :
     networkLaplacian (physicalGridConductance N) (fun j : Fin (N+1) => f j.val) i=0 := by
   let F : Fin (N+1) → ℝ := fun j => f j.val
   have hmin' (w : Fin (N+1) → ℝ) (hw0 : w 0=F 0)
@@ -251,7 +251,7 @@ theorem concreteGrid_minimizer_harmonic (N : ℕ) (f : ℕ → ℝ)
     (physicalGridConductance_symm N hN) hmin' i hi0 hi1
 
 theorem canonicalPhysicalGridTemperature_harmonic (n : ℕ) (i : Fin (n+2))
-    (hi : 0<i.val) (hj : i.val<n+1) :
+    (hi : 0 < i.val) (hj : i.val < n+1) :
     networkLaplacian (physicalGridConductance (n+1))
       (fun j : Fin (n+2) => canonicalPhysicalGridTemperature n j.val) i=0 := by
   obtain ⟨h0,h1,hbox,hmin⟩ := canonicalPhysicalGridTemperature_spec n
