@@ -116,10 +116,13 @@ theorem physicalImageLengthRatio_tendsto (ell d m n : ℕ → ℕ) (x y : ℝ)
 theorem physicalImageLength_sum_eq (r : ℂ) (ell d m n K : ℕ) :
     (∑ k : Fin K, ∑ j : Fin 4, r^(physicalImageLength ell d m n k j)) =
       matchedPathSum r ell d m n K := by
+  let f : ℕ → ℂ := fun k => ∑ j : Fin 4, r^(physicalImageLength ell d m n k j)
   unfold matchedPathSum
+  change (∑ k : Fin K, f (k:ℕ)) = _
   rw [Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro k hk
+  dsimp only [f]
   rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ]
   simp [physicalImageLength,physicalImageOffset,add_assoc,add_comm,add_left_comm]
 
