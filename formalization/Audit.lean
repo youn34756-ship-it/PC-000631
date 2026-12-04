@@ -441,3 +441,8 @@ import PC631
 #print axioms PC631.conductanceFloor_gap_lower
 #print axioms PC631.scaledConductanceGrid_separated_upper
 #print axioms PC631.sampledGridEnergyDensity_limit
+#print axioms PC631.rectangleMeasure_ae_off_reflection
+#print axioms PC631.sampledGridEnergyDensity_measurable
+#print axioms PC631.conductanceFloor_sample_mem_Icc
+#print axioms PC631.sampledGridEnergyDensity_separated_upper
+#print axioms PC631.sampledGridEnergyDensity_rectangle_limit

@@ -784,3 +784,12 @@ pointwise convergence off the diagonal and reflection line, an explicit
 uniform bound on separated pairs, and the sampled continuous-profile
 energy-density limit. Fresh CI required. Dominated integration and the
 form-domain compactness and recovery arguments remain outstanding.
+
+## Stage 50: integration of the separated-grid energy limit
+
+ConcreteGridIntegral.lean adds 5 theorem drafts: nullity of
+the exceptional reflection line, measurability of the exact energy grid,
+its uniform bound on separated rectangles, and a dominated convergence
+theorem for sampled continuous profiles. Fresh CI required. The equality
+between cell integrals and network sums, global recovery, interpolation
+compactness and microscopic covariance limit remain outstanding.
