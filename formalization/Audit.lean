@@ -14,3 +14,16 @@ import PC631
 #print axioms PC631.source_marginal_scalar
 #print axioms PC631.source_diagonal_coefficients
 #print axioms PC631.no_inverse_amplitude_of_source_nonscalar
+#print axioms PC631.weightedMean_add
+#print axioms PC631.weightedMean_sub
+#print axioms PC631.weightedMean_const
+#print axioms PC631.weightedMean_mul_left
+#print axioms PC631.weightedMean_mul_right
+#print axioms PC631.secondMap_add
+#print axioms PC631.secondMap_sub
+#print axioms PC631.centered_shift_average
+#print axioms PC631.secondMap_conjugation
+#print axioms PC631.centered_conjugation_jump
+#print axioms PC631.centered_continuous_drift
+#print axioms PC631.centered_jump_split
+#print axioms PC631.source_total_of_marginal

@@ -23,3 +23,21 @@ argument identifying the pointwise limit. Neither the official positive
 theorem nor its negation has been proven in Lean. The latest revision needs
 a successful build and an axiom audit before any individual theorem is
 described as machine verified.
+
+## Stage 3: centered moments
+
+Run 47280138984 failed before elaboration because the manifest package
+name was not a valid Lean Name. Commit 1780ac210933420c19ece838a7067e5174b95446
+fixes the name; run 47283053849 was still in progress when this module was
+prepared.
+
+CenteredMoments.lean adds 13 theorem drafts for the finite
+weighted averaging model: exact cancellation of cross terms by zero mean,
+quadratic source under an affine jump, conjugation of the second map,
+continuous drift, the synchronous jump decomposition, and the finite source
+total identity. These results do not establish that the actual stationary
+distribution is finitely supported. Their transfer to integrals over the
+stationary covariance process, construction and stationarity of that
+process, the Gramian marginal formulas, and all continuum limits are
+still open formalization obligations. No complete disproof or successful
+build is claimed by this commit.
