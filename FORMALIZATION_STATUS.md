@@ -85,3 +85,13 @@ from invariant approximations. The uniform short-time expansion of the
 actual covariance PDMP and existence/identification of its invariant law
 are still required, as is the relation to the official phase-space
 stationarity predicate. These drafts require fresh CI verification.
+
+## Stage 6: Gramian marginal derivation
+
+GramianMarginal.lean adds 8 theorem drafts deriving the finite source
+marginal in Eq. (12) from Lyapunov identities, the partition of unity,
+reciprocity and mean representation, instead of assuming the row and
+column formulas. A cyclic linear trace abstracts matrix trace. The
+physical construction of the Gramians and proofs of these starting
+identities, and the continuum source measure convergence, remain open.
+The new module is not claimed verified before the CI result.

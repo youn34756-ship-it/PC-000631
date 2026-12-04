@@ -48,3 +48,11 @@ import PC631
 #print axioms PC631.stationary_generator_mean_of_uniform_limit
 #print axioms PC631.first_moment_of_invariant_approximation
 #print axioms PC631.fourth_moment_of_invariant_approximation
+#print axioms PC631.channelResidual_expand
+#print axioms PC631.channelResidual_sum
+#print axioms PC631.channelResidual_lyapunov
+#print axioms PC631.trace_lyapunov_transfer
+#print axioms PC631.gramian_source_row
+#print axioms PC631.gramian_source_column
+#print axioms PC631.trace_channelResidual
+#print axioms PC631.gramian_source_marginal
