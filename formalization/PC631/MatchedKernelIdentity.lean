@@ -293,7 +293,7 @@ theorem matchedSourceDensity_eq_explicit (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
     sourceDensity oddTemperature (matchedPhysicalImageKernel) x =
       sourceDensity oddTemperature (imageKernel matchedKernelPrefactor) x := by
   unfold sourceDensity
-  apply setIntegral_congr_ae measurableSet_Icc
+  apply integral_congr_ae
   filter_upwards [ae_interior_of_restrict_Icc] with y hy
   rw [matchedPhysicalImageKernel_eq_imageKernel x y hx.1 hx.2 hy.1 hy.2]
 
