@@ -808,3 +808,15 @@ full rescaled energy, its lower bound by the discrete fractional
 seminorm, and the uniform upper bound for sampled Lipschitz profiles.
 This supplies the conductance-comparison part of (11), not yet its
 interpolation compactness part. Fresh CI required.
+
+Verified baseline: run 132 passed lake build and the namespace axiom
+audit (1108 declarations, 455 printed theorem dependencies).
+
+## Stage 53: discrete block-average control
+
+DiscreteBlockMean.lean adds 5 theorem drafts establishing the
+ordered block cross-square estimate by an injection into the exact
+physical fractional energy and Cauchy--Schwarz for block means.
+This is a direct discrete alternative to the Sobolev interpolation
+route for compactness; the recursive oscillation estimate and
+compactness itself are not yet proved. Fresh CI required.

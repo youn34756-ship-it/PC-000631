@@ -456,3 +456,8 @@ import PC631
 #print axioms PC631.concreteFullGridEnergy_coercive
 #print axioms PC631.fractionalGridEnergy_le_concrete
 #print axioms PC631.concreteSampledFullGridEnergy_uniform
+#print axioms PC631.unscaledFractionalGridEnergy_nonneg
+#print axioms PC631.fractionalGridEnergy_eq_unscaled
+#print axioms PC631.blockPairSquares_le_fractional
+#print axioms PC631.finiteBlockMean_cross_square
+#print axioms PC631.finiteBlockMean_ordered_square_bound
