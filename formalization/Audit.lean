@@ -56,3 +56,12 @@ import PC631
 #print axioms PC631.gramian_source_column
 #print axioms PC631.trace_channelResidual
 #print axioms PC631.gramian_source_marginal
+#print axioms PC631.weighted_lyapunov
+#print axioms PC631.gramian_mean_representation
+#print axioms PC631.gramian_partition
+#print axioms PC631.gramian_dual_pairing
+#print axioms PC631.gramian_reversal
+#print axioms PC631.trace_reversal_channel
+#print axioms PC631.gramian_reciprocity
+#print axioms PC631.gramian_scalar_mean
+#print axioms PC631.gramian_source_marginal_from_lyapunov

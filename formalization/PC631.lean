@@ -6,3 +6,4 @@ import PC631.IntegratedMoments
 import PC631.PhysicalCentering
 import PC631.InvariantGenerator
 import PC631.GramianMarginal
+import PC631.GramianIdentities

@@ -95,3 +95,18 @@ column formulas. A cyclic linear trace abstracts matrix trace. The
 physical construction of the Gramians and proofs of these starting
 identities, and the continuum source measure convergence, remain open.
 The new module is not claimed verified before the CI result.
+
+## Stage 7: deriving Gramian reciprocity and completeness
+
+Verified baseline: run 47284720653, commit 7bf0ddaceb84973bacc7ce9dc6e1ec6f31ad7e94.
+The build passed, all 48 printed theorems were within the allowed axioms,
+and 112 declarations passed the namespace audit. Run 47284952315 was
+still running when this stage was prepared.
+
+GramianIdentities.lean adds 9 theorem drafts deriving the Gramian
+partition of unity, mean representation, dual pairing and reciprocity
+from the finite Lyapunov equations, injectivity and momentum reversal.
+The combined source marginal theorem removes three independent premises
+of the earlier version. Stability, construction of the actual solutions,
+identification with the HCME covariance, and the continuum limit remain
+unproved. The new drafts require CI verification.
