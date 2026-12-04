@@ -99,7 +99,7 @@ theorem physicalGridEnergy_limsup_upper
       simp only [G,Nat.cast_zero,zero_div,v,oddPartialTemperature_zero]
     have hGN (n : ℕ) : G n (M n)=0 := by
       have hn : (M n:ℝ)≠0 := by exact_mod_cast (hpos n).ne'
-      simp only [G,div_self hn,v,oddPartialTemperature_one _ (by omega)]
+      simp only [G,div_self hn,v,oddPartialTemperature_one (k+1) (by omega)]
     have hg (n : ℕ) := hmin n (G n) (hG0 n) (hGN n)
     have hlim := (concreteSampledFullGridEnergy_limit v (partialLipschitz (k+1))
       (oddPartialTemperature_lipschitz _ (by omega))).comp hM
@@ -115,8 +115,9 @@ theorem physicalGridEnergy_limsup_upper
     calc
       A ≤ limsup (fun n => ENNReal.ofReal (2*concreteFullGridEnergy (M n) (G n))) atTop := by
         unfold A
-        apply limsup_le_limsup
-        exact Eventually.of_forall (fun n => ENNReal.ofReal_le_ofReal (by linarith [hg n]))
+        rw [limsup_eq_iInf_iSup_of_nat,limsup_eq_iInf_iSup_of_nat]
+        exact iInf_mono (fun j => iSup_mono (fun k => iSup_mono (fun _ =>
+          ENNReal.ofReal_le_ofReal (by linarith [hg k]))))
       _ = ENNReal.ofReal (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*
           (v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) :=
         (ENNReal.tendsto_ofReal hdouble).limsup_eq
@@ -159,9 +160,14 @@ theorem physicalGridCurrent_limit
     (physicalGridEnergy_total_limit M F hpos hM hleft hright hmin)
   have h' : Tendsto (fun n => 2*concreteFullGridEnergy (M n) (F n)) atTop
       (𝓝 physicalSharpEnergy) := by
-    simpa only [Function.comp_apply,ENNReal.toReal_ofReal
-      (mul_nonneg (by norm_num : (0:ℝ)≤2) (concreteFullGridEnergy_nonneg _ _)),
-      ENNReal.toReal_ofReal physicalSharpEnergy_pos.le] using h
+    change Tendsto (fun n => (ENNReal.ofReal (2*concreteFullGridEnergy (M n) (F n))).toReal)
+      atTop (𝓝 (ENNReal.ofReal physicalSharpEnergy).toReal) at h
+    have he (n : ℕ) : (ENNReal.ofReal (2*concreteFullGridEnergy (M n) (F n))).toReal=
+        2*concreteFullGridEnergy (M n) (F n) :=
+      ENNReal.toReal_ofReal (mul_nonneg (by norm_num : (0:ℝ)≤2)
+        (concreteFullGridEnergy_nonneg _ _))
+    simp_rw [he,ENNReal.toReal_ofReal physicalSharpEnergy_pos.le] at h
+    exact h
   have hh := h'.div_const (2:ℝ)
   simpa only [mul_div_cancel_left₀ _ (by norm_num : (2:ℝ)≠0)] using hh
 
@@ -187,7 +193,7 @@ theorem physicalFloorEnergy_integral_limit
       hM hF z hz hd hr)).liminf_eq.symm
   have hm (n : ℕ) : Measurable (A n) :=
     ENNReal.continuous_ofReal.measurable.comp (actualFloorEnergyDensity_measurable (M n) (F n))
-  have hlo := lintegral_liminf_le hm (u := atTop)
+  have hlo := lintegral_liminf_le (μ := μ) hm (u := atTop)
   rw [← lintegral_congr_ae hae,physicalTemperatureEnergyDensity_total M F hpos hM hleft hright hmin] at hlo
   have he (n : ℕ) : (∫⁻ z,A n z ∂μ)=ENNReal.ofReal
       (∫ z, actualFloorEnergyDensity (M n) (F n) z ∂μ) :=
@@ -196,17 +202,24 @@ theorem physicalFloorEnergy_integral_limit
   have hhi : limsup (fun n => ∫⁻ z,A n z ∂μ) atTop ≤ ENNReal.ofReal physicalSharpEnergy := by
     calc
       _ ≤ limsup (fun n => ENNReal.ofReal (2*concreteFullGridEnergy (M n) (F n))) atTop := by
-        apply limsup_le_limsup
-        exact Eventually.of_forall (fun n => (he n).le.trans (ENNReal.ofReal_le_ofReal
-          (actualFloorEnergyDensity_le_full (M n) (F n) (hpos n))))
+        rw [limsup_eq_iInf_iSup_of_nat,limsup_eq_iInf_iSup_of_nat]
+        exact iInf_mono (fun j => iSup_mono (fun k => iSup_mono (fun _ =>
+          (he k).le.trans (ENNReal.ofReal_le_ofReal
+            (actualFloorEnergyDensity_le_full (M k) (F k) (hpos k))))))
       _ = _ := (physicalGridEnergy_total_limit M F hpos hM hleft hright hmin).limsup_eq
   have h := tendsto_of_le_liminf_of_limsup_le hlo hhi
   simp_rw [he] at h
   have ht := (ENNReal.continuousAt_toReal ENNReal.ofReal_ne_top).tendsto.comp h
   have hnonneg (n : ℕ) : 0≤∫ z, actualFloorEnergyDensity (M n) (F n) z ∂μ :=
     integral_nonneg (actualFloorEnergyDensity_nonneg (M n) (F n))
-  simpa only [Function.comp_apply,ENNReal.toReal_ofReal (hnonneg _),
-    ENNReal.toReal_ofReal physicalSharpEnergy_pos.le] using ht
+  change Tendsto (fun n => (ENNReal.ofReal
+    (∫ z, actualFloorEnergyDensity (M n) (F n) z ∂μ)).toReal)
+    atTop (𝓝 (ENNReal.ofReal physicalSharpEnergy).toReal) at ht
+  have hr (n : ℕ) : (ENNReal.ofReal (∫ z, actualFloorEnergyDensity (M n) (F n) z ∂μ)).toReal =
+      ∫ z, actualFloorEnergyDensity (M n) (F n) z ∂μ :=
+    ENNReal.toReal_ofReal (hnonneg n)
+  simp_rw [hr,ENNReal.toReal_ofReal physicalSharpEnergy_pos.le] at ht
+  exact ht
 
 theorem physicalGridRightBath_limit
     (M : ℕ → ℕ) (F : ℕ → ℕ → ℝ)
