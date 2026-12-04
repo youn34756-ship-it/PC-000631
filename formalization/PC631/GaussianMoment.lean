@@ -46,7 +46,8 @@ theorem gaussianFourth_one :
       _ = _ := by
         apply setIntegral_congr_fun measurableSet_Ioi
         intro x hx
-        simp [f, neg_pow]
+        change (-x)^4 * Real.exp (-(-x)^2) = x^4 * Real.exp (-x^2)
+        rw [show (-x)^4 = x^4 by ring, neg_sq]
   change (∫ s : ℝ, f s) = _
   rw [← integral_add_compl (s := Ioi 0) measurableSet_Ioi hf, compl_Ioi, he]
   linarith [hhalf, hgamma]
@@ -69,7 +70,7 @@ theorem gaussianFourth_integral (b : ℝ) (hb : 0 < b) :
   rw [he, integral_const_mul, abs_of_pos (inv_pos.mpr hq), smul_eq_mul, gaussianFourth_one] at h
   calc
     _ = (q^4)⁻¹*(q^4*(∫ s : ℝ, s^4*Real.exp (-b*s^2))) := by
-      field_simp
+      exact (inv_mul_cancel_left₀ (pow_ne_zero 4 hq.ne') _).symm
     _ = _ := by
       rw [h, hq4]
       change (b^2)⁻¹*(q⁻¹*(3*Real.sqrt Real.pi/4)) = 3*Real.sqrt Real.pi/(4*b^2*q)
