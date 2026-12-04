@@ -116,7 +116,9 @@ theorem physicalTruncated_integral_tendsto (ell d m n : ℕ → ℕ)
     intro p q hpq
     change physicalImageLimitLength x y p.1 p.2 =
       physicalImageLimitLength x y q.1 q.2 at hpq
-    have h := physicalImageLimitLength_injective x y hx hxy hy hne hpq
+    have h : ((p.1:ℕ),p.2) = ((q.1:ℕ),q.2) := by
+      apply physicalImageLimitLength_injective x y hx hxy hy hne
+      exact hpq
     have h1 : (p.1:ℕ) = (q.1:ℕ) := congrArg Prod.fst h
     have h2 : p.2 = q.2 := congrArg Prod.snd h
     exact Prod.ext (Fin.ext h1) h2
@@ -150,7 +152,6 @@ theorem physicalTruncated_integral_tendsto (ell d m n : ℕ → ℕ)
         apply Finset.sum_congr rfl
         intro k hk
         dsimp [b, physicalImagePeriodCoefficient]
-        rfl
       _ = _ := by rw [Fin.sum_univ_eq_sum_range]
   rw [hsum] at h
   convert h using 1
