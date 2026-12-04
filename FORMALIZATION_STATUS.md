@@ -502,3 +502,14 @@ prevents expansion of the coordinate carrier during subsequent proofs.
 This is a proof refactoring, not a new physical assumption. The last
 successful baseline remains run 53 (268 theorem prints / 644 audited
 declarations). Fresh CI is required.
+
+## Stage 27: exact causal block momentum equation
+
+MatchedBlockResponse.lean adds three theorem drafts independent of
+ConcreteChain. It applies the two-sided causal inverse to the pure
+momentum source, derives its physical stretch/momentum equations,
+eliminates the stretch without division by frequency, and establishes
+zero momentum at zero frequency from injectivity of C. This removes
+an independent block-equation premise once CI succeeds. Concrete
+Laplacian identification and transfer to the normalized bond vectors
+remain separate. The full conjecture is not formally disproved.

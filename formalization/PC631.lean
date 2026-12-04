@@ -31,3 +31,4 @@ import PC631.IntegratedGramian
 import PC631.ComplexMatchedBlock
 import PC631.ConcreteChain
 import PC631.ConcreteLaplacian
+import PC631.MatchedBlockResponse

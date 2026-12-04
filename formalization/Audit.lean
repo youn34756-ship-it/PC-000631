@@ -286,3 +286,6 @@ import PC631
 #print axioms PC631.chainIncidence_eq_coordinates
 #print axioms PC631.chainIncidence_laplacian
 #print axioms PC631.adjoint_bijective_of_bijective
+#print axioms PC631.matchedBlockResponse_equations
+#print axioms PC631.matchedBlockResponse_momentum
+#print axioms PC631.matchedBlockResponse_momentum_zero
