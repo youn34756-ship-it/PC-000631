@@ -105,7 +105,8 @@ theorem oddSpectralEnergy_equality (a : ℕ → ℝ) (s : ℝ)
   rw [zero_mul] at h'
   have hsq : (a n-(s/oddWeightSum)*oddWeight n)^2=0 :=
     le_antisymm h' (sq_nonneg _)
-  exact sub_eq_zero.mp (pow_eq_zero hsq)
+  by_contra hn
+  exact (pow_ne_zero 2 (sub_ne_zero.mpr hn)) hsq
 
 def optimalOddCoefficient (s : ℝ) (n : ℕ) : ℝ :=
   (s/oddWeightSum)*oddWeight n
@@ -115,6 +116,7 @@ theorem optimalOddCoefficient_sum (s : ℝ) :
   have h := oddWeight_summable.hasSum.mul_left (s/oddWeightSum)
   have he : s/oddWeightSum*oddWeightSum=s :=
     div_mul_cancel₀ _ oddWeightSum_pos.ne'
+  change HasSum (optimalOddCoefficient s) (s/oddWeightSum*oddWeightSum) at h
   rw [he] at h
   exact h
 
@@ -129,6 +131,7 @@ theorem optimalOddCoefficient_energy (s : ℝ) :
   have h := oddWeight_summable.hasSum.mul_left ((s/oddWeightSum)^2)
   have hscalar : (s/oddWeightSum)^2*oddWeightSum=s^2/oddWeightSum := by
     field_simp [oddWeightSum_pos.ne'] <;> ring
+  change HasSum (fun n => (s/oddWeightSum)^2*oddWeight n) ((s/oddWeightSum)^2*oddWeightSum) at h
   rw [hscalar] at h
   exact h
 
