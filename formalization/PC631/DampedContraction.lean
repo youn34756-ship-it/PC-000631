@@ -50,11 +50,10 @@ theorem dissipative_flow_strict (F : E →L[ℝ] E) (D : E →L[ℝ] V)
   have he (t : ℝ) : HasDerivAt e (2 * inner ℝ (u t) (F (u t))) t :=
     (dampedFlow_deriv F x t).norm_sq
   have hanti : Antitone e := by
-    apply antitone_of_hasDerivAt_nonpos he
+    apply antitone_of_deriv_nonpos (fun t => (he t).differentiableAt)
     intro t
-    exact (henergy (u t)).trans (by
-      have h := sq_nonneg ‖D (u t)‖
-      linarith)
+    rw [(he t).deriv]
+    exact (henergy (u t)).trans (neg_nonpos.mpr (sq_nonneg _))
   by_contra hnot
   have hge : ‖x‖ ≤ ‖u 1‖ := le_of_not_gt hnot
   have hrev : e 0 ≤ e 1 := by

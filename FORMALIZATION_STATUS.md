@@ -177,3 +177,5 @@ using the 5/2 fractional exponent and the explicit temperature envelope,
 with no separate nonconstant-marginal premise. Compilation is pending.
 The envelope and kernel/integrability hypotheses still require proof for
 the actual continuum objects. This is not the full disproof.
+
+Run 47287247842 failed in the two new analytic modules. The present revision addresses the reported derivative order, square-root and real-power simplifications, arithmetic normalization and the almost-everywhere contradiction. Fresh CI is required.

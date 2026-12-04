@@ -33,7 +33,7 @@ theorem temperature_boundary_separation (t : ℝ → ℝ) (a δ x y : ℝ)
   have hs : 2 * Real.sqrt x ≤ Real.sqrt y := by
     have h := Real.sqrt_le_sqrt hxy
     rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)] at h
-    simpa using h
+    simpa only [show Real.sqrt (4 : ℝ) = 2 by norm_num] using h
   have h := mul_le_mul_of_nonneg_left hs ha.le
   linarith [(ht x hxδ).2, (ht y hyδ).1]
 
@@ -42,8 +42,8 @@ changing its exponent 5/2. -/
 theorem fractional_distance_power (d : ℝ) (hd : 0 < d) :
     d ^ (5/2 : ℝ) = d^2 * Real.sqrt d := by
   rw [show (5/2 : ℝ) = (2 : ℝ) + 1/2 by norm_num,
-    Real.rpow_add hd, Real.rpow_natCast]
-  rw [Real.sqrt_eq_rpow]
+    Real.rpow_add hd]
+  norm_num [Real.sqrt_eq_rpow]
 
 /-- Integrating the lower bound on [4x,5x] yields C/sqrt(x).
 The constants are deliberately nonoptimal. -/
@@ -72,7 +72,7 @@ theorem source_density_boundary_lower (t : ℝ → ℝ) (B : ℝ → ℝ → ℝ
     have hr : Real.sqrt (y-x) ≤ 2*Real.sqrt x := by
       have h := Real.sqrt_le_sqrt hd4
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)] at h
-      simpa using h
+      simpa only [show Real.sqrt (4 : ℝ) = 2 by norm_num] using h
     have hd2 : (y-x)^2 ≤ (4*x)^2 := by
       gcongr
     have hden : 0 < (y-x)^2 * Real.sqrt (y-x) := by positivity
@@ -97,7 +97,7 @@ theorem source_density_boundary_lower (t : ℝ → ℝ) (B : ℝ → ℝ → ℝ
     calc
       K = (b/(32*x^2*Real.sqrt x))*(a^2*x/4) := by
         dsimp [K]
-        field_simp
+        field_simp <;> norm_num
       _ ≤ _ := mul_le_mul hBl hT3 (by positivity) hBp.le
   have hI : IntegrableOn f (Icc (0 : ℝ) 1) := hi
   have hsmall : (∫ _ in Icc (4*x) (5*x), K) ≤
@@ -152,9 +152,12 @@ theorem inverse_sqrt_lower_not_ae_const (e : ℝ → ℝ) (c δ : ℝ)
       <;> ring
     linarith
   have hz : (volume.restrict (Ioo (0 : ℝ) ε)) univ = 0 := by
-    simpa [ae_iff] using hfalse
+    rw [ae_iff] at hfalse
+    have hset : {x : ℝ | ¬ False} = (Set.univ : Set ℝ) := by ext x; simp
+    rw [hset] at hfalse
+    exact hfalse
   have hp : 0 < (volume.restrict (Ioo (0 : ℝ) ε)) univ := by
-    rw [Measure.restrict_apply measurableSet_univ, univ_inter, Real.volume_Ioo]
+    rw [Measure.restrict_apply_univ, Real.volume_Ioo]
     simp [hε]
   exact (ne_of_gt hp) hz
 
