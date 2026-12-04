@@ -100,7 +100,8 @@ theorem concreteGrid_morrey_bound (N : ℕ) (f : ℕ → ℝ) (C : ℝ)
       rw [abs_of_nonpos (sub_nonpos.mpr hle), Nat.cast_sub hij]
       ring
     rw [he]
-    exact h.trans (by gcongr)
+    exact h.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hroot (by norm_num)) (quarterRoot_nonneg _))
   rcases le_total a b with hab | hba
   · exact hord a b hab hb
   · simpa only [abs_sub_comm (f b) (f a),
