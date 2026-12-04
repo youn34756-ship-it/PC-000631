@@ -135,6 +135,7 @@ theorem concreteGrid_uniform_subseq (F : ℕ → ℕ → ℝ) (C : ℝ)
   have hN : Tendsto (fun n : ℕ => ((s n+1:ℕ):ℝ)) atTop atTop := by
     apply tendsto_atTop_mono' atTop _ (matchedScale_nat_tendsto.comp hs.tendsto_atTop)
     filter_upwards [] with n
+    change (s n:ℝ) ≤ ((s n+1:ℕ):ℝ)
     exact_mod_cast Nat.le_succ (s n)
   have hsmall : Tendsto (fun n : ℕ => 1/((s n+1:ℕ):ℝ)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop hN
