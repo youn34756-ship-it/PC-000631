@@ -22,7 +22,7 @@ theorem distanceIndexed_sum_eq_ordered (N : ℕ) (H : ℕ → ℕ → ℝ) :
       ∑ p ∈ ((Finset.range (N+1) ×ˢ Finset.range (N+1)).filter
         (fun p : ℕ × ℕ => p.1<p.2)), H p.1 p.2 := by
   classical
-  rw [← Finset.sum_sigma']
+  rw [Finset.sum_sigma' (Finset.range N) (fun d => Finset.range (N-d)) (fun d a => H a (a+d+1))]
   let V := (Finset.range N).sigma (fun d => Finset.range (N-d))
   let U := (Finset.range (N+1) ×ˢ Finset.range (N+1)).filter
     (fun p : ℕ × ℕ => p.1<p.2)
@@ -104,7 +104,13 @@ theorem symmetric_pair_sum_twice_ordered (S : Finset ℕ) (H : ℕ → ℕ → �
   have hcover : U ∪ W ∪ D = V := by
     ext p
     simp only [U,W,D,Finset.mem_union,Finset.mem_filter]
-    rcases lt_trichotomy p.1 p.2 with h | h | h <;> simp [h,not_lt_of_ge (le_of_lt h)]
+    constructor
+    · tauto
+    · intro hp
+      rcases lt_trichotomy p.1 p.2 with h | h | h
+      · exact Or.inl (Or.inl ⟨hp,h⟩)
+      · exact Or.inr ⟨hp,h⟩
+      · exact Or.inl (Or.inr ⟨hp,h⟩)
   calc
     _ = ∑ p ∈ V, H p.1 p.2 :=
       (Finset.sum_product S S (fun p : ℕ × ℕ => H p.1 p.2)).symm
