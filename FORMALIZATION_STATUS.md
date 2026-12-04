@@ -493,3 +493,12 @@ gradient identifies C†C with the actual scalar Dirichlet Laplacian.
 Fresh CI and axiom audit are required. The physical resolvent transfer,
 boundary-only stability, remaining conductance bounds and continuum
 limits are not yet proved in Lean. No full original negation is claimed.
+
+Runs 55 and 56 failed in the same upstream ConcreteChain elaboration;
+ConcreteLaplacian was blocked and has not yet been compiled. The
+revision isolates adjoint bijectivity in an abstract finite-dimensional
+Hilbert-space lemma, uses explicit types in adjoint involutivity, and
+prevents expansion of the coordinate carrier during subsequent proofs.
+This is a proof refactoring, not a new physical assumption. The last
+successful baseline remains run 53 (268 theorem prints / 644 audited
+declarations). Fresh CI is required.

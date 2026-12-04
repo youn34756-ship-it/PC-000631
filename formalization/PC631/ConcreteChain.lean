@@ -15,9 +15,40 @@ open scoped BigOperators ComplexInnerProductSpace
 open InnerProductSpace NormedSpace
 
 set_option maxHeartbeats 2000000
+set_option synthInstance.maxHeartbeats 200000
+set_option maxRecDepth 2000
 
 namespace PC631
 noncomputable section
+
+section AbstractAdjoints
+
+variable {S V : Type*}
+  [NormedAddCommGroup S] [InnerProductSpace ℂ S] [CompleteSpace S]
+  [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [FiniteDimensional ℂ S] [FiniteDimensional ℂ V]
+
+/-- Isolate the adjoint argument from the coordinate subspace's instance
+search. The adjoint of a bijection is again a bijection. -/
+theorem adjoint_bijective_of_bijective (A : S →L[ℂ] V)
+    (hA : Function.Bijective A) : Function.Bijective A.adjoint := by
+  have hi : Function.Injective A.adjoint := by
+    intro p q he
+    have hz : A.adjoint (p-q) = 0 := by rw [map_sub, he, sub_self]
+    obtain ⟨r, hr⟩ := hA.2 (p-q)
+    have hinner : inner ℂ (p-q) (p-q) = 0 := by
+      calc
+        _ = inner ℂ (p-q) (A r) := by rw [hr]
+        _ = inner ℂ (A.adjoint (p-q)) r :=
+          (ContinuousLinearMap.adjoint_inner_left A r (p-q)).symm
+        _ = 0 := by rw [hz, inner_zero_left]
+    exact sub_eq_zero.mp (inner_self_eq_zero.mp hinner)
+  let e : S ≃ₗ[ℂ] V := LinearEquiv.ofBijective A.toLinearMap hA
+  have hd : Module.finrank ℂ V = Module.finrank ℂ S := e.finrank_eq.symm
+  exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
+    (f := A.adjoint.toLinearMap)).mp hi⟩
+
+end AbstractAdjoints
 
 abbrev ChainMomentum (n : ℕ) := EuclideanSpace ℂ (Fin n)
 
@@ -126,6 +157,9 @@ theorem chainGradient_surjective (n : ℕ) : Function.Surjective (chainGradient 
 theorem chainGradient_bijective (n : ℕ) : Function.Bijective (chainGradient n) :=
   ⟨chainGradient_injective n, chainGradient_surjective n⟩
 
+-- Subsequent arguments depend only on the submodule structure, not its carrier formula.
+attribute [local irreducible] chainStretchSpace chainGradient
+
 /-- Choosing the overall sign of the incidence map as in the block
 generator, its adjoint is the concrete discrete gradient. -/
 def chainIncidence (n : ℕ) : ChainMomentum n →L[ℂ] ChainStretch n :=
@@ -135,28 +169,16 @@ def chainIncidence (n : ℕ) : ChainMomentum n →L[ℂ] ChainStretch n :=
 theorem chainIncidence_adjoint (n : ℕ) :
     ContinuousLinearMap.adjoint (𝕜 := ℂ) (E := ChainMomentum n)
       (F := ChainStretch n) (chainIncidence n) = chainGradient n := by
-  exact ContinuousLinearMap.adjoint_adjoint (chainGradient n)
+  unfold chainIncidence
+  exact ContinuousLinearMap.adjoint_adjoint (𝕜 := ℂ)
+    (E := ChainStretch n) (F := ChainMomentum n) (chainGradient n)
 
-theorem chainIncidence_injective (n : ℕ) : Function.Injective (chainIncidence n) := by
-  intro p q he
-  have hz : chainIncidence n (p-q) = 0 := by rw [map_sub, he, sub_self]
-  obtain ⟨r, hr⟩ := chainGradient_surjective n (p-q)
-  have hi : inner ℂ (p-q) (p-q) = 0 := by
-    calc
-      _ = inner ℂ (p-q) (chainGradient n r) := by rw [hr]
-      _ = inner ℂ (chainIncidence n (p-q)) r :=
-        (ContinuousLinearMap.adjoint_inner_left (chainGradient n) r (p-q)).symm
-      _ = 0 := by rw [hz, inner_zero_left]
-  exact sub_eq_zero.mp (inner_self_eq_zero.mp hi)
+theorem chainIncidence_bijective (n : ℕ) : Function.Bijective (chainIncidence n) :=
+  adjoint_bijective_of_bijective (S := ChainStretch n) (V := ChainMomentum n)
+    (chainGradient n) (chainGradient_bijective n)
 
-theorem chainIncidence_bijective (n : ℕ) : Function.Bijective (chainIncidence n) := by
-  let e : ChainStretch n ≃ₗ[ℂ] ChainMomentum n :=
-    LinearEquiv.ofBijective (chainGradient n).toLinearMap (chainGradient_bijective n)
-  have hd : Module.finrank ℂ (ChainMomentum n) = Module.finrank ℂ (ChainStretch n) :=
-    e.finrank_eq.symm
-  refine ⟨chainIncidence_injective n, ?_⟩
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
-    (f := (chainIncidence n).toLinearMap)).mp (chainIncidence_injective n)
+theorem chainIncidence_injective (n : ℕ) : Function.Injective (chainIncidence n) :=
+  (chainIncidence_bijective n).1
 
 abbrev ChainEnergySpace (n : ℕ) := WithLp 2 (ChainStretch n × ChainMomentum n)
 
