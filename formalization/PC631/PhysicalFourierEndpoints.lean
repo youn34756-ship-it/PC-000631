@@ -218,7 +218,9 @@ theorem oddEndpointDifference_even (u : BoundedContinuousFunction PC631UnitInter
 theorem oddEndpointDifference_even_nat (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (n : ℕ) :
     oddEndpointDifference u (2*(n:ℤ))=0 := by
-  simp [oddEndpointDifference,circleFourier_at_one_even]
+  unfold oddEndpointDifference
+  rw [circleFourier_at_one_even,sub_self,mul_zero]
+  rfl
 
 theorem oddEndpointDifference_odd_nat (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (n : ℕ) :
@@ -277,9 +279,9 @@ theorem foldedCircle_odd_endpoint_sum (u : BoundedContinuousFunction PC631UnitIn
     simp_rw [show ∀ n : ℤ,D (-n)=D n from oddEndpointDifference_even u]
     rw [hnat.tsum_add hsucc,hshift,two_mul]
   have heven : Summable (fun n : ℕ => D ((2*n:ℕ):ℤ)) :=
-    hnat.comp_injective (by intro a b h; omega)
+    hnat.comp_injective (by intro a b h; change 2*a=2*b at h; omega)
   have hodd : Summable (fun n : ℕ => D ((2*n+1:ℕ):ℤ)) :=
-    hnat.comp_injective (by intro a b h; omega)
+    hnat.comp_injective (by intro a b h; change 2*a+1=2*b+1 at h; omega)
   have hnatSplit : (∑' n : ℕ,D (n:ℤ)) =
       2*∑' n : ℕ,(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re := by
     rw [← tsum_even_add_odd heven hodd]
@@ -287,7 +289,7 @@ theorem foldedCircle_odd_endpoint_sum (u : BoundedContinuousFunction PC631UnitIn
     have hzero : (fun n : ℕ => D (2*(n:ℤ)))=fun _ => (0:ℝ) :=
       funext (oddEndpointDifference_even_nat u)
     have hoddEq : (fun n : ℕ => D (2*(n:ℤ)+1)) =
-        fun n => 2*(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re :=
+        fun n : ℕ => 2*(fourierCoeff (foldedCircle u) (2*(n:ℤ)+1)).re :=
       funext (oddEndpointDifference_odd_nat u)
     rw [hzero,hoddEq,tsum_zero,zero_add,tsum_mul_left]
   rw [hD.tsum_eq,hnatSplit] at hpair
