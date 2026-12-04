@@ -558,3 +558,16 @@ import PC631
 #print axioms PC631.circle_continuous_parseval
 #print axioms PC631.circleIncrement_parseval
 #print axioms PC631.circle_weighted_increment_spectral
+#print axioms PC631.fractionalModeDensity_nonneg
+#print axioms PC631.fractionalModeDensity_measurable
+#print axioms PC631.fractionalModeDensity_even
+#print axioms PC631.fractionalModeDensity_zero
+#print axioms PC631.fractionalModeDensity_near_upper
+#print axioms PC631.fractionalModeDensity_far_upper
+#print axioms PC631.fractionalModeDensity_one_pos_integrable
+#print axioms PC631.fractionalModeDensity_one_integrable
+#print axioms PC631.fractionalModeConstant_pos
+#print axioms PC631.fractionalModeDensity_scale
+#print axioms PC631.fractionalModeDensity_integrable
+#print axioms PC631.fractionalModeDensity_integral
+#print axioms PC631.fractionalIntegerMode_integral

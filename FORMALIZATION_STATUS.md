@@ -896,3 +896,9 @@ Verified baseline: run 47359322147 passed stage 60 and audited 1289 declarations
 ## Stage 63: periodic kernel and Fourier shift energy
 
 CircleSpectralEnergy.lean adds 10 theorem drafts for exact two-periodicity of the physical image kernel, the Fourier multiplier of a circle translation, Parseval for increments, and Tonelli's diagonal weighted shift-energy representation. The physical folding/integration identity and the evaluation of its Fourier weights remain to be proved. Pending CI.
+
+## Stage 64: exact real-line fractional Fourier multiplier
+
+FractionalModeMultiplier.lean adds 13 theorem drafts giving integrability and strict positivity of the scalar increment weight at frequency one, exact Lebesgue scaling to every frequency, and the |n*pi|^(3/2) law. Periodization, physical form identification and stationary covariance remain outstanding. Pending fresh CI.
+
+Verified baseline: run 47361588983 passed stage 62, including Lipschitz recovery and minimizer subsequence comparison.
