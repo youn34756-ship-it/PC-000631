@@ -175,7 +175,7 @@ theorem pathRelativeFrequency_diverges (L M : ℕ → ℕ) (b c : ℝ)
     exact mul_le_mul_of_nonneg_right hN.le hs.le
   rcases lt_or_gt_of_ne hne with h | h
   · right
-    have ht := tendsto_neg_atTop_iff.mp (hpos M L c b hc hb h)
+    have ht := tendsto_neg_atBot_iff.mpr (hpos M L c b hc hb h)
     simpa only [neg_sub] using ht
   · left
     exact hpos L M b c hb hc h
