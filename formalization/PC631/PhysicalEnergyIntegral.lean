@@ -51,7 +51,13 @@ theorem distanceIndexed_sum_eq_ordered (N : ℕ) (H : ℕ → ℕ → ℝ) :
     have h3 := h.2
     refine ⟨⟨p.2-p.1-1,p.1⟩,?_,?_⟩
     · apply Finset.mem_sigma.mpr
-      constructor <;> apply Finset.mem_range.mpr <;> omega
+      constructor
+      · apply Finset.mem_range.mpr
+        change p.2 - p.1 - 1 < N
+        omega
+      · apply Finset.mem_range.mpr
+        change p.1 < N - (p.2 - p.1 - 1)
+        omega
     · apply Prod.ext
       · rfl
       · dsimp [e]; omega
