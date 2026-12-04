@@ -27,14 +27,11 @@ theorem imageNumerator_separable {R : Type*} [Field R]
       leftPath r i*rightPath r ell j := by
   have hA : r^(-i)*(1-r^(2*i)) = leftPath r i := by
     unfold leftPath
-    rw [mul_sub, mul_one, ← zpow_add₀ hr]
-    congr 1
-    omega
+    rw [mul_sub, mul_one, ← zpow_add₀ hr, show -i+2*i=i by omega]
   have hB : r^j*(1-r^(2*(ell-j))) = rightPath r ell j := by
     unfold rightPath
-    rw [mul_sub, mul_one, ← zpow_add₀ hr]
-    congr 1
-    omega
+    rw [mul_sub, mul_one, ← zpow_add₀ hr,
+      show j+2*(ell-j)=2*ell-j by omega]
   rw [← hA, ← hB]
   have hp : r^(j-i)=r^(-i)*r^j := by
     rw [← zpow_add₀ hr]
@@ -141,9 +138,10 @@ theorem matchedPhysicalBond_formula (w : ℝ) (ell i j : ℤ)
         (rightPath r ell (j+1)-rightPath r ell j)/D)/2 := by ring
   rw [hmix, leftPath_difference r hr i, rightPath_difference r hr ell j]
   have hp : r^(-i-1)*r^j = r^(j-i)/r := by
-    rw [← zpow_add₀ hr, ← zpow_one r, ← zpow_sub₀ hr]
-    congr 1
-    omega
+    calc
+      _ = r^(-i-1+j) := (zpow_add₀ hr _ _).symm
+      _ = r^(j-i-1) := by rw [show -i-1+j=j-i-1 by omega]
+      _ = _ := by rw [zpow_sub₀ hr, zpow_one]
   have hn : ((1-r)*(r^(-i-1)*(1+r^(2*i+1))))*
         ((r-1)*(r^j*(1+r^(2*(ell-j)-1)))) =
       -((1-r)^2/r)*r^(j-i)*(1+r^(2*i+1))*

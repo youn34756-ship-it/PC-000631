@@ -343,3 +343,9 @@ the need for a low/high-frequency split in the internal upper bound.
 This module requires fresh compilation. Physical Parseval identification,
 bath edges, lower bounds, phase interference and macroscopic limits
 remain open; the official conjecture is not closed.
+
+Run 47295769902 successfully built MatchedRoot (29 theorems), but
+MatchedBond failed in three integer exponent rewrites. This revision
+makes the exact exponent equalities explicit instead of rewriting the
+base globally. A full-project audit has not yet been completed after
+run 47294049492. MatchedFrequency also awaits its own build.
