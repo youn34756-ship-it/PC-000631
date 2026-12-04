@@ -722,3 +722,15 @@ import PC631
 #print axioms PC631.physicalSourceDensity_not_constant_of_total
 #print axioms PC631.physicalInteriorRowDensity_actual_L1_limit
 #print axioms PC631.pc631_even_int_tsum_odd_only
+#print axioms PC631.clampUnit_mem
+#print axioms PC631.clampUnit_zero
+#print axioms PC631.clampUnit_one
+#print axioms PC631.clampUnit_mono
+#print axioms PC631.clampUnit_sub_le
+#print axioms PC631.clampUnit_abs_sub_le
+#print axioms PC631.clampUnit_square_sub_le
+#print axioms PC631.networkEnergy_clamp_le
+#print axioms PC631.networkEnergy_continuous
+#print axioms PC631.network_endpoint_minimizer_exists
+#print axioms PC631.concreteGrid_minimizer_exists
+#print axioms PC631.canonicalPhysicalGridTemperature_spec

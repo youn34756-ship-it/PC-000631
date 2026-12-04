@@ -948,3 +948,7 @@ SourceMarginalConvergence.lean adds 9 theorem drafts for nonnegative L1 converge
 ## Stage 75: instantiate the continuum source density and its nonconstancy
 
 PhysicalSourceLimit.lean adds 10 theorem drafts discharging the measurable and integrable density inputs by the actual total energy, computing the positive marginal integral, ruling out all a.e. constants, and assembling the actual L1 convergence of the interior source row. Pending CI. The stationary covariance equation and its continuum operator identification are still open.
+
+## Stage 76: existence of actual finite physical minimizers
+
+ConcreteGridExistence.lean adds 12 theorem drafts for clipping to the unit interval, compact-box minimization of the nonnegative physical network energy and an actual canonical sequence of endpoint minimizers. This supplies existence independently of the pending spectral results; it does not identify the stationary microscopic mean with that sequence. Pending CI.
