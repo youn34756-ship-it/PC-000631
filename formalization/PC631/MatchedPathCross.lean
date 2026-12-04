@@ -34,7 +34,7 @@ theorem angularFourier_eventually_dominated (F : ℕ → ℝ → ℂ) (f : ℝ �
       filter_upwards [hbound] with N hN
       filter_upwards [hN] with s hs
       rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
-      exact (norm_sub_le _ _).trans (add_le_add_right hs _))
+      exact (norm_sub_le _ _).trans (add_le_add hs (le_refl _)))
     (hg.add hf.norm)
     (by
       filter_upwards [hlim] with s hs
@@ -133,7 +133,8 @@ theorem scaledPathCrossAmplitude_tendsto (L M : ℕ → ℕ) (b c C s : ℝ)
       star ((Real.exp (-c*s^2/2):ℝ):ℂ) =
       ((s^4/16*Real.exp (-(b+c)*s^2/2):ℝ):ℂ) := by
     rw [show star ((Real.exp (-c*s^2/2):ℝ):ℂ) =
-      ((Real.exp (-c*s^2/2):ℝ):ℂ) by simp,
+      ((Real.exp (-c*s^2/2):ℝ):ℂ) by
+        exact Complex.conj_ofReal _,
       ← Complex.ofReal_mul, ← Complex.ofReal_mul]
     congr 1
     rw [mul_assoc, ← Real.exp_add]
@@ -165,13 +166,16 @@ theorem pathRelativeFrequency_diverges (L M : ℕ → ℕ) (b c : ℝ)
     have hs : 0 < Real.sqrt (N:ℝ) := Real.sqrt_pos.2 hnR
     have he : ((P N:ℝ)/(N:ℝ)-(Q N:ℝ)/(N:ℝ))*Real.sqrt (N:ℝ) =
         (P N:ℝ)/Real.sqrt (N:ℝ)-(Q N:ℝ)/Real.sqrt (N:ℝ) := by
-      rw [← Real.sq_sqrt hnR.le]
+      let z := Real.sqrt (N:ℝ)
+      have hz : z^2 = (N:ℝ) := Real.sq_sqrt hnR.le
+      change ((P N:ℝ)/(N:ℝ)-(Q N:ℝ)/(N:ℝ))*z = (P N:ℝ)/z-(Q N:ℝ)/z
+      rw [← hz]
       field_simp <;> ring
     rw [← he]
     exact mul_le_mul_of_nonneg_right hN.le hs.le
   rcases lt_or_gt_of_ne hne with h | h
   · right
-    have ht := (hpos M L c b hc hb h).neg_atTop
+    have ht := tendsto_neg_atTop_iff.mp (hpos M L c b hc hb h)
     simpa only [neg_sub] using ht
   · left
     exact hpos L M b c hb hc h

@@ -52,6 +52,7 @@ theorem norm_one_sub_sq_error (q : ℂ) (hq : ‖q‖ ≤ 1) :
   have h5 : 1+‖1-q‖ ≤ 3 := by linarith
   rw [show (1:ℝ)-‖1-q‖^2 = (1-‖1-q‖)*(1+‖1-q‖) by ring,
     abs_mul, abs_of_nonneg h4]
+  rw [mul_comm (3:ℝ) ‖q‖]
   exact mul_le_mul h3 h5 h4 (norm_nonneg _)
 
 theorem matchedScaledImageTail_upper (N ell K : ℕ) (s δ : ℝ)
@@ -60,7 +61,7 @@ theorem matchedScaledImageTail_upper (N ell K : ℕ) (s δ : ℝ)
       (1+δ*(K:ℝ)*s^2)⁻¹ := by
   let w := s/Real.sqrt (N:ℝ)
   have hN0 : 0 < (N:ℝ) := by exact_mod_cast hN
-  have he : 2*ell*K=2*(ell*K) := by omega
+  have he : 2*ell*K=2*(ell*K) := by ring
   rw [he, matchedR_even_pow_norm]
   have hw : w^2=s^2/(N:ℝ) := scaledFrequency_sq N s
   have hlin : δ*(K:ℝ)*s^2 ≤ ((ell*K:ℕ):ℝ)*w^2 := by
@@ -100,7 +101,7 @@ theorem scaledTruncatedDensity_error (N ell d m n K : ℕ) (s δ : ℝ)
       D ≤ (36/δ^2)*(1+δ*s^2/3)⁻¹ := h
       _ ≤ 36/δ^2*1 := by
         gcongr
-        exact (inv_le_one₀ (by positivity)).2 (by positivity)
+        exact (inv_le_one₀ (by positivity)).2 (by nlinarith [mul_nonneg hδ.le (sq_nonneg s)])
       _ = _ := mul_one _
   rw [scaledTruncatedDensity_factor N ell d m n K s (hd.trans_le hde)]
   change |D-‖1-q‖^2*D| ≤ _
@@ -133,8 +134,9 @@ theorem scaledTruncatedDensity_integrable (N ell d m n K : ℕ)
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   change ‖1-q‖^2*scaledMatchedDensity N ell d m n s ≤
     4*scaledMatchedDensity N ell d m n s
-  gcongr
-  norm_num
+  have hs : ‖1-q‖^2 ≤ (2:ℝ)^2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+  norm_num at hs
+  exact mul_le_mul_of_nonneg_right hs hD
 
 /-- Uniform integral truncation bound: no limit interchange is assumed. -/
 theorem scaledTruncatedDensity_integral_error (N ell d m n K : ℕ) (δ : ℝ)
@@ -162,6 +164,7 @@ theorem scaledTruncatedDensity_integral_error (N ell d m n K : ℕ) (δ : ℝ)
       apply integral_mono ((hF.sub hG).abs)
         ((integrable_inv_one_add_mul_sq ha.ne').const_mul _)
       intro s
+      change |F s-G s| ≤ (108/δ^2)*(1+(a*s)^2)⁻¹
       rw [mul_pow, ha2]
       exact scaledTruncatedDensity_error N ell d m n K s δ hN hδ hd hde hlo
     _ = _ := by
