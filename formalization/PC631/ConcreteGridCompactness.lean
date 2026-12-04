@@ -23,7 +23,7 @@ def gridUnitZero : PC631UnitInterval := ⟨0,by norm_num⟩
 def gridUnitOne : PC631UnitInterval := ⟨1,by norm_num⟩
 
 def gridHolderMap (N : ℕ) (f : ℕ → ℝ) (K : ℝ) (hK : 0 ≤ K) :
-    PC631UnitInterval →ᵇ ℝ := by
+    BoundedContinuousFunction PC631UnitInterval ℝ := by
   letI : CompactSpace PC631UnitInterval :=
     isCompact_iff_compactSpace.mp isCompact_Icc
   exact BoundedContinuousFunction.mkOfCompact
@@ -40,7 +40,7 @@ theorem quarterRoot_scaled_tendsto_zero (K : ℝ) :
     Tendsto (fun x : ℝ => K*quarterRoot x) (𝓝 0) (𝓝 0) := by
   have h : Continuous (fun x : ℝ => K*quarterRoot x) :=
     continuous_const.mul continuous_quarterRoot
-  simpa [quarterRoot_zero] using h.continuousAt (x := (0:ℝ))
+  simpa [ContinuousAt,quarterRoot_zero] using h.continuousAt (x := (0:ℝ))
 
 theorem conductanceFloor_sample_error (N : ℕ) (x : ℝ)
     (hN : 0 < N) (hx : 0 ≤ x) :
@@ -75,14 +75,14 @@ theorem concreteGrid_uniform_subseq (F : ℕ → ℕ → ℝ) (C : ℝ)
     (hC : 0 ≤ C)
     (hE : ∀ n, concreteFullGridEnergy (n+1) (F n) ≤ C)
     (hleft : ∀ n, F n 0 = 1) (hright : ∀ n, F n (n+1) = 0) :
-    ∃ u : PC631UnitInterval →ᵇ ℝ, ∃ s : ℕ → ℕ, StrictMono s ∧
-      TendstoUniformly (fun n x => F (s n) (conductanceFloor (s n+1) x.1)) u atTop ∧
+    ∃ u : BoundedContinuousFunction PC631UnitInterval ℝ, ∃ s : ℕ → ℕ, StrictMono s ∧
+      TendstoUniformly (fun n (x : PC631UnitInterval) => F (s n) (conductanceFloor (s n+1) x.1)) u atTop ∧
       u gridUnitZero = 1 ∧ u gridUnitOne = 0 := by
   letI : CompactSpace PC631UnitInterval :=
     isCompact_iff_compactSpace.mp isCompact_Icc
   let K := 240*Real.sqrt (C/concreteConductanceLowerConstant)
   have hK : 0 ≤ K := by dsimp [K]; positivity
-  let A : ℕ → PC631UnitInterval →ᵇ ℝ := fun n =>
+  let A : ℕ → BoundedContinuousFunction PC631UnitInterval ℝ := fun n =>
     gridHolderMap (n+1) (F n) K hK
   have hmod (n : ℕ) := concreteGrid_morrey_bound (n+1) (F n) C
     (by omega) hC (hE n)
@@ -95,7 +95,7 @@ theorem concreteGrid_uniform_subseq (F : ℕ → ℕ → ℝ) (C : ℝ)
     have h := gridHolderExtension_at_node (n+1) (F n) K (hmod n) (n+1) le_rfl
     change gridHolderExtension (n+1) (F n) K 1 = 0
     simpa only [div_self hn,hright] using h
-  have hb : ∀ (g : PC631UnitInterval →ᵇ ℝ) (x : PC631UnitInterval),
+  have hb : ∀ (g : BoundedContinuousFunction PC631UnitInterval ℝ) (x : PC631UnitInterval),
       g ∈ Set.range A → g x ∈ Icc (1-K) (1+K) := by
     intro g x hg
     obtain ⟨n,rfl⟩ := hg
