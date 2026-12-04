@@ -724,3 +724,16 @@ Run 91 compiled both MatchedPathLimit and MatchedPathDiagonal, but
 failed on cross and tail modules; commit 8aef957 attempts repairs.
 Fresh CI required. The complete physical continuum theorem is not
 claimed yet.
+
+Run 93 compiled the compensated path limit, diagonal integral limit,
+and uniform image tail. Its only cross-module error was the direction
+of the negation limit lemma; commit 9eb4eb5 corrects it.
+
+## Stage 45: scalar continuum image-kernel limit
+
+MatchedContinuum.lean adds 4 theorem drafts combining the
+finite physical image limits with the explicit uniform truncation
+error and summability of the positive image coefficients. The scalar
+continuum limit is stated for sequences with actual physical ratios.
+Fresh CI is required. The floor-grid and physical Gramian instantiation,
+form convergence, and stochastic covariance proof still remain.

@@ -400,3 +400,7 @@ import PC631
 #print axioms PC631.physicalImageLength_ge_direct
 #print axioms PC631.physicalImageLengthRatio_tendsto
 #print axioms PC631.physicalImageLength_sum_eq
+#print axioms PC631.pc631_uniform_truncation_limit
+#print axioms PC631.physicalImagePeriodCoefficient_summable
+#print axioms PC631.physicalTruncated_integral_tendsto
+#print axioms PC631.matchedScalarContinuum_limit
