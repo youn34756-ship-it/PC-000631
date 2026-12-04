@@ -32,28 +32,24 @@ theorem imagePathTerm_summable (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
     Summable (imagePathTerm b) ∧ Summable (imagePathTerm (2-b)) := by
   let f : ℤ → ℝ := fun j => 1/|b+2*(j:ℝ)|^(5/2:ℝ)
   have hf := imageSummands_summable b
-  have hinj : Function.Injective (fun k : ℕ => (k:ℤ)) := by
-    intro m n h
-    exact_mod_cast h
-  have hnat : Summable (fun k : ℕ => f (k:ℤ)) := hf.comp_injective hinj
+  have hnat : Summable (fun k : ℕ => f (k:ℤ)) := hf.comp_injective Nat.cast_injective
   have hneg : Summable (fun k : ℕ => f (Int.negSucc k)) :=
-    hf.comp_injective Int.negSucc.inj
+    hf.comp_injective (@Int.negSucc.inj)
   have hpos (k : ℕ) : 0 ≤ b+2*(k:ℝ) := by positivity
-  have hnegcast (k : ℕ) : ((Int.negSucc k:ℤ):ℝ) = -((k:ℝ)+1) := by
-    simp [Int.negSucc]
   have hnegarg (k : ℕ) : b-2*((k:ℝ)+1) < 0 := by
-    have hk : 1 ≤ (k:ℝ)+1 := by positivity
+    have hk : 0 ≤ (k:ℝ) := Nat.cast_nonneg k
     nlinarith
   constructor
   · apply hnat.congr
     intro k
     dsimp [imagePathTerm,f]
-    rw [abs_of_nonneg (hpos k)]
     simp only [Int.cast_natCast]
+    rw [abs_of_nonneg (hpos k)]
   · apply hneg.congr
     intro k
     dsimp [imagePathTerm,f]
-    rw [hnegcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
+    push_cast
+    rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
 
@@ -80,19 +76,20 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    rw [abs_of_nonneg (hpos k)]
     simp only [Int.cast_natCast]
+    rw [abs_of_nonneg (hpos k)]
   · apply tsum_congr
     intro k
     dsimp [f,imagePathTerm]
-    rw [hnegcast, show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
+    push_cast
+    rw [show b+2*(-((k:ℝ)+1)) = b-2*((k:ℝ)+1) by ring,
       abs_of_neg (hnegarg k)]
     ring
 
 theorem imageSum_neg (b : ℝ) : imageSum (-b) = imageSum b := by
   unfold imageSum
   have hterm (j : ℤ) :
-      1/| -b+2*(j:ℝ)|^(5/2:ℝ) =
+      1/|(-b+2*(j:ℝ))|^(5/2:ℝ) =
         1/|b+2*((-j:ℤ):ℝ)|^(5/2:ℝ) := by
     have he : -b+2*(j:ℝ) = -(b+2*((-j:ℤ):ℝ)) := by
       push_cast
@@ -201,23 +198,31 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
     have hAll := hAB.add hCD
     calc
       _ = ∑' k : ℕ, ((A k+B k)+(C k+D k)) := tsum_congr hper
-      _ = _ := hAll.tsum_eq
+      _ = _ := by simpa [add_assoc] using hAll.tsum_eq
   have hAD := matchedImageCoefficient_path_decomposition (y-x)
     (sub_pos.mpr hxy) (by linarith [hy])
   have hBC := matchedImageCoefficient_path_decomposition (x+y)
     (add_pos hx (by linarith [hxy])) (by linarith [hy])
   have hneg := imageSum_neg (y-x)
+  have hDfun : (fun k : ℕ => matchedImageCoefficient (2-(y-x)+2*(k:ℝ))) = D := by
+    funext k
+    apply congrArg matchedImageCoefficient
+    ring
+  have hCfun : (fun k : ℕ => matchedImageCoefficient (2-(x+y)+2*(k:ℝ))) = C := by
+    funext k
+    apply congrArg matchedImageCoefficient
+    ring
   have hAD' : matchedKernelPrefactor*imageSum (y-x) =
       (∑' k : ℕ, A k)+(∑' k : ℕ, D k) := by
-    simpa [A,D] using hAD
+    simpa [A] using hAD.trans (congrArg (fun t => (∑' k : ℕ, matchedImageCoefficient (y-x+2*(k:ℝ)))+t) (by rw [← hDfun]; rfl))
   have hBC' : matchedKernelPrefactor*imageSum (x+y) =
       (∑' k : ℕ, B k)+(∑' k : ℕ, C k) := by
-    simpa [B,C] using hBC
+    simpa [B] using hBC.trans (congrArg (fun t => (∑' k : ℕ, matchedImageCoefficient (x+y+2*(k:ℝ)))+t) (by rw [← hCfun]; rfl))
   have hseries :
       (∑' k : ℕ, A k)+(∑' k : ℕ, B k)+
         (∑' k : ℕ, C k)+(∑' k : ℕ, D k) =
       ((∑' k : ℕ, A k)+(∑' k : ℕ, D k))+
-        ((∑' k : ℕ, B k)+(∑' k : ℕ, C k)) := by ring
+        ((∑' k : ℕ, B k)+(∑' k : ℕ, C k)) := by ring_nf
   unfold matchedContinuumImageKernel imageKernel
   calc
     _ = (∑' k : ℕ, A k)+(∑' k : ℕ, B k)+
