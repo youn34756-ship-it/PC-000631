@@ -114,8 +114,10 @@ theorem physicalTruncated_integral_tendsto (ell d m n : ℕ → ℕ)
     physicalImageLengthRatio_tendsto ell d m n x y he hd hm hn p.1 p.2
   have hinj : Function.Injective b := by
     intro p q hpq
-    have h := physicalImageLimitLength_injective x y hx hxy hy hne
-      ((p.1:ℕ),p.2) ((q.1:ℕ),q.2) hpq
+    have hinj' := physicalImageLimitLength_injective x y hx hxy hy hne
+    change physicalImageLimitLength x y p.1 p.2 =
+      physicalImageLimitLength x y q.1 q.2 at hpq
+    have h := hinj' (p.1,p.2) (q.1,q.2) hpq
     exact Prod.ext (Fin.ext (congrArg Prod.fst h)) (congrArg Prod.snd h)
   have hlo : ∀ᶠ N : ℕ in atTop, ∀ p, δ*(N:ℝ) ≤ (L N p:ℝ) := by
     have hlow : ∀ᶠ N : ℕ in atTop, δ < (d N:ℝ)/(N:ℝ) :=
@@ -141,10 +143,14 @@ theorem physicalTruncated_integral_tendsto (ell d m n : ℕ → ℕ)
     hinj hlo hhi hrat
   have hsum : (∑ p, matchedImageCoefficient (b p)) =
       ∑ k ∈ Finset.range K, physicalImagePeriodCoefficient x y k := by
-    simp only [Fintype.sum_prod_type]
-    dsimp [b]
-    rw [Fin.sum_univ_eq_sum_range]
-    rfl
+    calc
+      _ = ∑ k : Fin K, physicalImagePeriodCoefficient x y (k:ℕ) := by
+        simp only [Fintype.sum_prod_type]
+        apply Finset.sum_congr rfl
+        intro k hk
+        dsimp [b, physicalImagePeriodCoefficient]
+        rfl
+      _ = _ := by rw [Fin.sum_univ_eq_sum_range]
   rw [hsum] at h
   convert h using 1
   funext N
