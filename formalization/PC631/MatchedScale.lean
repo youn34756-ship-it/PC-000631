@@ -20,7 +20,7 @@ theorem scaledFrequency_sq (N : ℕ) (s : ℝ) :
 
 theorem scaledFrequency_fourth (N : ℕ) (s : ℝ) :
     (s/Real.sqrt (N:ℝ))^4 = s^4/(N:ℝ)^2 := by
-  rw [show (4:ℕ)=2*2 by norm_num, pow_mul, scaledFrequency_sq, div_pow]
+  rw [show (4:ℕ)=2*2 by norm_num, pow_mul, scaledFrequency_sq, div_pow, ← pow_mul]
 
 /-- Exact scaled prefactor, whose limit is s^4/16. -/
 theorem matchedScaledPrefactor (N : ℕ) (s : ℝ) (hN : 0 < N) :
@@ -114,7 +114,9 @@ theorem matchedScaledPath_phase_error (N L : ℕ) (s C : ℝ)
       _ = _ := by
         have hcube : w^3=s^3/((N:ℝ)*Real.sqrt (N:ℝ)) := by
           dsimp [w]
-          rw [div_pow, pow_succ, Real.sq_sqrt hN0.le]
+          have hroot3 : (Real.sqrt (N:ℝ))^3 = (N:ℝ)*Real.sqrt (N:ℝ) := by
+            rw [show (3:ℕ)=2+1 by norm_num, pow_succ, Real.sq_sqrt hN0.le]
+          rw [div_pow, hroot3]
         rw [hcube]
         field_simp <;> ring
 
