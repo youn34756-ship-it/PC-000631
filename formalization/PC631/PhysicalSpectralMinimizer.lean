@@ -237,7 +237,7 @@ theorem pc631_even_int_tsum_odd_only (g : ℤ → ℝ) (p : ℕ → ℝ)
     exact hp n
   have hshift : (∑' n : ℕ,g (n:ℤ))=g 0+∑' n : ℕ,g ((n:ℤ)+1) := by
     simpa only [Nat.cast_zero,Nat.cast_add,Nat.cast_one] using hnat.tsum_eq_zero_add
-  have hsplit := tsum_even_add_odd heven hodd
+  have hsplit := tsum_even_add_odd (f := fun n : ℕ => g (n:ℤ)) heven hodd
   rw [hevenSum,hoddSum] at hsplit
   have htail : (∑' n : ℕ,g ((n:ℤ)+1))=∑' n : ℕ,p n := by
     linarith only [hshift,hsplit]

@@ -44,13 +44,16 @@ theorem pc631_nonnegative_scheffe {X : Type*} [MeasurableSpace X]
       (∫ x,A n x ∂μ)+(∫ x,a x ∂μ)-2*(∫ x,B n x ∂μ) := by
     have he (x : X) : |A n x-a x|=A n x+a x-2*B n x := by
       rcases le_total (A n x) (a x) with h | h
-      · rw [B,min_eq_left h,abs_of_nonpos (sub_nonpos.mpr h)]
+      · dsimp only [B]
+        rw [min_eq_left h,abs_of_nonpos (sub_nonpos.mpr h)]
         ring
-      · rw [B,min_eq_right h,abs_of_nonneg (sub_nonneg.mpr h)]
+      · dsimp only [B]
+        rw [min_eq_right h,abs_of_nonneg (sub_nonneg.mpr h)]
         ring
     simp_rw [he]
-    rw [integral_sub ((hAi n).add hai) ((hBi n).const_mul 2),
-      integral_add (hAi n) hai,integral_const_mul]
+    have hsum : Integrable (fun x => A n x+a x) μ := (hAi n).add hai
+    have htwo : Integrable (fun x => 2*B n x) μ := (hBi n).const_mul 2
+    rw [integral_sub hsum htwo,integral_add (hAi n) hai,integral_const_mul]
   have h := (hmass.add (tendsto_const_nhds (x := (∫ x,a x ∂μ)))).sub
     ((tendsto_const_nhds (x := (2:ℝ))).mul hBlim)
   have hz : (∫ x,a x ∂μ)+(∫ x,a x ∂μ)-2*(∫ x,a x ∂μ)=0 := by ring
@@ -137,7 +140,7 @@ theorem physicalFullRowDensity_error_integral (N : ℕ) (f : ℕ → ℝ) (hN : 
 theorem pc631_marginal_L1_contract {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
     (f g : X × Y → ℝ) (hf : Integrable f (μ.prod ν)) (hg : Integrable g (μ.prod ν)) :
-    (∫ x,| (∫ y,f (x,y) ∂ν)-(∫ y,g (x,y) ∂ν)| ∂μ) ≤
+    (∫ x,|(∫ y,f (x,y) ∂ν)-(∫ y,g (x,y) ∂ν)| ∂μ) ≤
       ∫ z,|f z-g z| ∂(μ.prod ν) := by
   have hfg : Integrable (fun z => f z-g z) (μ.prod ν) := hf.sub hg
   have hfi := (integrable_prod_iff hf.aestronglyMeasurable).1 hf
