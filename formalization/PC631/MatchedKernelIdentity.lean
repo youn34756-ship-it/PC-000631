@@ -57,14 +57,11 @@ theorem imageSum_positive_decomposition (b : ℝ) (hb0 : 0 < b) (hb2 : b < 2) :
       (∑' k : ℕ, imagePathTerm (2-b) k) := by
   let f : ℤ → ℝ := fun j => 1/|b+2*(j:ℝ)|^(5/2:ℝ)
   have hf := imageSummands_summable b
-  have hinj : Function.Injective (fun k : ℕ => (k:ℤ)) := by
+  have hnat : Summable (fun k : ℕ => f (k:ℤ)) := hf.comp_injective Nat.cast_injective
+  have hinjNeg : Function.Injective Int.negSucc := by
     intro m n h
-    exact_mod_cast h
-  have hnat : Summable (fun k : ℕ => f (k:ℤ)) := hf.comp_injective hinj
-  have hneg : Summable (fun k : ℕ => f (Int.negSucc k)) :=
-    hf.comp_injective Int.negSucc.inj
-  have hnegcast (k : ℕ) : ((Int.negSucc k:ℤ):ℝ) = -((k:ℝ)+1) := by
-    norm_cast [Int.negSucc]
+    exact Int.negSucc.inj h
+  have hneg : Summable (fun k : ℕ => f (Int.negSucc k)) := hf.comp_injective hinjNeg
   have hpos (k : ℕ) : 0 ≤ b+2*(k:ℝ) := by positivity
   have hnegarg (k : ℕ) : b-2*((k:ℝ)+1) < 0 := by
     have hk : 0 ≤ (k:ℝ) := Nat.cast_nonneg k
