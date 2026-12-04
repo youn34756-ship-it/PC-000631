@@ -17,13 +17,13 @@ noncomputable section
 
 theorem angularFourier_eventually_dominated (F : ℕ → ℝ → ℂ) (f : ℝ → ℂ)
     (g : ℝ → ℝ) (hg : Integrable g) (hf : Integrable f)
-    (hF : ∀ᶠ N in atTop, AEStronglyMeasurable (F N) volume)
-    (hbound : ∀ᶠ N in atTop, ∀ᵐ s, ‖F N s‖ ≤ g s)
+    (hF : ∀ᶠ N : ℕ in atTop, AEStronglyMeasurable (F N) volume)
+    (hbound : ∀ᶠ N : ℕ in atTop, ∀ᵐ s, ‖F N s‖ ≤ g s)
     (hlim : ∀ᵐ s, Tendsto (fun N => F N s) atTop (𝓝 (f s)))
     (ω : ℕ → ℝ) (hω : Tendsto ω atTop atTop ∨ Tendsto ω atTop atBot) :
     Tendsto (fun N => ∫ s : ℝ, angularPhase s (ω N)*F N s)
       atTop (𝓝 0) := by
-  have hFi : ∀ᶠ N in atTop, Integrable (F N) := by
+  have hFi : ∀ᶠ N : ℕ in atTop, Integrable (F N) := by
     filter_upwards [hF,hbound] with N hm hb
     exact hg.mono' hm hb
   have hL1 := tendsto_integral_filter_of_dominated_convergence
@@ -119,8 +119,8 @@ theorem scaledPathCrossAmplitude_measurable (N L M : ℕ) :
 
 theorem scaledPathCrossAmplitude_tendsto (L M : ℕ → ℕ) (b c C s : ℝ)
     (hC : 0 ≤ C)
-    (hL : ∀ᶠ N in atTop, (L N:ℝ) ≤ C*(N:ℝ))
-    (hM : ∀ᶠ N in atTop, (M N:ℝ) ≤ C*(N:ℝ))
+    (hL : ∀ᶠ N : ℕ in atTop, (L N:ℝ) ≤ C*(N:ℝ))
+    (hM : ∀ᶠ N : ℕ in atTop, (M N:ℝ) ≤ C*(N:ℝ))
     (hb : Tendsto (fun N : ℕ => (L N:ℝ)/(N:ℝ)) atTop (𝓝 b))
     (hc : Tendsto (fun N : ℕ => (M N:ℝ)/(N:ℝ)) atTop (𝓝 c)) :
     Tendsto (fun N => scaledPathCrossAmplitude N (L N) (M N) s)
@@ -156,7 +156,7 @@ theorem pathRelativeFrequency_diverges (L M : ℕ → ℕ) (b c : ℝ)
       (hpq : q < p) :
       Tendsto (fun N => (P N:ℝ)/Real.sqrt (N:ℝ)-(Q N:ℝ)/Real.sqrt (N:ℝ)) atTop atTop := by
     have hr := hp.sub hq
-    have hlow : ∀ᶠ N in atTop, (p-q)/2 < (P N:ℝ)/(N:ℝ)-(Q N:ℝ)/(N:ℝ) :=
+    have hlow : ∀ᶠ N : ℕ in atTop, (p-q)/2 < (P N:ℝ)/(N:ℝ)-(Q N:ℝ)/(N:ℝ) :=
       hr.eventually (Ioi_mem_nhds (by linarith : (p-q)/2 < p-q))
     have hdiv := matchedScale_sqrt_tendsto.const_mul_atTop (by linarith : 0 < (p-q)/2)
     apply tendsto_atTop_mono' atTop _ hdiv
@@ -180,10 +180,10 @@ theorem pathRelativeFrequency_diverges (L M : ℕ → ℕ) (b c : ℝ)
 distinct positive macroscopic lengths tends to zero. -/
 theorem scaledPathCross_integral_tendsto_zero (L M : ℕ → ℕ) (b c C δ : ℝ)
     (hbpos : 0 < b) (hcpos : 0 < c) (hC : 0 ≤ C) (hδ : 0 < δ)
-    (hloL : ∀ᶠ N in atTop, δ*(N:ℝ) ≤ (L N:ℝ))
-    (hloM : ∀ᶠ N in atTop, δ*(N:ℝ) ≤ (M N:ℝ))
-    (hhiL : ∀ᶠ N in atTop, (L N:ℝ) ≤ C*(N:ℝ))
-    (hhiM : ∀ᶠ N in atTop, (M N:ℝ) ≤ C*(N:ℝ))
+    (hloL : ∀ᶠ N : ℕ in atTop, δ*(N:ℝ) ≤ (L N:ℝ))
+    (hloM : ∀ᶠ N : ℕ in atTop, δ*(N:ℝ) ≤ (M N:ℝ))
+    (hhiL : ∀ᶠ N : ℕ in atTop, (L N:ℝ) ≤ C*(N:ℝ))
+    (hhiM : ∀ᶠ N : ℕ in atTop, (M N:ℝ) ≤ C*(N:ℝ))
     (hb : Tendsto (fun N : ℕ => (L N:ℝ)/(N:ℝ)) atTop (𝓝 b))
     (hc : Tendsto (fun N : ℕ => (M N:ℝ)/(N:ℝ)) atTop (𝓝 c))
     (hne : b ≠ c) :
@@ -196,7 +196,7 @@ theorem scaledPathCross_integral_tendsto_zero (L M : ℕ → ℕ) (b c C δ : �
   have hmeas : Measurable f := by dsimp [f]; fun_prop
   have hlim (s : ℝ) : Tendsto (fun N => F N s) atTop (𝓝 (f s)) :=
     scaledPathCrossAmplitude_tendsto L M b c C s hC hhiL hhiM hb hc
-  have hbound : ∀ᶠ N in atTop, ∀ s, ‖F N s‖ ≤ g s := by
+  have hbound : ∀ᶠ N : ℕ in atTop, ∀ s, ‖F N s‖ ≤ g s := by
     filter_upwards [hloL,hloM,eventually_gt_atTop (0:ℕ)] with N hl hm hn
     intro s
     exact scaledPathCrossAmplitude_upper N (L N) (M N) s δ hn hδ hl hm
