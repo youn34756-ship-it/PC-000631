@@ -250,3 +250,9 @@ known. The measure is explicitly the product of restricted Lebesgue
 measures. Microscopic weak convergence, cell-average sampling and
 identification of continuous kernels from tests remain to be proved.
 The new module requires CI; no full disproof is claimed.
+
+Verified baseline: run 47290584775, commit 4f68721319d27fd67405150e7e0a5d89ac3120fe,
+126 theorem prints and 253 namespace declarations passed. Run 47290951620
+failed at two calls to the product almost-everywhere theorem, which lives
+in MeasureTheory.Measure. The qualified identifier is now used; this
+revision needs CI. No full disproof has been established.

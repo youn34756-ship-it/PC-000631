@@ -58,7 +58,7 @@ instance rectangleMeasure_finite (a b c d : ℝ) :
 theorem rectangleMeasure_ae_mem (a b c d : ℝ) :
     ∀ᵐ z ∂rectangleMeasure a b c d, z ∈ rectangle a b c d := by
   unfold rectangleMeasure
-  apply (ae_prod_iff_ae_ae (measurableSet_Ioo.prod measurableSet_Ioo)).2
+  apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod measurableSet_Ioo)).2
   filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
     (s := Ioo a b) measurableSet_Ioo] with x hx
   filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
@@ -68,7 +68,7 @@ theorem rectangleMeasure_ae_mem (a b c d : ℝ) :
 theorem rectangleMeasure_ae_irr (a b c d : ℝ) :
     ∀ᵐ z ∂rectangleMeasure a b c d, Irrational z.1 ∧ Irrational z.2 := by
   unfold rectangleMeasure
-  apply (ae_prod_iff_ae_ae (show MeasurableSet irrPairSet from
+  apply (Measure.ae_prod_iff_ae_ae (show MeasurableSet irrPairSet from
     irrPairSet_gdelta.measurableSet)).2
   have h1 : ∀ᵐ x ∂(volume : Measure ℝ).restrict (Ioo a b), Irrational x :=
     ae_irrational_real.filter_mono ae_restrict_le
