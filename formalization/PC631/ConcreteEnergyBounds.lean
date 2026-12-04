@@ -140,5 +140,31 @@ theorem concreteShortBondEnergy_small_fraction (N M : ℕ)
       simpa [div_eq_mul_inv, mul_assoc] using hbase
     _ ≤ _ := mul_le_mul_of_nonneg_left hratio hc
 
+/-- The discrete short-bond estimate applies directly to samples of a
+continuum Lipschitz profile, with no extra regularity assumptions. -/
+theorem concreteSampledShortBondEnergy_small_fraction (N M : ℕ)
+    (F : ℝ → ℝ) (L δ : ℝ) (hN : 0 < N) (hL : 0 ≤ L)
+    (hδ : 0 ≤ δ) (hM : (M:ℝ) ≤ δ*(N:ℝ))
+    (hLip : LipschitzWith L F) :
+    shortBondEnergy N M
+      (fun a b => concretePhysicalConductance (N-1) a b)
+      (fun a => F ((a:ℝ)/(N:ℝ))) ≤
+      2*physicalConductanceUpperConstant*L^2*Real.sqrt δ := by
+  apply concreteShortBondEnergy_small_fraction N M
+    (fun a => F ((a:ℝ)/(N:ℝ))) L δ hN hL hδ hM
+  intro a d hab
+  have hdist : dist ((a:ℝ)/(N:ℝ))
+      (((a+d+1:ℕ):ℝ)/(N:ℝ)) = ((d:ℝ)+1)/(N:ℝ) := by
+    rw [Real.dist_eq, abs_of_nonpos]
+    · push_cast
+      field_simp
+      ring
+    · have hnum : (a:ℝ) ≤ (a+d+1:ℕ) := by exact_mod_cast (by omega : a ≤ a+d+1)
+      exact div_le_div_of_nonneg_right hnum (by positivity)
+  have h := hLip.dist_le_mul ((a:ℝ)/(N:ℝ))
+    (((a+d+1:ℕ):ℝ)/(N:ℝ))
+  simpa [Real.dist_eq, hdist] using h
+
+
 end
 end PC631

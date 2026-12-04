@@ -773,3 +773,5 @@ from Section 2.2, conditional only on the already proved physical
 conductance upper bound. Fresh CI required.
 
 The short-bond estimate has also been sharpened to a uniform O(sqrt(delta)) bound whenever M≤delta*N, making the near-diagonal limit passage quantitative. Fresh CI required.
+
+The short-bond O(sqrt(delta)) estimate has now also been instantiated directly for samples of any continuum Lipschitz profile, completing the regularity-to-discrete-energy step. Fresh CI required.
