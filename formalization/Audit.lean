@@ -753,3 +753,8 @@ import PC631
 #print axioms PC631.pc631_star_lyapunov_injective
 #print axioms PC631.pc631_channel_partition
 #print axioms PC631.pc631_star_channel_partition
+#print axioms PC631.network_energy_smul
+#print axioms PC631.pc631_quadratic_variation_zero
+#print axioms PC631.network_endpoint_minimizer_harmonic
+#print axioms PC631.concreteGrid_minimizer_harmonic
+#print axioms PC631.canonicalPhysicalGridTemperature_harmonic

@@ -156,5 +156,106 @@ theorem canonicalPhysicalGridTemperature_spec (n : ℕ) :
         concreteFullGridEnergy (n+1) (canonicalPhysicalGridTemperature n)≤concreteFullGridEnergy (n+1) g :=
   Classical.choose_spec (concreteGrid_minimizer_exists (n+1) (by omega))
 
+
+/-- Exact homogeneity of the finite Dirichlet energy. -/
+theorem network_energy_smul {ι : Type*} [Fintype ι]
+    (g : ι → ι → ℝ) (v : ι → ℝ) (t : ℝ) :
+    networkEnergy g (t • v)=t^2*networkEnergy g v := by
+  unfold networkEnergy
+  have he : (∑ a,∑ b,g a b*((t • v) a-(t • v) b)^2) =
+      t^2*(∑ a,∑ b,g a b*(v a-v b)^2) := by
+    simp only [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    simp only [Pi.smul_apply,smul_eq_mul]
+    ring
+  rw [he]
+  ring
+
+/-- A quadratic whose value at zero is minimal has no linear term. -/
+theorem pc631_quadratic_variation_zero (a b : ℝ) (hb : 0≤b)
+    (h : ∀ t : ℝ,0≤2*t*a+t^2*b) : a=0 := by
+  by_contra ha
+  have hb1 : 0<b+1 := by linarith
+  have hneg : 0<a^2*(b+2) := mul_pos (sq_pos_of_ne_zero ha) (by linarith)
+  have he : 2*(-a/(b+1))*a+(-a/(b+1))^2*b =
+      -(a^2*(b+2))/(b+1)^2 := by
+    field_simp [hb1.ne'] <;> ring
+  have ht := h (-a/(b+1))
+  rw [he] at ht
+  exact (not_lt_of_ge ht) (div_neg_of_neg_of_pos (neg_neg_of_pos hneg) (sq_pos_of_pos hb1))
+
+/-- Endpoint-constrained energy minimization implies the interior
+Euler-Lagrange equation without assuming differentiability of a solver. -/
+theorem network_endpoint_minimizer_harmonic {ι : Type*} [Fintype ι]
+    (g : ι → ι → ℝ) (f : ι → ℝ) (a b : ι)
+    (hg : ∀ i j,0≤g i j) (hsym : ∀ i j,g i j=g j i)
+    (hmin : ∀ w : ι → ℝ,w a=f a → w b=f b → networkEnergy g f≤networkEnergy g w)
+    (i : ι) (hia : i≠a) (hib : i≠b) : networkLaplacian g f i=0 := by
+  classical
+  let v : ι → ℝ := fun j => if j=i then 1 else 0
+  have hcross (t : ℝ) : (∑ j,(t • v) j*networkLaplacian g f j)=
+      t*networkLaplacian g f i := by
+    rw [Finset.sum_eq_single i]
+    · simp [v,Pi.smul_apply,smul_eq_mul]
+    · intro j _ hj
+      simp [v,hj,Pi.smul_apply,smul_eq_mul]
+    · simp
+  apply pc631_quadratic_variation_zero (networkLaplacian g f i) (networkEnergy g v)
+    (network_energy_nonneg g v hg)
+  intro t
+  have ha : (f+t • v) a=f a := by simp [v,Ne.symm hia,Pi.smul_apply,smul_eq_mul]
+  have hb : (f+t • v) b=f b := by simp [v,Ne.symm hib,Pi.smul_apply,smul_eq_mul]
+  have h := hmin (f+t • v) ha hb
+  rw [network_energy_expand g f (t • v) hsym,hcross,network_energy_smul] at h
+  linarith only [h]
+
+/-- A genuine physical-grid minimizer solves the physical harmonic
+equation on every internal channel. -/
+theorem concreteGrid_minimizer_harmonic (N : ℕ) (f : ℕ → ℝ)
+    (hN : 0<N) (h0 : f 0=1) (h1 : f N=0)
+    (hmin : ∀ g : ℕ → ℝ,g 0=1 → g N=0 →
+      concreteFullGridEnergy N f≤concreteFullGridEnergy N g)
+    (i : Fin (N+1)) (hi : 0<i.val) (hj : i.val<N) :
+    networkLaplacian (physicalGridConductance N) (fun j : Fin (N+1) => f j.val) i=0 := by
+  let F : Fin (N+1) → ℝ := fun j => f j.val
+  have hmin' (w : Fin (N+1) → ℝ) (hw0 : w 0=F 0)
+      (hw1 : w (Fin.last N)=F (Fin.last N)) :
+      networkEnergy (physicalGridConductance N) F≤networkEnergy (physicalGridConductance N) w := by
+    let W : ℕ → ℝ := fun a => if ha : a<N+1 then w ⟨a,ha⟩ else 0
+    have hnode (j : Fin (N+1)) : W j.val=w j := by
+      unfold W
+      rw [dif_pos j.isLt]
+    have he0 : W 0=1 := by
+      simpa only [Fin.val_zero,F,h0,hw0] using hnode (0:Fin (N+1))
+    have he1 : W N=0 := by
+      simpa only [Fin.val_last,F,h1,hw1] using hnode (Fin.last N)
+    have hh := hmin W he0 he1
+    rw [concreteFullGridEnergy_eq_networkEnergy N f hN,
+      concreteFullGridEnergy_eq_networkEnergy N W hN,show (fun j : Fin (N+1) => W j.val)=w from funext hnode] at hh
+    have hp : 0<Real.sqrt (N:ℝ) := Real.sqrt_pos.2 (by exact_mod_cast hN)
+    exact (mul_le_mul_left₀ hp).mp hh
+  have hi0 : i≠(0:Fin (N+1)) := by
+    intro h
+    rw [h,Fin.val_zero] at hi
+    omega
+  have hi1 : i≠Fin.last N := by
+    intro h
+    rw [h,Fin.val_last] at hj
+    omega
+  exact network_endpoint_minimizer_harmonic (physicalGridConductance N) F
+    0 (Fin.last N) (physicalGridConductance_nonneg N)
+    (physicalGridConductance_symm N hN) hmin' i hi0 hi1
+
+theorem canonicalPhysicalGridTemperature_harmonic (n : ℕ) (i : Fin (n+2))
+    (hi : 0<i.val) (hj : i.val<n+1) :
+    networkLaplacian (physicalGridConductance (n+1))
+      (fun j : Fin (n+2) => canonicalPhysicalGridTemperature n j.val) i=0 := by
+  obtain ⟨h0,h1,hbox,hmin⟩ := canonicalPhysicalGridTemperature_spec n
+  exact concreteGrid_minimizer_harmonic (n+1) (canonicalPhysicalGridTemperature n)
+    (by omega) h0 h1 hmin i hi hj
+
 end
 end PC631
