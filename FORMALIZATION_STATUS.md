@@ -419,3 +419,8 @@ physical block equations, rather than merely checking a candidate.
 The concrete matrix/operator instantiation and Gramian identification
 remain open. New code requires CI and the full original theorem is
 not proved.
+
+Run 47298240241 left a final reflexive-looking complex cast equality in
+the norm integral. An explicit definitional equality step is now added.
+Neither the Parseval nor the subsequent causal-resolvent module has
+passed a complete build after the last 218-theorem verified baseline.

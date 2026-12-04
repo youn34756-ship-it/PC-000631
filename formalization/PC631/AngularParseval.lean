@@ -63,6 +63,7 @@ theorem lp_two_norm_sq_integral (f : ℝ → ℂ) (hf : MemLp f 2 volume) :
       apply integral_congr_ae
       filter_upwards [hf.coeFn_toLp] with x hx
       rw [hx, inner_self_eq_norm_sq_to_K, Complex.ofReal_pow]
+      rfl
     _ = _ := integral_ofReal
 
 theorem classical_parseval_L1_L2 (f : ℝ → ℂ)
