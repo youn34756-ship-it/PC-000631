@@ -393,3 +393,10 @@ import PC631
 #print axioms PC631.scaledFinitePathDensity_integral_eq_cross
 #print axioms PC631.pc631_finset_sum_tendsto
 #print axioms PC631.scaledFinitePathDensity_integral_tendsto
+#print axioms PC631.physicalImageBase_bounds
+#print axioms PC631.physicalImageBase_injective
+#print axioms PC631.physicalImageLimitLength_positive
+#print axioms PC631.physicalImageLimitLength_injective
+#print axioms PC631.physicalImageLength_ge_direct
+#print axioms PC631.physicalImageLengthRatio_tendsto
+#print axioms PC631.physicalImageLength_sum_eq

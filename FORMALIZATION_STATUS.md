@@ -714,3 +714,13 @@ actual diagonal and cross limits. The result still requires CI and
 must be instantiated with the physical reflected lengths. The
 infinite image limit and remaining stochastic argument are not yet
 formalized.
+
+## Stage 44: physical image lengths and their distinctness
+
+PhysicalImageLengths.lean adds 7 theorem drafts for the actual
+four image lengths per period, positivity, pairwise distinctness away
+from x+y=1, ratio convergence and the finite path-sum reindexing.
+Run 91 compiled both MatchedPathLimit and MatchedPathDiagonal, but
+failed on cross and tail modules; commit 8aef957 attempts repairs.
+Fresh CI required. The complete physical continuum theorem is not
+claimed yet.

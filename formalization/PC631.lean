@@ -49,3 +49,4 @@ import PC631.MatchedPathDiagonal
 import PC631.MatchedPathCross
 import PC631.MatchedTailUniform
 import PC631.MatchedFinitePathLimit
+import PC631.PhysicalImageLengths
