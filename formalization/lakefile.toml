@@ -1,11 +1,11 @@
 name = "pc631-formalization"
-version = "0.1.0"
+version = "0.2.0"
 defaultTargets = ["PC631"]
 
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.35.0"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "PC631"
