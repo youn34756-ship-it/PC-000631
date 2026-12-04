@@ -167,11 +167,7 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
       imageKernel matchedKernelPrefactor x y := by
   have hA := matchedImageCoefficient_path_summable (y-x)
     (sub_pos.mpr hxy) (by linarith [hy])
-  have hD := matchedImageCoefficient_path_summable (y-x)
-    (sub_pos.mpr hxy) (by linarith [hy])
   have hB := matchedImageCoefficient_path_summable (x+y)
-    (add_pos hx (by linarith [hxy])) (by linarith [hy])
-  have hC := matchedImageCoefficient_path_summable (x+y)
     (add_pos hx (by linarith [hxy])) (by linarith [hy])
   let A : ℕ → ℝ := fun k => matchedImageCoefficient (y-x+2*(k:ℝ))
   let B : ℕ → ℝ := fun k => matchedImageCoefficient (x+y+2*(k:ℝ))
@@ -190,11 +186,11 @@ theorem matchedContinuumImageKernel_eq_imageKernel (x y : ℝ)
     have hB' : Summable B := by simpa [B] using hB.1
     have hC' : Summable C := by
       have h := matchedImageCoefficient_path_summable (2-x-y)
-        (by linarith [hy]) (by linarith [hx])
+        (by linarith [hxy,hy]) (by linarith [hx,hxy])
       simpa [C] using h.1
     have hD' : Summable D := by
       have h := matchedImageCoefficient_path_summable (2-y+x)
-        (by positivity) (by linarith [hy])
+        (by linarith [hy]) (by linarith [hxy])
       simpa [D] using h.1
     have hAB : HasSum (fun k : ℕ => A k+B k)
         ((∑' k : ℕ, A k)+(∑' k : ℕ, B k)) :=
@@ -279,8 +275,7 @@ theorem matchedSourceDensity_eq_explicit (x : ℝ) (hx : x ∈ Ioo (0:ℝ) 1) :
       sourceDensity oddTemperature (imageKernel matchedKernelPrefactor) x := by
   unfold sourceDensity
   apply setIntegral_congr_ae
-  filter_upwards [ae_interior_of_restrict_Icc,
-    (ae_ne_singleton_real x).filter_mono ae_restrict_le] with y hy hxy
+  filter_upwards [ae_interior_of_restrict_Icc] with y hy
   rw [matchedPhysicalImageKernel_eq_imageKernel x y hx.1 hx.2 hy.1 hy.2]
 
 /-- The source marginal built from the actual continuum image limit
