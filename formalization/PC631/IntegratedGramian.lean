@@ -64,7 +64,8 @@ theorem gramianIntegrand_tendsto_zero (F Ft Q : R)
   have h := ((timePropagator_tendsto_zero F hF).mul
     (tendsto_const_nhds : Tendsto (fun _ : ℝ => Q) atTop (𝓝 Q))).mul
     (timePropagator_tendsto_zero Ft hFt)
-  simpa [gramianIntegrand] using h
+  change Tendsto (fun t => timePropagator F t * Q * timePropagator Ft t) atTop (𝓝 0)
+  simpa using h
 
 theorem integratedGramian_lyapunov (F Ft Q : R)
     (hF : ‖exp F‖ < 1) (hFt : ‖exp Ft‖ < 1) :
@@ -77,11 +78,10 @@ theorem integratedGramian_lyapunov (F Ft Q : R)
       (L (gramianIntegrand F Ft Q t)) t := by
     have h := ((hasDerivAt_exp_smul_const' F t).mul_const Q).mul
       (hasDerivAt_exp_smul_const Ft t)
-    convert h using 1
-    simp only [L, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.mul_apply', ContinuousLinearMap.flip_apply,
-      gramianIntegrand, timePropagator]
-    noncomm_ring
+    convert h using 1 <;> try rfl <;>
+      simp only [L, ContinuousLinearMap.add_apply,
+        ContinuousLinearMap.mul_apply', ContinuousLinearMap.flip_apply,
+        gramianIntegrand, timePropagator] <;> noncomm_ring
   have h := integral_Ioi_of_hasDerivAt_of_tendsto'
     (f := gramianIntegrand F Ft Q)
     (fun t _ => hder t) (L.integrable_comp hi) hz
@@ -132,8 +132,7 @@ theorem rankOne_channel_square (U : E →L[ℂ] E) (u v : E) :
   rw [ContinuousLinearMap.star_eq_adjoint]
   simp only [ContinuousLinearMap.mul_def, comp_rankOne, rankOne_comp,
     ContinuousLinearMap.adjoint_adjoint, channelFunctional_apply]
-  rw [inner_right_rankOne_apply, inner_conj_symm (U v) u, Complex.mul_conj']
-  rw [Complex.ofReal_pow]
+  rw [inner_right_rankOne_apply, ← inner_conj_symm (U v) u, Complex.mul_conj'] <;> norm_cast
 
 theorem channelGramian_quadratic (F : E →L[ℂ] E) (u v : E) (c : ℝ)
     (hc : ‖exp F‖ < 1) :
@@ -147,7 +146,8 @@ theorem channelGramian_quadratic (F : E →L[ℂ] E) (u v : E) (c : ℝ)
       (channelFunctional u u (gramianIntegrand F (star F) (rankOne ℂ v v) t)).re) =
     (channelFunctional u u (integratedGramian F (star F) (rankOne ℂ v v))).re at hL
   unfold channelGramian
-  rw [map_smul_of_tower]
+  change L ((2*c) • integratedGramian F (star F) (rankOne ℂ v v)) = _
+  rw [map_smul]
   change (2*c)*((channelFunctional u u
     (integratedGramian F (star F) (rankOne ℂ v v))).re) = _
   rw [← hL]
@@ -164,7 +164,7 @@ theorem causalChannel_square_integrable (F : E →L[ℂ] E) (u v : E)
   let L := channelFunctional u v
   obtain ⟨C,a,hC,ha,hb⟩ := timePropagator_exp_decay F hc
   have hi := (integrableOn_exp_mul_Ioi (show 2*a < 0 by linarith) 0).const_mul
-    (‖L‖*C)^2
+    ((‖L‖*C)^2)
   have hm : Continuous (fun t : ℝ => ‖L (timePropagator F t)‖^2) :=
     (L.continuous.comp (timePropagator_continuous F)).norm.pow 2
   have hs : IntegrableOn (fun t : ℝ => ‖L (timePropagator F t)‖^2) (Ioi 0) := by
@@ -229,7 +229,7 @@ theorem channelGramian_internal_upper (F : E →L[ℂ] E) (u v : E) (c : ℝ)
     (causalChannel_memLp_two F u v hc) hT
   rw [channelGramian_causal_energy F u v c hc]
   have hh := mul_le_mul_of_nonneg_left h hc'
-  convert hh using 1 <;> dsimp [f] <;> ring
+  convert hh using 1 <;> try dsimp [f] <;> ring
 
 end Hilbert
 end
