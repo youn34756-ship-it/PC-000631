@@ -75,3 +75,9 @@ import PC631
 #print axioms PC631.dissipative_exp_strict_contraction
 #print axioms PC631.block_momentum_observable
 #print axioms PC631.block_damped_exp_contraction
+#print axioms PC631.chain_constant_of_differences_zero
+#print axioms PC631.stretch_zero_of_force_zero
+#print axioms PC631.stretch_force_injective
+#print axioms PC631.chainDamping_nonneg
+#print axioms PC631.chainDamping_zero_iff
+#print axioms PC631.chainDamping_pos

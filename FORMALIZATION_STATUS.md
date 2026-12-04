@@ -140,3 +140,15 @@ matrix instantiation, the necessary specific damping estimate (or
 rescaling of the observation), and boundary-only observability are
 still outstanding. No thermodynamic-limit theorem or full disproof
 has been established. The new module awaits actual compilation.
+
+## Stage 10: concrete fixed-end chain coordinate geometry
+
+Verified baseline: commit e1475d906925fabdbfee89d3a3d17eb53958ec61,
+run 47285466905: all 68 theorem prints and 142 declaration axiom checks
+passed. ChainGeometry.lean adds 6 theorem drafts giving injectivity
+of the adjacent-difference force on zero-sum stretches and positive
+definiteness of the matched endpoint-plus-bond damping form. These are
+concrete finite-chain coordinate statements, not a proof of the physical
+operator contraction until the Hilbert space, matrix blocks and a
+positive coercivity bound are connected to DampedContraction. Both new
+modules still await a successful build. No continuum limit is proved.
