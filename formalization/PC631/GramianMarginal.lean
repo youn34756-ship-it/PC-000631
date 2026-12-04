@@ -31,8 +31,8 @@ theorem channelResidual_expand (P : ι → R) (θ : ι → ℝ) (M : R) (a : ι)
       M * P a * M - M * (θ a • P a) - (θ a • P a) * M +
         (θ a ^ 2) • P a := by
   simp only [channelResidual, sub_mul, mul_sub, smul_mul_assoc,
-    mul_smul_comm, one_mul, mul_one, smul_smul, pow_two]
-  abel
+    mul_smul_comm, one_mul, mul_one, smul_smul, pow_two, smul_add, smul_sub]
+  module
 
 theorem channelResidual_sum (P : ι → R) (θ : ι → ℝ) (M : R) :
     (∑ a, channelResidual P θ M a) =

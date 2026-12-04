@@ -92,9 +92,8 @@ theorem gramian_reversal (P X G : ι → R) (F Ft S : R)
   symm
   calc
     _ = (Ft * S) * X a * S + S * X a * (S * F) := by noncomm_ring
-    _ = S * (F * X a + X a * Ft) * S := by
-      simp only [hleft]
-      noncomm_ring
+    _ = (S * F) * X a * S + S * X a * (Ft * S) := by rw [hleft]
+    _ = S * (F * X a + X a * Ft) * S := by noncomm_ring
     _ = _ := by
       rw [hX a, mul_smul_comm, smul_mul_assoc, hSP a]
 

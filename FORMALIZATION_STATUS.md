@@ -110,3 +110,8 @@ The combined source marginal theorem removes three independent premises
 of the earlier version. Stability, construction of the actual solutions,
 identification with the HCME covariance, and the continuum limit remain
 unproved. The new drafts require CI verification.
+
+Run 47284952315 failed at channelResidual_expand: additive normalization
+alone did not distribute a nested scalar multiplication. This revision
+uses module normalization and explicitly groups factors in the reversal
+identity. Both changes require a fresh successful build.
