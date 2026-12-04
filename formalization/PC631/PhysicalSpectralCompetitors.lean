@@ -80,8 +80,7 @@ theorem oddPartialTemperature_lipschitz (N : ℕ) (hN : 0<N) :
       have h := Real.abs_cos_sub_cos_le (Real.pi*oddMode n*x) (Real.pi*oddMode n*y)
       rw [show Real.pi*oddMode n*x-Real.pi*oddMode n*y=Real.pi*oddMode n*(x-y) by ring,
         abs_mul,abs_of_nonneg (mul_nonneg Real.pi_pos.le (oddMode_pos n).le)] at h
-      rw [mul_assoc]
-      exact mul_le_mul_of_nonneg_left h (abs_nonneg _)
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left h (abs_nonneg (2*partialOddAmplitude N n))
     _ = _ := by
       rw [← Finset.sum_mul]
       rfl
@@ -190,7 +189,9 @@ theorem partialCircleFunction_coeff (N : ℕ) (m : ℤ) :
     (partialCircleTerm_continuous N n).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hg : Integrable g μ := by
     unfold g
-    exact integrable_finsetSum (Finset.range N) (fun n _ => hterm n)
+    convert integrable_finsetSum (Finset.range N) (fun n _ => hterm n) using 1
+    funext x
+    rw [Finset.sum_apply]
   have hfg : partialCircleFunction N=f+g := by
     funext x
     simp [partialCircleFunction,f,g,Finset.sum_apply]
@@ -218,7 +219,8 @@ theorem partialCircleFunction_coeff_odd (N j : ℕ) :
       if n=j then (partialOddAmplitude N j:ℂ) else 0 := by
     by_cases h : n=j
     · subst n
-      simp only [if_pos rfl,if_neg (show (2*(j:ℤ)+1)≠ -(2*(j:ℤ)+1) by omega),add_zero,mul_one]
+      rw [if_neg (show (2*(j:ℤ)+1)≠ -(2*(j:ℤ)+1) by omega)]
+      simp
     · rw [if_neg h,if_neg (by omega : 2*(j:ℤ)+1≠2*(n:ℤ)+1),
         if_neg (by omega : 2*(j:ℤ)+1≠ -(2*(n:ℤ)+1))]
       ring
