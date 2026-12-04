@@ -40,6 +40,7 @@ theorem network_green (g : ι → ι → ℝ) (f v : ι → ℝ)
       (∑ a, ∑ b, g a b * v a * (f a-f b)) -
       (∑ a, ∑ b, g a b * v b * (f a-f b)) := by
     simp only [mul_sub, sub_mul, Finset.sum_sub_distrib]
+    abel
   have hl :
       (∑ a, v a * networkLaplacian g f a) =
       (∑ a, ∑ b, g a b * v a * (f a-f b)) := by

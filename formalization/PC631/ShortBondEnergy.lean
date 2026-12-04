@@ -106,11 +106,15 @@ theorem shortBondEnergy_bound (N M : ℕ)
     _ ≤ Real.sqrt (N : ℝ)*((N : ℝ)*k)*(2*Real.sqrt (M : ℝ)) :=
       mul_le_mul_of_nonneg_left (inverseSqrt_sum_le M) (by positivity)
     _ = _ := by
+      have he : Real.sqrt (N : ℝ)/(N : ℝ) =
+          1/Real.sqrt (N : ℝ) := by
+        apply (div_eq_div_iff (ne_of_gt hNR) (ne_of_gt hsN)).2
+        simpa only [← pow_two, Real.sq_sqrt hNR.le, one_mul]
       dsimp [k]
-      have hNroot : (N : ℝ) = (Real.sqrt (N : ℝ))^2 :=
-        (Real.sq_sqrt hNR.le).symm
-      rw [hNroot]
-      field_simp <;> ring
+      calc
+        _ = (2*C*L^2*Real.sqrt (M : ℝ)) *
+            (Real.sqrt (N : ℝ)/(N : ℝ)) := by field_simp <;> ring
+        _ = _ := by rw [he]; ring
 
 /-- Bath-incident edges cost O(1/N) after rescaling. A single
 boundary has only one edge per positive distance, not N-d edges. -/

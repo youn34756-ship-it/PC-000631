@@ -279,3 +279,9 @@ are explicit: 2 C L² sqrt(M)/sqrt(N) and 2 C L²/N respectively.
 The conductance upper bound is still a premise, and the remaining
 Gamma-convergence and fourth-order estimates are not proved.
 Compilation is pending.
+
+Run 47292021927 reported an unresolved additive rearrangement in
+network_green. The revision adds abelian normalization to that exact
+identity, and clarifies the square-root cancellation in the short-bond
+bound. New compilation is required. The last full verified baseline
+remains 138 theorems / 272 declarations in run 47291198753.
