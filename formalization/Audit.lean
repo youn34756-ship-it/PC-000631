@@ -583,3 +583,16 @@ import PC631
 #print axioms PC631.physicalCircle_lintegral_fundamental
 #print axioms PC631.circleFourier_increment_norm_sq
 #print axioms PC631.physicalCircleModeWeight_eq
+#print axioms PC631.foldedUnitReal_continuous
+#print axioms PC631.foldedUnitReal_neg
+#print axioms PC631.foldedUnitReal_eq
+#print axioms PC631.foldedCircle_coe
+#print axioms PC631.foldedCircle_coe_closed
+#print axioms PC631.circle_lintegral_fold
+#print axioms PC631.circlePairDensity_measurable
+#print axioms PC631.circlePairEnergy_spectral
+#print axioms PC631.foldedCirclePairDensity_pos
+#print axioms PC631.foldedCirclePairDensity_reflect
+#print axioms PC631.foldedUnitDensity_measurable
+#print axioms PC631.foldedCircleEnergy_fold
+#print axioms PC631.physicalIntervalEnergy_spectral

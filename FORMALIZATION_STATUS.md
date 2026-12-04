@@ -906,3 +906,7 @@ Verified baseline: run 47361588983 passed stage 62, including Lipschitz recovery
 ## Stage 65: periodization and actual circle Fourier weights
 
 PhysicalCircleMultiplier.lean adds 12 theorem drafts: partition of the real line into length-two cells, Lebesgue translation, exact nonnegative periodization, physical circle weight, normalized Haar integration and the exact |pi*n|^(3/2) spectral weight. Pending CI. The remaining folding identity, continuum minimizer identification and microscopic covariance proof are not claimed.
+
+## Stage 66: exact physical interval spectral form by folding
+
+PhysicalIntervalSpectral.lean adds 13 theorem drafts: the actual continuous interval profile reflected on the circle, splitting normalized Haar integrals, exact pair energy/shift energy equivalence by translation and Tonelli, and identification of the physical double integral with the Fourier diagonal sum. The form-domain density, minimizer and microscopic covariance remain to be proved. Pending fresh CI.
