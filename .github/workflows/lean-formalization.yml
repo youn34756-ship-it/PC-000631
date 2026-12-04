@@ -26,3 +26,13 @@ jobs:
       - name: Print dependencies of every staged theorem
         working-directory: formalization
         run: lake env lean Audit.lean
+
+      # Preserve completed Lake targets from a failed build so the next
+      # repair need not recompile the entire verified prefix. The required
+      # build and axiom checks above retain their original failure behavior.
+      - name: Cache completed targets after failed build
+        if: ${{ failure() && hashFiles('formalization/.lake/build/lib/lean/PC631/*.olean') != '' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: formalization/.lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('formalization/lean-toolchain') }}-${{ hashFiles('formalization/lake-manifest.json') }}-${{ github.sha }}
