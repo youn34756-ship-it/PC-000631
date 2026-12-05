@@ -64,6 +64,31 @@ theorem pc631_realTrace_weightedProjector (A : E →L[ℂ] E) (u : E) (c : ℝ) 
   rw [pc631_realTrace_cyclic, mul_smul_comm,map_smul,smul_eq_mul,
     pc631_realTrace_mul_rankOne]
 
+
+/-- Keep the real algebra synthesis on the abstract Hilbert space,
+rather than repeatedly unfolding the concrete stretch subtype. -/
+theorem pc631_trace_dual_pairing {ι : Type*} [Fintype ι]
+    (P X G : ι → E →L[ℂ] E) (F Ft : E →L[ℂ] E)
+    (hX : ∀ a,F*X a+X a*Ft=(-2:ℝ) • P a)
+    (hG : ∀ a,Ft*G a+G a*F=(-2:ℝ) • P a) (a b : ι) :
+    pc631_realTrace (G a*P b)=pc631_realTrace (P a*X b) :=
+  gramian_dual_pairing pc631_realTrace pc631_realTrace_cyclic P X G F Ft hX hG a b
+
+theorem pc631_trace_source_marginal {ι : Type*} [Fintype ι]
+    (P G : ι → E →L[ℂ] E) (θ : ι → ℝ) (M F Ft : E →L[ℂ] E)
+    (hM : F*M+M*Ft=(-2:ℝ) • channelWeighted P θ)
+    (hF : F+Ft=(-2:ℝ) • (∑ a,P a))
+    (hG : ∀ b,Ft*G b+G b*F=(-2:ℝ) • P b)
+    (hGsum : (∑ b,G b)=1)
+    (hsym : ∀ a b,pc631_realTrace (G a*P b)=pc631_realTrace (G b*P a))
+    (hmean : ∀ a,pc631_realTrace (P a*M)=∑ b,θ b*pc631_realTrace (G b*P a))
+    (a : ι) :
+    (∑ b : ι,(pc631_realTrace (G b*channelResidual P θ M a)+
+      pc631_realTrace (G a*channelResidual P θ M b)))=
+      ∑ b : ι,(θ a-θ b)^2*pc631_realTrace (G b*P a) :=
+  gramian_source_marginal pc631_realTrace pc631_realTrace_cyclic
+    P G θ M F Ft hM hF hG hGsum hsym hmean a
+
 end Abstract
 
 def concreteRealTrace (n : ℕ) : ConcreteChannelOperator n →ₗ[ℝ] ℝ :=
@@ -84,8 +109,7 @@ theorem concreteTrace_adjoint_projector (n : ℕ) (a b : Fin (n+2)) :
       concretePhysicalConductance n a.val b.val := by
   calc
     _ = concreteRealTrace n (concreteWeightedProjector n b*concreteForwardGramian n a) :=
-      gramian_dual_pairing (concreteRealTrace n) (concreteRealTrace_cyclic n)
-        (concreteWeightedProjector n) (concreteForwardGramian n) (concreteAdjointGramian n)
+      pc631_trace_dual_pairing (concreteWeightedProjector n) (concreteForwardGramian n) (concreteAdjointGramian n)
         (concreteMatchedGenerator (n+1)) (star (concreteMatchedGenerator (n+1)))
         (concreteForwardGramian_lyapunov n) (concreteAdjointGramian_lyapunov n) b a
     _ = concretePhysicalConductance n b.val a.val := concreteTrace_projector_forward n b a
@@ -114,14 +138,16 @@ def concreteGramianSource (n : ℕ) (θ : Fin (n+2) → ℝ) (a b : Fin (n+2)) :
 
 /-- Exact source marginal for the actual finite channel system. -/
 theorem concreteGramianSource_marginal (n : ℕ) (θ : Fin (n+2) → ℝ) (a : Fin (n+2)) :
-    (∑ b,concreteGramianSource n θ a b+concreteGramianSource n θ b a)=
-      ∑ b,(θ a-θ b)^2*concretePhysicalConductance n a.val b.val := by
-  have hm := gramian_source_marginal (concreteRealTrace n) (concreteRealTrace_cyclic n)
-    (concreteWeightedProjector n) (concreteAdjointGramian n) θ (concreteGramianMean n θ)
+    (∑ b : Fin (n+2),(concreteGramianSource n θ a b+concreteGramianSource n θ b a))=
+      ∑ b : Fin (n+2),(θ a-θ b)^2*concretePhysicalConductance n a.val b.val := by
+  have hm := pc631_trace_source_marginal (concreteWeightedProjector n) (concreteAdjointGramian n) θ (concreteGramianMean n θ)
     (concreteMatchedGenerator (n+1)) (star (concreteMatchedGenerator (n+1)))
     (concreteGramianMean_lyapunov n θ) (concreteGenerator_adjoint_sum n)
     (concreteAdjointGramian_lyapunov n) (concreteAdjointGramian_partition n)
     (concreteTrace_adjoint_reciprocal n) (concreteTrace_mean n θ) a
+  change (∑ b : Fin (n+2),(concreteGramianSource n θ a b+concreteGramianSource n θ b a)) =
+    ∑ b : Fin (n+2),(θ a-θ b)^2*concreteRealTrace n
+      (concreteAdjointGramian n b*concreteWeightedProjector n a) at hm
   simp_rw [concreteTrace_adjoint_projector] at hm
   exact hm
 
@@ -135,7 +161,7 @@ def canonicalConcreteGramianSourceRow (n : ℕ) (x : ℝ) : ℝ :=
       lt_trans (conductanceFloor_lt_mesh (n+1) x (by omega) hx.1.le hx.2) (by omega)⟩
     let θ : Fin (n+2) → ℝ := fun b => canonicalPhysicalGridTemperature n b.val
     ((n+1:ℕ):ℝ)*Real.sqrt ((n+1:ℕ):ℝ)*
-      (∑ b,concreteGramianSource n θ a b+concreteGramianSource n θ b a)
+      (∑ b : Fin (n+2),(concreteGramianSource n θ a b+concreteGramianSource n θ b a))
   else 0
 
 theorem canonicalConcreteGramianSourceRow_eq (n : ℕ) (x : ℝ)
