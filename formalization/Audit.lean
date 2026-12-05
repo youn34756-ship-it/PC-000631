@@ -850,3 +850,6 @@ import PC631
 #print axioms PC631.concreteGramianSource_row_norm
 #print axioms PC631.concreteGramianResidual_energy
 #print axioms PC631.concreteGramianResidual_bound
+#print axioms PC631.pc631_scaled_lift
+#print axioms PC631.canonicalConcretePoisson_boundary
+#print axioms PC631.concretePoissonCorrector_exact_drift

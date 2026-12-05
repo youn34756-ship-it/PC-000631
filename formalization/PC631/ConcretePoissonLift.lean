@@ -177,5 +177,69 @@ theorem concreteAdjointWeighted_lift (n : ℕ) (f : Fin (n+2) → ℝ)
   exact pc631_adjoint_lift_of_sandwich F (star F) H P I f q
     (networkLaplacian (physicalGridConductance (n+1)) f) hlyap' hsand hell
 
+
+theorem pc631_scaled_lift {ι R : Type*} [Fintype ι] [Ring R] [Algebra ℝ R]
+    (F Ft H : R) (P : ι → R) (I : Finset ι) (ell h : ι → ℝ)
+    (s r : ℝ) (hs : s≠0) (hr : r≠0)
+    (hH : exchangeAdjoint F Ft P I 1 H=(-2:ℝ) • ∑ a ∈ I,ell a • P a)
+    (hpoisson : ∀ a∈I,s*ell a=h a) :
+    s • exchangeAdjoint F Ft P I 1 ((1/(2*r)) • H)=
+      -(1/r) • ∑ a ∈ I,h a • P a := by
+  rw [exchangeAdjoint_smul,hH]
+  simp only [smul_smul,Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro a ha
+  rw [← hpoisson a ha]
+  congr 1
+  field_simp <;> ring
+
+theorem canonicalConcretePoisson_boundary (n : ℕ) (h : Fin (n+2) → ℝ)
+    (a : Fin (n+2)) (ha : a∉concreteInternalChannels n) :
+    canonicalConcretePoisson n h a=0 := by
+  have hnot : ¬(0 < a.val ∧ a.val < n+1) := by
+    intro hh
+    exact ha (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hh⟩)
+  have hval := a.isLt
+  have hend : a.val=0 ∨ a.val=n+1 := by omega
+  rcases hend with he | he
+  · have ha0 : a=0 := Fin.ext he
+    rw [ha0]
+    exact (canonicalConcretePoisson_spec n h).1
+  · have ha1 : a=Fin.last (n+1) := Fin.ext he
+    rw [ha1]
+    exact (canonicalConcretePoisson_spec n h).2.1
+
+def concretePoissonCorrector (n : ℕ) (h : Fin (n+2) → ℝ) : ConcreteChannelOperator n :=
+  (1/(2*Real.sqrt ((n+1:ℕ):ℝ))) •
+    concreteAdjointWeighted n (canonicalConcretePoisson n h)
+
+def concreteMomentumLift (n : ℕ) (h : Fin (n+2) → ℝ) : ConcreteChannelOperator n :=
+  (1/Real.sqrt ((n+1:ℕ):ℝ)) •
+    ∑ a ∈ concreteInternalChannels n,h a • concreteUnitProjector n a
+
+theorem concretePoissonCorrector_exact_drift (n : ℕ) (h : Fin (n+2) → ℝ) :
+    physicalPoissonScale n • exchangeAdjoint
+      (concreteBareGenerator n) (star (concreteBareGenerator n))
+      (concreteUnitProjector n) (concreteInternalChannels n) 1
+      (concretePoissonCorrector n h)=-concreteMomentumLift n h := by
+  let f := canonicalConcretePoisson n h
+  have hr : (Real.sqrt ((n+1:ℕ):ℝ))≠0 := by positivity
+  have hh (a : Fin (n+2)) (ha : a∈concreteInternalChannels n) :
+      physicalPoissonScale n*networkLaplacian (physicalGridConductance (n+1)) f a=h a := by
+    have hi := (Finset.mem_filter.mp ha).2
+    exact (canonicalConcretePoisson_spec n h).2.2 a hi.1 hi.2
+  have hl := pc631_scaled_lift (concreteBareGenerator n) (star (concreteBareGenerator n))
+    (concreteAdjointWeighted n f) (concreteUnitProjector n) (concreteInternalChannels n)
+    (networkLaplacian (physicalGridConductance (n+1)) f) h
+    (physicalPoissonScale n) (Real.sqrt ((n+1:ℕ):ℝ))
+    (physicalPoissonScale_pos n).ne' hr
+    (concreteAdjointWeighted_lift n f (canonicalConcretePoisson_boundary n h)) hh
+  change physicalPoissonScale n • exchangeAdjoint
+    (concreteBareGenerator n) (star (concreteBareGenerator n))
+    (concreteUnitProjector n) (concreteInternalChannels n) 1 (concretePoissonCorrector n h)=_ at hl
+  rw [hl]
+  unfold concreteMomentumLift
+  exact neg_smul _ _
+
 end
 end PC631
