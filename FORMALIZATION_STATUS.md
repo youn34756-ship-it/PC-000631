@@ -972,3 +972,7 @@ Verified baseline: run 47498342530 completed the entire stage 78 build and audit
 ## Stage 81: identify any affine first moment
 
 The finite Dirichlet profile uniqueness and the actual Gramian source row compiled in run 47499291721; only the endpoint scalar synthesis in ConcreteMeanStationarity remained in that run. Stage 81 drafts the reverse affine-to-Lyapunov implication, exact mean profile harmonicity and uniqueness of every self-adjoint affine first moment, with no extra uniqueness hypothesis. Identification with a stationary law still requires a construction or a derivation from the original generator. Pending CI.
+
+## Stage 82: actual finite Poisson existence
+
+Constructs the scaled finite Dirichlet network linear map, derives injectivity from verified harmonic uniqueness and positivity, and obtains surjectivity from finite dimensionality. This supplies a canonical finite solution for every forcing, without a Poisson existence assumption. Pending CI. The continuum limit of forced minimizers and actual fourth-moment covariance remain separate.

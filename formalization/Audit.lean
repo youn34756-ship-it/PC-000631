@@ -820,3 +820,11 @@ import PC631
 #print axioms PC631.concreteAffineMean_representation
 #print axioms PC631.concreteMeanProfile_harmonic
 #print axioms PC631.concreteAffineMean_unique
+#print axioms PC631.networkLaplacian_add
+#print axioms PC631.networkLaplacian_smul
+#print axioms PC631.dirichletNetworkMap_injective
+#print axioms PC631.dirichletNetworkMap_surjective
+#print axioms PC631.network_poisson_exists
+#print axioms PC631.physicalPoissonScale_pos
+#print axioms PC631.concretePoisson_exists
+#print axioms PC631.canonicalConcretePoisson_spec
