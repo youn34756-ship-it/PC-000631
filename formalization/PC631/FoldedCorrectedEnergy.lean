@@ -39,7 +39,7 @@ theorem foldedCorrectedProfile_mode_energy (u : BoundedContinuousFunction PC631U
       congrArg Complex.re (foldedCircleCoeff_even u 1)
     unfold foldedModeEnergy
     rw [foldedCorrectedProfile_coeff]
-    simp only [he,if_true,neg_ne_zero,one_ne_zero,if_false,or_true,sub_zero,
+    simp only [he,if_true,hm0,hm1,if_false,or_true,sub_zero,
       integerFractionalWeight,Int.cast_neg,Int.cast_one,abs_neg,abs_one,Real.one_rpow,one_mul]
     rw [hcoeff]
     unfold correctedEnergyDelta
@@ -84,8 +84,8 @@ theorem foldedCorrectedProfile_spectralEnergy (u : BoundedContinuousFunction PC6
     summable_of_ne_finset_zero (s := T) (fun m hm => if_neg (fun he => hm ((hT m).2 he)))
   unfold foldedSpectralEnergy
   simp_rw [foldedCorrectedProfile_mode_energy u N hN]
-  change (∑' m : ℤ,(if m∈S then foldedModeEnergy u m else 0)+
-    (if m=1 ∨ m= -1 then d else 0))=_
+  change (∑' m : ℤ,((if m∈S then foldedModeEnergy u m else 0)+
+    (if m=1 ∨ m= -1 then d else 0)))=_
   rw [hs.tsum_add hs',hsum,hsum']
 
 theorem correctedFirstMode_limit (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -100,7 +100,8 @@ theorem correctedFirstMode_limit (u : BoundedContinuousFunction PC631UnitInterva
   change Tendsto (fun n => foldedSpectralTruncation u n 0) atTop (𝓝 0) at h0
   change Tendsto (fun n => foldedSpectralTruncation u n 1) atTop (𝓝 0) at h1
   have ht := (h0.sub h1).div_const (2:ℝ)
-  simpa only [correctedFirstMode,zero_sub,neg_zero,zero_div] using ht
+  change Tendsto (fun n : ℕ => (foldedSpectralTruncation u n 0-foldedSpectralTruncation u n 1)/2) atTop (𝓝 0)
+  simpa only [zero_sub,neg_zero,zero_div] using ht
 
 theorem foldedCorrectedProfile_spectralEnergy_limit
     (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -116,7 +117,8 @@ theorem foldedCorrectedProfile_spectralEnergy_limit
   have hdelta : Tendsto (correctedEnergyDelta u) atTop (𝓝 0) := by
     have h := (((tendsto_const_nhds (x := foldedRealCoeff u 1)).sub hd).pow 2).sub
       (tendsto_const_nhds (x := (foldedRealCoeff u 1)^2))
-    simpa only [correctedEnergyDelta,zero_div,sub_zero,sub_self] using h
+    change Tendsto (fun n : ℕ => (foldedRealCoeff u 1-correctedFirstMode u n/2)^2-(foldedRealCoeff u 1)^2) atTop (𝓝 0)
+    simpa only [zero_div,sub_zero,sub_self] using h
   have h := ht.add ((tendsto_const_nhds (x := (2:ℝ))).mul hdelta)
   rw [mul_zero,add_zero] at h
   apply Tendsto.congr' _ h
