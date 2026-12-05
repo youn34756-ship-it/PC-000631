@@ -64,8 +64,7 @@ theorem foldedTruncationCircle_coe (u : BoundedContinuousFunction PC631UnitInter
     foldedTruncationCircle u N (x:PhysicalCircle)=(foldedSpectralTruncation u N x:ℂ) := by
   unfold foldedTruncationCircle foldedSpectralTruncation
   simp only [Finset.sum_apply,circleCosineTerm_coe,foldedRealSeriesTerm]
-  push_cast
-  rfl
+  push_cast <;> rfl
 
 theorem foldedTruncationCircle_coeff (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) (m : ℤ) :
@@ -77,7 +76,8 @@ theorem foldedTruncationCircle_coeff (u : BoundedContinuousFunction PC631UnitInt
   have hi (k : ℤ) : Integrable (circleCosineTerm k (a k))
       (AddCircle.haarAddCircle : Measure PhysicalCircle) :=
     (circleCosineTerm_continuous k (a k)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hs := fourierCoeff.sum S (fun k => circleCosineTerm k (a k)) (fun k _ => hi k)
+  have hs := congrArg (fun q : ℤ → ℂ => q m)
+    (fourierCoeff.sum S (fun k => circleCosineTerm k (a k)) (fun k _ => hi k))
   change fourierCoeff (foldedTruncationCircle u N) m = (∑ k ∈ S,
     fourierCoeff (circleCosineTerm k (a k)) m) at hs
   rw [hs]
@@ -130,8 +130,7 @@ theorem foldedCorrectedCircle_coe (u : BoundedContinuousFunction PC631UnitInterv
     circleCosineTerm 0 _ (x:PhysicalCircle)-circleCosineTerm 1 _ (x:PhysicalCircle)=_
   rw [foldedTruncationCircle_coe,circleCosineTerm_coe,circleCosineTerm_coe]
   norm_num only [Int.cast_zero,Int.cast_one,mul_zero,zero_mul,mul_one,Real.cos_zero]
-  push_cast
-  rfl
+  push_cast <;> rfl
 
 theorem foldedCorrectedTruncation_even (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) (x : ℝ) :
@@ -155,6 +154,13 @@ theorem foldedCorrectedCircle_eq (u : BoundedContinuousFunction PC631UnitInterva
   · rw [abs_of_nonneg hp]
   · rw [abs_of_neg hn,foldedCorrectedTruncation_even]
 
+theorem pc631_fourierCoeff_sub {f g : PhysicalCircle → ℂ}
+    (hf : Integrable f (AddCircle.haarAddCircle : Measure PhysicalCircle))
+    (hg : Integrable g (AddCircle.haarAddCircle : Measure PhysicalCircle)) (m : ℤ) :
+    fourierCoeff (f-g) m=fourierCoeff f m-fourierCoeff g m := by
+  simpa [fourierCoeff, -fourier_apply] using
+    integral_sub (hf.fourier_smul (-m)) (hg.fourier_smul (-m))
+
 theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) (m : ℤ) :
     foldedRealCoeff (foldedCorrectedProfile u N) m =
@@ -174,7 +180,7 @@ theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInt
   unfold foldedRealCoeff
   rw [foldedCorrectedCircle_eq]
   change (fourierCoeff (f-g-h) m).re=_
-  rw [fourierCoeff.sub (hf.sub hg) hh,fourierCoeff.sub hf hg]
+  rw [pc631_fourierCoeff_sub (hf.sub hg) hh m,pc631_fourierCoeff_sub hf hg m]
   change (fourierCoeff (foldedTruncationCircle u N) m-
     fourierCoeff (circleCosineTerm 0 (correctedConstant u N)) m-
     fourierCoeff (circleCosineTerm 1 (correctedFirstMode u N)) m).re=_

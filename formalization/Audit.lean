@@ -904,3 +904,4 @@ import PC631
 #print axioms PC631.foldedCorrectedProfile_intervalEnergy_limit
 #print axioms PC631.sampledPhysicalPoisson_uniform_energy
 #print axioms PC631.sampledPhysicalPoisson_variational_subseq
+#print axioms PC631.pc631_fourierCoeff_sub
