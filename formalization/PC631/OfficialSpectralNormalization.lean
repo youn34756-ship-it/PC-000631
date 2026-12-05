@@ -42,7 +42,7 @@ theorem foldedRealCoeff_cosine_integral
       rw [foldedUnitReal_neg,show Real.pi*(n:ℝ)*(-x)=-(Real.pi*(n:ℝ)*x) by ring,Real.cos_neg]
     simpa only [hgneg,neg_zero] using h.symm
   have hsplit := intervalIntegral.integral_add_adjacent_intervals
-    (hg.intervalIntegrable (-1) 0) (hg.intervalIntegrable 0 1)
+    (hg.intervalIntegrable (μ := volume) (-1) 0) (hg.intervalIntegrable (μ := volume) 0 1)
   rw [hneg] at hsplit
   unfold foldedRealCoeff
   rw [fourierCoeff_eq_intervalIntegral (foldedCircle u) n (-1)]
@@ -50,7 +50,7 @@ theorem foldedRealCoeff_cosine_integral
   change ((1/2:ℝ) • (∫ x in (-1:ℝ)..1,f x)).re=_
   rw [show ((1/2:ℝ) • (∫ x in (-1:ℝ)..1,f x)).re=
       (1/2:ℝ)*(∫ x in (-1:ℝ)..1,f x).re by rfl]
-  have hre := Complex.reCLM.intervalIntegral_comp_comm (hf.intervalIntegrable (-1) 1)
+  have hre := Complex.reCLM.intervalIntegral_comp_comm (hf.intervalIntegrable (μ := volume) (-1) 1)
   change (∫ x in (-1:ℝ)..1,(f x).re)=(∫ x in (-1:ℝ)..1,f x).re at hre
   rw [← hre,he,← hsplit]
   change (1/2:ℝ)*((∫ x in (0:ℝ)..1,g x)+(∫ x in (0:ℝ)..1,g x))=∫ x in (0:ℝ)..1,g x
