@@ -88,12 +88,12 @@ theorem foldedTruncationCircle_coeff (u : BoundedContinuousFunction PC631UnitInt
     rw [circleCosineTerm_coeff]
     have h1 : (m=k) ↔ (k=m) := eq_comm
     have h2 : (m= -k) ↔ (k= -m) := by constructor <;> intro h <;> omega
-    rw [h1,h2]
+    simp only [h1,h2]
     split_ifs <;> ring
   simp_rw [ht]
   rw [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.sum_ite_eq']
   have hm : -m∈S ↔ m∈S := by dsimp [S]; simp only [Finset.mem_Icc]; omega
-  rw [hm]
+  simp only [hm]
   have he : a (-m)=a m := congrArg Complex.re (foldedCircleCoeff_even u m)
   rw [he]
   change _=if m∈S then (a m:ℂ) else 0
@@ -190,13 +190,13 @@ theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInt
   rw [foldedTruncationCircle_coeff,circleCosineTerm_coeff,circleCosineTerm_coeff]
   by_cases hm0 : m=0
   · subst m
-    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
   by_cases hm1 : m=1
   · subst m
-    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
   by_cases hmn : m= -1
   · subst m
-    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
   simp only [hm0,hm1,hmn,neg_zero,or_self,if_false,Complex.sub_re,Complex.mul_re]
   split_ifs <;> simp [foldedRealCoeff] <;> ring
 
