@@ -36,7 +36,9 @@ theorem pc631_rankOne_congruence (H : E →L[ℂ] E) (u : E) (c : ℝ)
   intro x
   change H (c • rankOne ℂ u u (H x))=c • rankOne ℂ (H u) (H u) x
   simp only [rankOne_apply,h]
-  rw [← Complex.ofReal_smul,← Complex.ofReal_smul,map_smul,map_smul]
+  change H ((c:ℂ) • (inner ℂ (H u) x • u))=
+    (c:ℂ) • (inner ℂ (H u) x • H u)
+  rw [map_smul,map_smul]
 
 theorem pc631_trace_rankOne_right (A : E →L[ℂ] E) (u : E) (c : ℝ) :
     pc631_realTrace (A*(c • rankOne ℂ u u))=c*(channelFunctional u u A).re := by
