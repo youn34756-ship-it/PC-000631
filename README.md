@@ -10,7 +10,7 @@ The accompanying working paper presents a nonconstructive disproof candidate for
 
 The argument derives an exact reciprocal network and finite-dimensional covariance equations, uses discrete Poisson correctors to identify a limiting weak covariance equation, and then compares its nonconstant source marginal with the constant marginal required by the conjecture. The final step addresses the pointwise quantifier using kernel continuity and Baire category. No numerical fit is used as a proof of the asymptotic claim.
 
-**Verification status:** research-stage analytical counterexample candidate. The finite-dimensional identity checks were run locally and passed. A first Lean 4.35.0 module now formalizes the finite-dimensional reflection identities used in the reduction; it does not formalize the thermodynamic limit or the full disproof. A GitHub Actions build and axiom audit are configured, but no successful run is claimed until the workflow reports a pass. No official checker verdict or acceptance is claimed. The candidate does not give an explicit violating pair of spatial points.
+**Verification status (2026-12-05):** research-stage analytical counterexample candidate, not a completed Lean disproof. The entire stage-78 library compiled successfully at commit [`1c38b415`](https://github.com/youn34756-ship-it/PC-000631/commit/1c38b41591b6894a654cc7db94abc6f4bb84ba6e). [CI run 47498342530](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47498342530) audited 1782 declarations under PC631, with dependencies restricted to propext, Classical.choice, and Quot.sound. This includes the physical conductance estimates, sharp continuum temperature and energy limits, source-row L1 convergence, source nonconstancy, Gramian partition, and canonical finite first-moment self-consistency. Subsequent trace and affine first-moment proof drafts are under CI. The stationary probability law, fourth-order weak covariance limit, and negation of the full original conjecture are not formally established. The official checker is configured for the affirmative theorem, not its negation; no official acceptance is claimed.
 
 ## Files
 
@@ -25,7 +25,7 @@ The argument derives an exact reciprocal network and finite-dimensional covarian
 | [supplementary/](supplementary/) | Supporting computations, earlier intermediate derivations and datasets |
 | [VERIFICATION.md](VERIFICATION.md) | Scope and limitations of the verification |
 | [FORMALIZATION_STATUS.md](FORMALIZATION_STATUS.md) | Exact scope of the staged Lean formalization |
-| [formalization/](formalization/) | Lean 4.35.0 project for finite-dimensional reflection identities |
+| [formalization/](formalization/) | Lean 4.35.0 staged formalization library (see status and CI) |
 | [.github/workflows/lean-formalization.yml](.github/workflows/lean-formalization.yml) | Remote Mathlib build and standard-axiom audit |
 | [requirements.txt](requirements.txt) | Reproduction dependencies |
 
@@ -50,6 +50,6 @@ On Windows PowerShell, set `$env:OPENBLAS_NUM_THREADS = "1"` before `python audi
 - Yohtaro Soga, [Physics Commons issue #17](https://github.com/OpenRSI-Foundation/physics-commons/issues/17): prior partial result on bath-temperature reduction and continuous inverse-kernel construction, explicitly leaving the microscopic covariance conjecture open.
 - Bernardin, Kannan, Lebowitz and Lukkarinen, [Harmonic systems with bulk noises](https://arxiv.org/abs/1110.5432).
 
-No novelty claim is made for the known temperature profile, mean heat-flow formulas, Gaussian-mixture methods, or previously published temperature reduction. Comprehensive priority review of the proposed disproof remains open.
+No novelty claim is made for the known temperature profile, mean heat-flow formulas, Gaussian-mixture methods, or previously published temperature reduction. A 2026-12-05 search of the official issues and pull requests found only the above partial submission; no competing complete disproof was located in the additional public searches. This is not a guarantee of priority or correctness.
 
 Research and drafting were assisted by ChatGPT. This archive does not assert any unconfirmed personal author name or grant a license on behalf of its owner.
