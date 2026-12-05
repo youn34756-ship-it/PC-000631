@@ -91,3 +91,4 @@ import PC631.OfficialTarget
 import PC631.ConcreteMeanIdentification
 import PC631.ConcretePoissonExistence
 import PC631.ConcretePoissonLift
+import PC631.ConcreteGramianEnergy

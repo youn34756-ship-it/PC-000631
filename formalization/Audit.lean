@@ -838,3 +838,15 @@ import PC631
 #print axioms PC631.concreteAdjointWeighted_scalar
 #print axioms PC631.concreteAdjointWeighted_row
 #print axioms PC631.concreteAdjointWeighted_lift
+#print axioms PC631.pc631_selfadjoint_shift
+#print axioms PC631.pc631_rankOne_congruence
+#print axioms PC631.pc631_trace_rankOne_right
+#print axioms PC631.pc631_trace_residual_quadratic
+#print axioms PC631.pc631_trace_residual_norm
+#print axioms PC631.pc631_trace_gramian_source_nonneg
+#print axioms PC631.pc631_trace_gramian_row
+#print axioms PC631.source_marginal_total_energy
+#print axioms PC631.concreteGramianSource_nonneg
+#print axioms PC631.concreteGramianSource_row_norm
+#print axioms PC631.concreteGramianResidual_energy
+#print axioms PC631.concreteGramianResidual_bound

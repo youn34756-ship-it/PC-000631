@@ -980,3 +980,7 @@ Constructs the scaled finite Dirichlet network linear map, derives injectivity f
 ## Stage 83: concrete adjoint Gramian lift
 
 Drafts the exact weighted adjoint Gramian Lyapunov equation and the physical conductance row identity, and instantiates the reflection drift using the sandwich identity only for the actual self-adjoint observable. This restriction is necessary: a real-part trace cannot replace a complex quadratic coefficient for arbitrary complex operators. Pending CI. Forced-profile convergence, stochastic fourth moments and the original theorem are still open.
+
+## Stage 84: positive source entries and exact residual energy
+
+Drafts the rank-one congruence and actual Gramian trace positivity, proves the total source marginal yields the exact residual-energy identity, and bounds each finite-channel residual by the network energy. This targets Eq. (5) and the deterministic source control in the manuscript. Pending CI; stochastic centered-moment bounds are not claimed.
