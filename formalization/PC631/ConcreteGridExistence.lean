@@ -310,7 +310,8 @@ theorem network_dirichlet_harmonic_unique {ι : Type*} [Fintype ι]
   rw [hwa,zero_sub,neg_sq] at hzero
   have hw : w i=0 := by
     have hs := (mul_eq_zero.mp hzero).resolve_left (hconn i hi).ne'
-    exact pow_eq_zero hs
+    have hmul : w i*w i=0 := by simpa only [pow_two] using hs
+    exact (mul_eq_zero.mp hmul).elim (fun h => h) (fun h => h)
   exact sub_eq_zero.mp hw
 
 theorem physicalGridConductance_left_pos (N : ℕ) (hN : 0<N)
@@ -320,6 +321,7 @@ theorem physicalGridConductance_left_pos (N : ℕ) (hN : 0<N)
     by_contra! h
     apply hi
     apply Fin.ext
+    change i.val=0
     omega
   have hb : i.val ≤ N := by have := i.isLt; omega
   have hr : 0<((i.val-0:ℕ):ℝ) := by exact_mod_cast (Nat.sub_pos_of_lt hi')
@@ -342,7 +344,7 @@ theorem canonicalPhysicalGridTemperature_unique (n : ℕ) (f : Fin (n+2) → ℝ
   · intro i hi hj
     have ha : 0 < i.val := by
       by_contra! h
-      exact hi (Fin.ext (by omega))
+      exact hi (Fin.ext (by change i.val=0; omega))
     have hb : i.val < n+1 := by
       by_contra! h
       have := i.isLt
@@ -351,7 +353,7 @@ theorem canonicalPhysicalGridTemperature_unique (n : ℕ) (f : Fin (n+2) → ℝ
   · intro i hi hj
     have ha : 0 < i.val := by
       by_contra! h
-      exact hi (Fin.ext (by omega))
+      exact hi (Fin.ext (by change i.val=0; omega))
     have hb : i.val < n+1 := by
       by_contra! h
       have := i.isLt
