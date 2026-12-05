@@ -121,7 +121,7 @@ theorem foldedCorrectedProfile_spectralEnergy_limit
   have hdelta : Tendsto (correctedEnergyDelta u) atTop (𝓝 0) := by
     have h := (((tendsto_const_nhds (x := foldedRealCoeff u 1)).sub hd).pow 2).sub
       (tendsto_const_nhds (x := (foldedRealCoeff u 1)^2))
-    simpa [correctedEnergyDelta] using h
+    exact h
   have h := ht.add ((tendsto_const_nhds (x := (2:ℝ))).mul hdelta)
   rw [mul_zero,add_zero] at h
   apply Tendsto.congr' _ h
