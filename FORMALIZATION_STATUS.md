@@ -1000,3 +1000,7 @@ Drafts the cosine coefficient identification by integrating the even period-two 
 ## Stage 88: forced variational comparison in the continuum
 
 Drafts the exact cell integral identity and convergence of the forcing pairing, specializes the actual finite minimization principle to sampled forcing, and derives the continuum cluster comparison against Lipschitz zero-boundary tests by the established recovery and Fatou inequalities. Pending CI. Identification with the official resolvent and the stochastic limit are not established.
+
+## Stage 89: finite-energy Fourier approximation with exact boundary correction
+
+Drafts absolute coefficient summability, uniform convergence of symmetric trigonometric truncations, their Lipschitz bounds, and correction of both endpoint values using the constant and first cosine modes. Pending CI. Spectral-energy convergence of the corrected truncations is still to be proved.

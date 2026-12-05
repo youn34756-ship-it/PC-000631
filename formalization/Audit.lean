@@ -875,3 +875,13 @@ import PC631
 #print axioms PC631.physicalGridForcing_sampled_limit
 #print axioms PC631.concretePoisson_forcing_minimizes
 #print axioms PC631.physicalForced_cluster_variational
+#print axioms PC631.foldedRealCoeff_abs_summable
+#print axioms PC631.pc631_symmetric_intervals_tendsto
+#print axioms PC631.foldedSpectralTruncation_uniform
+#print axioms PC631.foldedSpectralTruncation_continuous
+#print axioms PC631.foldedSpectralTruncation_even
+#print axioms PC631.foldedTruncationLipConstant_nonneg
+#print axioms PC631.foldedSpectralTruncation_lipschitz
+#print axioms PC631.foldedCorrectedTruncation_zero
+#print axioms PC631.foldedCorrectedTruncation_one
+#print axioms PC631.foldedCorrectedTruncation_uniform
