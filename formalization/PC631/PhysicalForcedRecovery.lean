@@ -18,7 +18,7 @@ theorem foldedCorrectedTruncation_lipschitz_exists
     ∃ L : NNReal,LipschitzWith L (foldedCorrectedTruncation u N) := by
   let A := foldedTruncationLipConstant u N
   let d := correctedFirstMode u N
-  let L : NNReal := ⟨A+|d|*Real.pi,
+  let L : NNReal := ⟨A + |d| * Real.pi,
     add_nonneg (foldedTruncationLipConstant_nonneg u N)
       (mul_nonneg (abs_nonneg _) Real.pi_pos.le)⟩
   refine ⟨L,LipschitzWith.of_dist_le_mul ?_⟩
@@ -156,7 +156,7 @@ theorem physicalForced_all_finite_competitors
       (foldedCorrectedProfile_intervalEnergy_limit v hv hv0 hv1)).sub
       ((tendsto_const_nhds (x := (4:ℝ))).mul
         (foldedCorrected_forcing_limit v h B hh hB hb hv hv0 hv1))
-  apply le_of_tendsto hlim
+  apply ge_of_tendsto hlim
   filter_upwards [eventually_gt_atTop (0:ℕ)] with N hN
   let w := foldedCorrectedTruncation v N
   obtain ⟨L,hL⟩ := foldedCorrectedTruncation_lipschitz_exists v N
