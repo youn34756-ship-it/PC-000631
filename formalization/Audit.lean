@@ -1033,3 +1033,18 @@ example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms PC631.official_cutoff_generator_measurable
 
 #print axioms PC631.official_update_continuous
+
+-- Actual generator growth and extension to controlled smooth tests.
+#print axioms PC631.pc631GrowthWeight_nonneg
+#print axioms PC631.pc631_coordinate_abs_le_norm
+#print axioms PC631.pc631_qFixed_abs_le_norm
+#print axioms PC631.pc631_force_abs_le_norm
+#print axioms PC631.pc631_swap_norm_le
+#print axioms PC631.pc631_swap_growth_le
+#print axioms PC631.pc631_cutoff_first_bound
+#print axioms PC631.pc631_cutoff_weighted_first_bound
+#print axioms PC631.pc631_cutoff_second_bound
+#print axioms PC631.official_cutoff_quartic_control
+#print axioms PC631.pc631GeneratorGrowthFactor_nonneg
+#print axioms PC631.official_generator_growth_bound
+#print axioms PC631.official_generator_mean_of_quartic_control

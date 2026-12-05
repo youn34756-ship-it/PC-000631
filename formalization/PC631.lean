@@ -113,3 +113,4 @@ import PC631.OfficialGeneratorLocality
 import PC631.OfficialCutoffDerivativeBounds
 import PC631.OfficialGeneratorDomination
 import PC631.OfficialGeneratorProduct
+import PC631.OfficialQuarticControl
