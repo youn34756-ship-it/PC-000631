@@ -88,9 +88,9 @@ theorem chainPhysicalChannel_self_inner (n a : ℕ) (ha : a≤n+1) :
     inner ℂ (chainPhysicalChannel n a) (chainPhysicalChannel n a)=1 := by
   by_cases h0 : a=0
   · subst a
-    simp [chainPhysicalChannel,concreteSite_inner_site]
+    rw [chainPhysicalChannel,if_pos rfl,concreteSite_inner_site,if_pos rfl]
   by_cases hN : a=n+1
-  · simp [chainPhysicalChannel,h0,hN,concreteSite_inner_site]
+  · rw [chainPhysicalChannel,if_neg h0,if_pos hN,concreteSite_inner_site,if_pos rfl]
   simp only [chainPhysicalChannel,if_neg h0,if_neg hN,chainPaddedBond]
   rw [chainPaddedSite_interior n a (by omega) (by omega),
     chainPaddedSite_interior n (a+1) (by omega) (by omega)]
@@ -104,10 +104,10 @@ theorem chainPhysicalChannel_self_inner (n a : ℕ) (ha : a≤n+1) :
   change inner ℂ (normalizedDifference (chainMomentumSite n i) (chainMomentumSite n j))
     (normalizedDifference (chainMomentumSite n i) (chainMomentumSite n j))=1
   apply pc631_normalizedDifference_self
-  · simp [concreteSite_inner_site]
-  · simp [concreteSite_inner_site]
-  · simp [concreteSite_inner_site,hij]
-  · simp [concreteSite_inner_site,Ne.symm hij]
+  · rw [concreteSite_inner_site,if_pos rfl]
+  · rw [concreteSite_inner_site,if_pos rfl]
+  · rw [concreteSite_inner_site,if_neg hij]
+  · rw [concreteSite_inner_site,if_neg (Ne.symm hij)]
 
 theorem chainPhysicalWeight_pos (n a : ℕ) : 0<chainPhysicalWeight n a := by
   unfold chainPhysicalWeight
@@ -157,7 +157,7 @@ theorem concreteGramianMean_self_consistent (n : ℕ) (θ : Fin (n+2) → ℝ) (
   let q := (channelFunctional (chainPhysicalChannel n a.val) (chainPhysicalChannel n a.val)
       (concreteGramianMean n θ)).re
   have hsum : (∑ b,concretePhysicalConductance n a.val b.val*(θ a-θ b)) =
-      θ a*(∑ b,concretePhysicalConductance n a.val b.val)-
+      θ a*(∑ b : Fin (n+2),concretePhysicalConductance n a.val b.val)-
         ∑ b,θ b*concretePhysicalConductance n a.val b.val := by
     rw [Finset.mul_sum,← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
