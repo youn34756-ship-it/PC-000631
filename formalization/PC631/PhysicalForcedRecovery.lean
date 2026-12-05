@@ -47,7 +47,7 @@ theorem foldedCorrectedTruncation_lipschitz_exists
     _ ≤ |p x-p y|+|d*(Real.cos (Real.pi*x)-Real.cos (Real.pi*y))| := by
       simpa only [sub_zero,zero_sub,abs_neg] using
         abs_sub_le (p x-p y) 0 (d*(Real.cos (Real.pi*x)-Real.cos (Real.pi*y)))
-    _ ≤ A*|x-y|+(|d|*Real.pi)*|x-y| := add_le_add hp hd
+    _ ≤ A*|x-y|+(|d| * Real.pi) * |x-y| := add_le_add hp hd
     _ = _ := by ring
 
 /-- Any real representative agreeing on the closed interval has
