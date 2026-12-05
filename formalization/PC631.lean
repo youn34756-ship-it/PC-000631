@@ -93,3 +93,4 @@ import PC631.ConcretePoissonExistence
 import PC631.ConcretePoissonLift
 import PC631.ConcreteGramianEnergy
 import PC631.ConcretePoissonBounds
+import PC631.ConcretePoissonCompactness

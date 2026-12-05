@@ -988,3 +988,7 @@ Drafts the rank-one congruence and actual Gramian trace positivity, proves the t
 ## Stage 85: uniform physical Poisson bounds and exact scaled lift
 
 Run 47500660863 compiled the finite affine mean uniqueness and finite Poisson existence modules, but not the entire build. Stage 85 drafts the scaled Poisson drift with the canonical finite solution and the uniform energy bound from the actual finite pairing and the verified discrete Morrey inequality. Pending CI. No stationary probability measure or weak covariance limit is claimed.
+
+## Stage 86: compactness of forced profiles
+
+Reuses the established grid Morrey and Arzela-Ascoli proof for homogeneous boundary data and applies it to the actual bounded-forcing Poisson solutions on arbitrary diverging meshes. Pending CI. The limit is not yet identified with the continuum forced resolvent.

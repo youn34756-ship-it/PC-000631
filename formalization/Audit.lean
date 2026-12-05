@@ -860,3 +860,5 @@ import PC631
 #print axioms PC631.concretePoisson_node_bound
 #print axioms PC631.pc631_energy_sqrt_bound
 #print axioms PC631.concretePoisson_uniform_energy
+#print axioms PC631.concreteGrid_zero_boundary_uniform_subseq_mesh
+#print axioms PC631.concretePoisson_uniform_subseq
