@@ -968,3 +968,7 @@ Run 47408307848 compiled stages 73 and 75, including the full physical source ro
 ## Stage 80: exact affine reflection-drift first moment
 
 Verified baseline: run 47498342530 completed the entire stage 78 build and audited 1782 declarations within the three standard axioms. Stage 80 drafts Gramian self-adjointness, real channel quadratic evaluations, rank-one sandwiching and the full affine first-moment equation in the restored bare drift, with the canonical harmonic profile. The exact source row L1 connection is also submitted in 65713ca. Pending CI. Neither the actual invariant probability law nor the weak fourth-order covariance limit has been constructed here.
+
+## Stage 81: identify any affine first moment
+
+The finite Dirichlet profile uniqueness and the actual Gramian source row compiled in run 47499291721; only the endpoint scalar synthesis in ConcreteMeanStationarity remained in that run. Stage 81 drafts the reverse affine-to-Lyapunov implication, exact mean profile harmonicity and uniqueness of every self-adjoint affine first moment, with no extra uniqueness hypothesis. Identification with a stationary law still requires a construction or a derivation from the original generator. Pending CI.

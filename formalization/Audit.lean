@@ -812,3 +812,11 @@ import PC631
 #print axioms PC631.pc631_weighted_projector_endpoint_sum
 #print axioms PC631.pc631_affine_equation_of_sandwich
 #print axioms PC631.pc631_endpoint_projector_one
+#print axioms PC631.pc631_affine_lyapunov_of_equation
+#print axioms PC631.concreteMeanProfile_left
+#print axioms PC631.concreteMeanProfile_right
+#print axioms PC631.concreteMeanProfile_interior
+#print axioms PC631.concreteWeightedProjector_endpoint_decomposition
+#print axioms PC631.concreteAffineMean_representation
+#print axioms PC631.concreteMeanProfile_harmonic
+#print axioms PC631.concreteAffineMean_unique
