@@ -64,7 +64,9 @@ theorem physicalSourceDensity_no_constant_marginal (a : ℝ)
     filter_upwards [ae_restrict_mem hSc] with x hx
     exact neg_nonneg.mpr (le_of_lt (lt_of_not_ge hx))
   have hnegIntegral : (∫ x in Sᶜ,-g x ∂μ)=0 := by
-    rw [integral_neg,hzeroG Sᶜ hSc]
+    calc
+      _ = -(∫ x in Sᶜ,g x ∂μ) := by rw [integral_neg]
+      _ = 0 := by rw [hzeroG Sᶜ hSc]; simp
   have hnegZero : (fun x => -g x)=ᵐ[μ.restrict Sᶜ] 0 :=
     (setIntegral_eq_zero_iff_of_nonneg_ae hneg hg.neg.integrableOn).mp
       hnegIntegral
