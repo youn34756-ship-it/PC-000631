@@ -862,3 +862,5 @@ import PC631
 #print axioms PC631.concretePoisson_uniform_energy
 #print axioms PC631.concreteGrid_zero_boundary_uniform_subseq_mesh
 #print axioms PC631.concretePoisson_uniform_subseq
+#print axioms PC631.concretePoisson_minimizes
+#print axioms PC631.concretePoissonExtension_minimizes

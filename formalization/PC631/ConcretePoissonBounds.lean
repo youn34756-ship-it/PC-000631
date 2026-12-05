@@ -130,5 +130,72 @@ theorem concretePoisson_uniform_energy (n : ℕ) (h : Fin (n+2) → ℝ)
   exact pc631_energy_sqrt_bound E concreteConductanceLowerConstant (480*B)
     hE concreteConductanceLowerConstant_pos (by positivity) hE'
 
+
+/-- The exact minimization principle for the forced Dirichlet network.
+The perturbation vanishes at the two reservoir nodes. -/
+theorem concretePoisson_minimizes (n : ℕ) (h v : Fin (n+2) → ℝ)
+    (hv0 : v 0=0) (hv1 : v (Fin.last (n+1))=0) :
+    physicalPoissonScale n*networkEnergy (physicalGridConductance (n+1))
+      (canonicalConcretePoisson n h)-2*(∑ a,h a*canonicalConcretePoisson n h a) ≤
+    physicalPoissonScale n*networkEnergy (physicalGridConductance (n+1)) v-
+      2*(∑ a,h a*v a) := by
+  classical
+  let g := physicalGridConductance (n+1)
+  let f := canonicalConcretePoisson n h
+  let I : Finset (Fin (n+2)) := Finset.univ.filter (fun a => 0 < a.val ∧ a.val < n+1)
+  let w := v-f
+  have hstat (a : Fin (n+2)) (ha : a∈I) :
+      physicalPoissonScale n*networkLaplacian g f a=h a := by
+    have hi := (Finset.mem_filter.mp ha).2
+    exact (canonicalConcretePoisson_spec n h).2.2 a hi.1 hi.2
+  have hboundary (a : Fin (n+2)) (ha : a∉I) : w a=0 := by
+    have hnot : ¬(0 < a.val ∧ a.val < n+1) := by
+      intro hh
+      exact ha (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hh⟩)
+    have hval := a.isLt
+    have he : a.val=0 ∨ a.val=n+1 := by omega
+    rcases he with he | he
+    · have ha0 : a=0 := Fin.ext he
+      rw [ha0]
+      change v 0-f 0=0
+      rw [hv0,(canonicalConcretePoisson_spec n h).1,sub_self]
+    · have ha1 : a=Fin.last (n+1) := Fin.ext he
+      rw [ha1]
+      change v (Fin.last (n+1))-f (Fin.last (n+1))=0
+      rw [hv1,(canonicalConcretePoisson_spec n h).2.1,sub_self]
+  have hm := network_poisson_minimizes g f w h I (physicalPoissonScale n)
+    (physicalPoissonScale_pos n).le (physicalGridConductance_nonneg (n+1))
+    (physicalGridConductance_symm (n+1) (by omega)) hstat hboundary
+  have hw : f+w=v := by dsimp [w]; abel
+  rw [hw] at hm
+  exact hm
+
+/-- The finite sum in the forcing term has exactly the normalization
+used in the continuum variational functional. -/
+theorem concretePoissonExtension_minimizes (n : ℕ) (h : Fin (n+2) → ℝ)
+    (v : ℕ → ℝ) (hv0 : v 0=0) (hv1 : v (n+1)=0) :
+    concreteFullGridEnergy (n+1) (concretePoissonExtension n h)-
+      (2/((n+1:ℕ):ℝ))*(∑ a : Fin (n+2),h a*concretePoissonExtension n h a.val) ≤
+    concreteFullGridEnergy (n+1) v-
+      (2/((n+1:ℕ):ℝ))*(∑ a : Fin (n+2),h a*v a.val) := by
+  let N : ℝ := ((n+1:ℕ):ℝ)
+  have hN : 0<N := by dsimp [N]; positivity
+  have hf : (fun a : Fin (n+2) => concretePoissonExtension n h a.val)=
+      canonicalConcretePoisson n h := funext (concretePoissonExtension_node n h)
+  have hm := concretePoisson_minimizes n h (fun a => v a.val) hv0 hv1
+  rw [concreteFullGridEnergy_eq_networkEnergy _ _ (by omega),
+      concreteFullGridEnergy_eq_networkEnergy _ _ (by omega),hf]
+  simp_rw [concretePoissonExtension_node]
+  apply (mul_le_mul_left₀ hN).mp
+  change N*(Real.sqrt N*networkEnergy (physicalGridConductance (n+1)) (canonicalConcretePoisson n h)-
+      2/N*(∑ a,h a*canonicalConcretePoisson n h a))≤
+    N*(Real.sqrt N*networkEnergy (physicalGridConductance (n+1)) (fun a => v a.val)-
+      2/N*(∑ a : Fin (n+2),h a*v a.val))
+  have hscale : physicalPoissonScale n=N*Real.sqrt N := rfl
+  rw [hscale] at hm
+  have hc : N*(2/N)=2 := by field_simp
+  rw [mul_sub,mul_sub,← mul_assoc,← mul_assoc,← mul_assoc,← mul_assoc,hc,hc]
+  exact hm
+
 end
 end PC631
