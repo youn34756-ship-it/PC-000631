@@ -1010,3 +1010,24 @@ example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms PC631.official_cutoff_partial_bounds
 #print axioms PC631.official_phase_growth_integrable
 #print axioms PC631.official_generator_mean_of_cutoff_domination
+
+-- Exact coordinate derivatives, product rules and generator measurability.
+#print axioms PC631.pc631_update_hasDerivAt
+#print axioms PC631.pc631_qSlice_hasDerivAt
+#print axioms PC631.pc631_pSlice_hasDerivAt
+#print axioms PC631.official_partialQ_eq_fderiv
+#print axioms PC631.official_partialP_eq_fderiv
+#print axioms PC631.official_partialQ_smooth
+#print axioms PC631.official_partialP_smooth
+#print axioms PC631.official_partialPP_eq_partialP
+#print axioms PC631.official_partialPP_smooth
+#print axioms PC631.official_swap_continuous
+#print axioms PC631.official_generator_continuous
+#print axioms PC631.pc631_update_smooth
+#print axioms PC631.pc631_qSlice_smooth
+#print axioms PC631.pc631_pSlice_smooth
+#print axioms PC631.pc631_deriv2_mul
+#print axioms PC631.official_partialQ_mul
+#print axioms PC631.official_partialP_mul
+#print axioms PC631.official_partialPP_mul
+#print axioms PC631.official_cutoff_generator_measurable

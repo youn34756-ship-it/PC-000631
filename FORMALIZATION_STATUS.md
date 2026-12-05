@@ -1065,3 +1065,7 @@ Drafts exact scalar bump derivative support, bounded first and second derivative
 ## Stage 104: repair the cutoff norm rewrite
 
 Stage 102 CI run 47538420678 compiled `SmoothTarget` and `OfficialPhaseMoments`. It stopped at two beta-reduction/rewrite errors in `OfficialPhaseCutoff`, before the locality and derivative modules could be checked. Insert explicit definitional changes for the two maximum-coordinate witnesses, following the already compiled phase fourth-moment proof. Also simplify two anticipated elaboration fragilities in stage 103. Pending CI; no new aggregate pass is claimed.
+
+## Stage 105: exact generator differentiation and measurability
+
+Drafts the coordinate slice derivatives, identification with the actual Fréchet derivatives, smoothness of all original partials, continuity and measurability of the physical generator, and exact first and second derivative product rules. This addresses the measurability premise of stage 103 and supplies the algebra for the uniform polynomial-generator bound. Pending CI. No extension to polynomial stationarity is asserted until the bound is verified.
