@@ -786,3 +786,5 @@ import PC631
 #print axioms PC631.concreteTrace_adjoint_reciprocal
 #print axioms PC631.concreteTrace_mean
 #print axioms PC631.concreteGramianSource_marginal
+#print axioms PC631.canonicalConcreteGramianSourceRow_eq
+#print axioms PC631.canonicalConcreteGramianSourceRow_L1_limit

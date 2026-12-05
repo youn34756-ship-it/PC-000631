@@ -1,5 +1,6 @@
 import PC631.ConcreteGramianMean
 import PC631.GramianMarginal
+import PC631.PhysicalSourceLimit
 
 /-!
 # Actual trace and reciprocal source marginal
@@ -10,8 +11,8 @@ actual conductances supply the adjoint scalar identities. This avoids
 introducing momentum reversal as an additional hypothesis.
 -/
 
-open InnerProductSpace NormedSpace
-open scoped BigOperators ComplexInnerProductSpace
+open InnerProductSpace NormedSpace MeasureTheory Filter Set
+open scoped BigOperators ComplexInnerProductSpace Topology
 
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
@@ -123,6 +124,54 @@ theorem concreteGramianSource_marginal (n : ℕ) (θ : Fin (n+2) → ℝ) (a : F
     (concreteTrace_adjoint_reciprocal n) (concreteTrace_mean n θ) a
   simp_rw [concreteTrace_adjoint_projector] at hm
   exact hm
+
+
+/-- The scaled symmetrized microscopic source row, with the precise
+interior floor-cell convention and the full set of bath and bond
+channels in the sum. -/
+def canonicalConcreteGramianSourceRow (n : ℕ) (x : ℝ) : ℝ :=
+  if hx : x∈Set.Ioo (0:ℝ) 1 then
+    let a : Fin (n+2) := ⟨conductanceFloor (n+1) x,
+      lt_trans (conductanceFloor_lt_mesh (n+1) x (by omega) hx.1.le hx.2) (by omega)⟩
+    let θ : Fin (n+2) → ℝ := fun b => canonicalPhysicalGridTemperature n b.val
+    ((n+1:ℕ):ℝ)*Real.sqrt ((n+1:ℕ):ℝ)*
+      (∑ b,concreteGramianSource n θ a b+concreteGramianSource n θ b a)
+  else 0
+
+theorem canonicalConcreteGramianSourceRow_eq (n : ℕ) (x : ℝ)
+    (hx : x∈Set.Ioo (0:ℝ) 1) :
+    canonicalConcreteGramianSourceRow n x=
+      physicalFullRowDensity (n+1) (canonicalPhysicalGridTemperature n) x := by
+  unfold canonicalConcreteGramianSourceRow
+  rw [dif_pos hx]
+  dsimp only
+  rw [concreteGramianSource_marginal]
+  unfold physicalFullRowDensity
+  congr 1
+  let f := canonicalPhysicalGridTemperature n
+  let a := conductanceFloor (n+1) x
+  change (∑ b : Fin (n+2),(f a-f b.val)^2*concretePhysicalConductance n a b.val)=
+    ∑ b ∈ Finset.range (n+1+1),concreteEdgeEnergy (n+1) f a b
+  rw [pc631_sum_fin_eq_range (n+2) (fun b => (f a-f b)^2*concretePhysicalConductance n a b)]
+  apply Finset.sum_congr rfl
+  intro b _
+  unfold concreteEdgeEnergy
+  rw [Nat.add_sub_cancel]
+  ring
+
+/-- A full source marginal limit with no externally supplied network
+or continuum source assumptions, for the canonical self-consistent
+finite first moment. This is not yet the stochastic fourth moment. -/
+theorem canonicalConcreteGramianSourceRow_L1_limit :
+    Filter.Tendsto (fun n => ∫ x in Set.Ioo (0:ℝ) 1,
+      |canonicalConcreteGramianSourceRow n x-physicalSourceDensity x|)
+      Filter.atTop (𝓝 0) := by
+  apply Filter.Tendsto.congr' _ canonicalPhysicalFullRowDensity_limit
+  apply Filter.Eventually.of_forall
+  intro n
+  apply integral_congr_ae
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+  rw [canonicalConcreteGramianSourceRow_eq n x hx]
 
 end
 end PC631
