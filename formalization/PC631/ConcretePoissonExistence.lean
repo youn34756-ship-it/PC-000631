@@ -57,8 +57,8 @@ theorem dirichletNetworkMap_injective (g : ι → ι → ℝ) (L R : ι) (s : �
     (if L=L ∨ L=R then v L else s*networkLaplacian g v L) at hl
   change (if R=L ∨ R=R then f R else s*networkLaplacian g f R)=
     (if R=L ∨ R=R then v R else s*networkLaplacian g v R) at hr
-  simp only [if_pos (show L=L ∨ L=R from Or.inl rfl)] at hl
-  simp only [if_pos (show R=L ∨ R=R from Or.inr rfl)] at hr
+  simp at hl
+  simp at hr
   have hw : w=(0:ι→ℝ) := by
     apply network_dirichlet_harmonic_unique g w 0 L R hg hsym hconn
     · exact sub_eq_zero.mpr hl
@@ -91,11 +91,11 @@ theorem network_poisson_exists (g : ι → ι → ℝ) (L R : ι) (s : ℝ)
   · have he := congrFun hf L
     change (if L=L ∨ L=R then f L else s*networkLaplacian g f L)=
       (if L=L ∨ L=R then 0 else h L) at he
-    simpa only [if_pos (show L=L ∨ L=R from Or.inl rfl)] using he
+    simpa using he
   · have he := congrFun hf R
     change (if R=L ∨ R=R then f R else s*networkLaplacian g f R)=
       (if R=L ∨ R=R then 0 else h R) at he
-    simpa only [if_pos (show R=L ∨ R=R from Or.inr rfl)] using he
+    simpa using he
   · intro a ha hb
     have he := congrFun hf a
     change (if a=L ∨ a=R then f a else s*networkLaplacian g f a)=
