@@ -184,8 +184,8 @@ theorem pc631_scaled_lift {ι R : Type*} [Fintype ι] [Ring R] [Algebra ℝ R]
     (hH : exchangeAdjoint F Ft P I 1 H=(-2:ℝ) • ∑ a ∈ I,ell a • P a)
     (hpoisson : ∀ a∈I,s*ell a=h a) :
     s • exchangeAdjoint F Ft P I 1 ((1/(2*r)) • H)=
-      -(1/r) • ∑ a ∈ I,h a • P a := by
-  rw [exchangeAdjoint_smul,hH]
+      -((1/r) • ∑ a ∈ I,h a • P a) := by
+  rw [← neg_smul,exchangeAdjoint_smul,hH]
   simp only [smul_smul,Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro a ha
@@ -237,9 +237,7 @@ theorem concretePoissonCorrector_exact_drift (n : ℕ) (h : Fin (n+2) → ℝ) :
   change physicalPoissonScale n • exchangeAdjoint
     (concreteBareGenerator n) (star (concreteBareGenerator n))
     (concreteUnitProjector n) (concreteInternalChannels n) 1 (concretePoissonCorrector n h)=_ at hl
-  rw [hl]
-  unfold concreteMomentumLift
-  exact neg_smul _ _
+  exact hl
 
 end
 end PC631
