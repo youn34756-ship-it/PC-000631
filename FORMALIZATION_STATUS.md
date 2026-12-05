@@ -964,3 +964,7 @@ Stage 70 and stage 77 compiled in runs 47405061698 and 47406776992, respectively
 ## Stage 79: concrete cyclic trace and source marginal
 
 Run 47408307848 compiled stages 73 and 75, including the full physical source row limit and unconditional continuum source nonconstancy. The remaining stage 78 elaboration errors were addressed in 1c38b41. ConcreteGramianSource.lean now drafts the actual real-part complex trace, identifies the adjoint pairing directly from dual Lyapunov equations and previously proved concrete conductance symmetry, and instantiates the finite source marginal identity with no independent reversal premise. Pending CI; not yet the stationary-measure covariance theorem.
+
+## Stage 80: exact affine reflection-drift first moment
+
+Verified baseline: run 47498342530 completed the entire stage 78 build and audited 1782 declarations within the three standard axioms. Stage 80 drafts Gramian self-adjointness, real channel quadratic evaluations, rank-one sandwiching and the full affine first-moment equation in the restored bare drift, with the canonical harmonic profile. The exact source row L1 connection is also submitted in 65713ca. Pending CI. Neither the actual invariant probability law nor the weak fourth-order covariance limit has been constructed here.

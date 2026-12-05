@@ -788,3 +788,15 @@ import PC631
 #print axioms PC631.concreteGramianSource_marginal
 #print axioms PC631.canonicalConcreteGramianSourceRow_eq
 #print axioms PC631.canonicalConcreteGramianSourceRow_L1_limit
+#print axioms PC631.pc631_rankOne_selfadjoint
+#print axioms PC631.pc631_gramian_selfadjoint
+#print axioms PC631.pc631_gramian_weighted_selfadjoint
+#print axioms PC631.pc631_channelFunctional_real_of_selfadjoint
+#print axioms PC631.pc631_rankOne_sandwich_selfadjoint
+#print axioms PC631.concreteGramianMean_selfadjoint
+#print axioms PC631.concreteBareGenerator_adjoint
+#print axioms PC631.concreteWeightedProjector_internal
+#print axioms PC631.concreteWeightedProjector_left
+#print axioms PC631.concreteWeightedProjector_right
+#print axioms PC631.concreteCanonicalMean_weighted_decomposition
+#print axioms PC631.concreteCanonicalMean_affine_equation
