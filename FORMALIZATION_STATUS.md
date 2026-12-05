@@ -1012,3 +1012,7 @@ Drafts the exact finite Fourier coefficients of general real cosine polynomials 
 ## Stage 91: recovery in the actual physical form
 
 Drafts the exact spectral energy of the corrected Fourier truncations and proves its convergence, using the vanishing first-mode correction and the summability of the original energy. Transfers this convergence to the actual image-kernel interval form. Pending CI, including the preceding coefficient lemmas.
+
+## Stage 92: full finite-energy forced comparison
+
+Drafts the Lipschitz bounds and forcing-integral convergence of explicit endpoint-corrected Fourier approximants, and uses the energy recovery to extend the physical Poisson cluster minimization to all continuous zero-boundary finite-energy competitors. No density assumption is added. Pending CI; the official inverse-kernel identification and stochastic fourth-moment limit remain separate.

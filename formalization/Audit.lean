@@ -907,3 +907,8 @@ import PC631
 #print axioms PC631.pc631_fourierCoeff_sub
 #print axioms PC631.official_folded_dirichlet
 #print axioms PC631.physicalIntervalEnergy_eq_official
+#print axioms PC631.foldedCorrectedTruncation_lipschitz_exists
+#print axioms PC631.physicalRepresentative_integral_le
+#print axioms PC631.foldedCorrectedProfile_finite
+#print axioms PC631.foldedCorrected_forcing_limit
+#print axioms PC631.physicalForced_all_finite_competitors
