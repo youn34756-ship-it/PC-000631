@@ -98,3 +98,4 @@ import PC631.OfficialSpectralNormalization
 import PC631.ConcreteForcedVariational
 import PC631.FoldedSpectralApproximation
 import PC631.FoldedCorrectedCoefficients
+import PC631.FoldedCorrectedEnergy

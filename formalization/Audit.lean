@@ -896,3 +896,9 @@ import PC631
 #print axioms PC631.foldedCorrectedTruncation_even
 #print axioms PC631.foldedCorrectedCircle_eq
 #print axioms PC631.foldedCorrectedProfile_coeff
+#print axioms PC631.foldedCorrectedProfile_mode_energy
+#print axioms PC631.foldedCorrectedProfile_mode_summable
+#print axioms PC631.foldedCorrectedProfile_spectralEnergy
+#print axioms PC631.correctedFirstMode_limit
+#print axioms PC631.foldedCorrectedProfile_spectralEnergy_limit
+#print axioms PC631.foldedCorrectedProfile_intervalEnergy_limit
