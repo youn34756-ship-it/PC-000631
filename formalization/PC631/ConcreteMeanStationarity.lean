@@ -92,7 +92,7 @@ theorem pc631_star_add_projectors {ι : Type*}
       star F+(2:ℝ) • ∑ a ∈ I,rankOne ℂ (u a) (u a) := by
   simp only [star_add,star_smul,star_trivial,star_sum,pc631_rankOne_selfadjoint]
 
-theorem pc631_weighted_projector_endpoint_sum {ι : Type*} [Fintype ι]
+theorem pc631_weighted_projector_endpoint_sum {ι : Type*} [Fintype ι] [DecidableEq ι]
     (I : Finset ι) (L R : ι) (P Q : ι → E →L[ℂ] E) (θ : ι → ℝ)
     (h0 : L∉I) (h1 : R∉insert L I) (hall : Finset.univ=insert R (insert L I))
     (hθ0 : θ L=1) (hθ1 : θ R=0) (hP0 : P L=Q L)
@@ -114,7 +114,9 @@ theorem pc631_affine_equation_of_sandwich {ι : Type*} [Fintype ι]
       (F+(2:ℝ) • ∑ a ∈ I,P a) P I 1 M+(2:ℝ) • P L=0 := by
   have hsum : (∑ a ∈ I,P a*M*P a)=∑ a ∈ I,θ a • P a :=
     Finset.sum_congr rfl hsand
-  rw [exchangeAdjoint_damped,mul_one,add_sub_cancel_right,add_sub_cancel_right,hsum,hM]
+  rw [exchangeAdjoint_damped]
+  simp only [mul_one,add_sub_cancel_right]
+  rw [hsum,hM]
   simp only [mul_one,smul_add,smul_smul]
   module
 
