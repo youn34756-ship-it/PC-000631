@@ -1011,24 +1011,24 @@ Drafts the exact finite Fourier coefficients of general real cosine polynomials 
 
 ## Stage 91: recovery in the actual physical form
 
-Drafts the exact spectral energy of the corrected Fourier truncations and proves its convergence, using the vanishing first-mode correction and the summability of the original energy. Transfers this convergence to the actual image-kernel interval form. Pending CI, including the preceding coefficient lemmas.
+Verified in the successful aggregate build 47525291214: the exact spectral energy of the corrected Fourier truncations converges using the vanishing first-mode correction and summability of the original energy; this transfers to the actual image-kernel interval form.
 
 ## Stage 92: full finite-energy forced comparison
 
-Drafts the Lipschitz bounds and forcing-integral convergence of explicit endpoint-corrected Fourier approximants, and uses the energy recovery to extend the physical Poisson cluster minimization to all continuous zero-boundary finite-energy competitors. No density assumption is added. Pending CI; the official inverse-kernel identification and stochastic fourth-moment limit remain separate.
+Verified in aggregate build 47525291214: explicit endpoint-corrected Fourier approximants extend the physical Poisson cluster minimization from Lipschitz tests to all continuous zero-boundary finite-energy competitors, without an assumed density theorem. The stochastic fourth-moment limit remains separate.
 
 ## Stage 93: reverse official form-domain implication
 
-Drafts the actual continuous restriction of each original InDirichletH34 function, proves its finite physical energy from the official cosine summability by even integer reindexing, and proves that zero physical energy and one zero endpoint force the zero profile. This supplies the other direction of the domain bridge and definiteness for the forced variational identification. Pending CI.
+Verified in aggregate build 47525291214: every original InDirichletH34 profile maps to finite physical energy, and zero physical energy with one zero endpoint forces the zero profile.
 
 ## Stage 94: exact original quadratic form variation
 
-Drafts the cross-term summability, subtraction closure of the official form domain, nonnegativity and zero-energy definiteness of the original cosine quadratic form, and its exact completion-of-squares identity for any inverse-kernel solution. This enables strict variational identification of the actual finite Poisson limits. Pending CI.
+Verified in aggregate build 47525291214: the official cosine form is closed under subtraction, nonnegative, definite on zero-boundary profiles, and obeys the exact completion-of-squares identity for any inverse-kernel solution.
 
 ## Stage 95: identify the entire forced sequence with the exact official inverse
 
-Drafts the physical scaling kappa = physicalSpectralScale/(2*pi^(3/2)), converts the forced functional to the original cosine form, identifies every finite-energy minimizing cluster point with the original inverse-kernel solution by the strict square identity, and uses subsequence compactness to obtain full uniform convergence of the sampled finite Poisson profiles. This implication uses the existence of an official inverse kernel, which is itself part of the conjecture being refuted. Pending CI; this is not the stochastic fourth-moment theorem or an unconditional refutation.
+Verified in aggregate build 47525291214: the exact physical scaling converts the forced functional to the original cosine form, the strict square identity identifies every finite-energy cluster point with the official inverse-kernel solution, and subsequence compactness yields full uniform convergence of sampled finite Poisson profiles. This implication is conditional on the inverse kernel's existence, as in the original conjecture. It is not the stochastic fourth-moment theorem.
 
 ## Stage 96: measure-level nonconstant source obstruction
 
-Formalizes that if every measurable-set integral of the actual continuum source density agreed with a constant Lebesgue marginal, then the density would be almost everywhere constant, contradicting the already verified boundary-singular source result. This is the measure-theoretic endpoint of the diagonal-source contradiction. The missing stochastic weak-limit theorem must still supply this constant-marginal hypothesis from the claimed inverse-kernel limit.
+Verified in aggregate build 47525291214: if every measurable-set integral of the actual continuum source density agreed with a constant Lebesgue marginal, the density would be almost everywhere constant, contradicting the verified boundary-singular source result. The missing stochastic weak-limit theorem must still supply this constant-marginal hypothesis from the claimed inverse-kernel limit.
