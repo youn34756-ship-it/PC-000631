@@ -176,5 +176,68 @@ theorem physicalForced_cluster_variational (M : ℕ → ℕ) (F : ℕ → ℕ �
         ENNReal.ofReal_le_ofReal (hb k))))
     _ = _ := (ENNReal.tendsto_ofReal hlim).liminf_eq
 
+
+def sampledPhysicalPoisson (n : ℕ) (h : ℝ → ℝ) : ℕ → ℝ :=
+  concretePoissonExtension n (fun a => h ((a.val:ℝ)/((n+1:ℕ):ℝ)))
+
+theorem sampledPhysicalPoisson_uniform_energy (n : ℕ) (h : ℝ → ℝ) (B : ℝ)
+    (hB : 0≤B) (hb : ∀ x∈Icc (0:ℝ) 1,|h x|≤B) :
+    concreteFullGridEnergy (n+1) (sampledPhysicalPoisson n h) ≤
+      (480*B)^2/concreteConductanceLowerConstant := by
+  unfold sampledPhysicalPoisson
+  apply concretePoisson_uniform_energy _ _ B hB
+  intro a
+  apply hb
+  have ha : a.val≤n+1 := by have := a.isLt; omega
+  exact ⟨by positivity,(div_le_iff₀ (by positivity : (0:ℝ)<((n+1:ℕ):ℝ))).2
+    (by simpa only [one_mul] using (show (a.val:ℝ)≤((n+1:ℕ):ℝ) by exact_mod_cast ha))⟩
+
+/-- Every diverging sequence of actual sampled Poisson solutions has a
+uniform cluster point of finite physical energy, satisfying the
+continuum forced comparison. -/
+theorem sampledPhysicalPoisson_variational_subseq (M : ℕ → ℕ) (hM : Tendsto M atTop atTop)
+    (h : ℝ → ℝ) (B : ℝ) (hh : Continuous h) (hB : 0≤B)
+    (hb : ∀ x∈Icc (0:ℝ) 1,|h x|≤B) :
+    ∃ u : BoundedContinuousFunction PC631UnitInterval ℝ, ∃ s : ℕ → ℕ, StrictMono s ∧
+      TendstoUniformly (fun n (x : PC631UnitInterval) =>
+        sampledPhysicalPoisson (M (s n)) h (conductanceFloor (M (s n)+1) x.val)) u atTop ∧
+      u gridUnitZero=0 ∧ u gridUnitOne=0 ∧ physicalIntervalEnergy u≠ ∞ ∧
+      ∀ (v : ℝ → ℝ) (L : NNReal),LipschitzWith L v → v 0=0 → v 1=0 →
+        physicalIntervalEnergy u ≤ ENNReal.ofReal (
+          (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
+          4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
+            ∫ x in Ioo (0:ℝ) 1,h x*v x)) := by
+  let A : ℕ → ℕ := fun n => M n+1
+  let F : ℕ → ℕ → ℝ := fun n => sampledPhysicalPoisson (M n) h
+  let C := (480*B)^2/concreteConductanceLowerConstant
+  have hA : Tendsto A atTop atTop := by
+    apply tendsto_atTop_mono' atTop _ hM
+    exact Eventually.of_forall (fun n => Nat.le_succ (M n))
+  have hC : 0≤C := div_nonneg (sq_nonneg _) concreteConductanceLowerConstant_pos.le
+  have hE (n : ℕ) : concreteFullGridEnergy (A n) (F n)≤C :=
+    sampledPhysicalPoisson_uniform_energy (M n) h B hB hb
+  have h0 (n : ℕ) : F n 0=0 :=
+    concretePoissonExtension_zero (M n) _
+  have h1 (n : ℕ) : F n (A n)=0 :=
+    concretePoissonExtension_right (M n) _
+  obtain ⟨u,s,hs,hU,hu0,hu1⟩ :=
+    concreteGrid_zero_boundary_uniform_subseq_mesh A F C (fun n => Nat.succ_pos _) hA hC hE h0 h1
+  have hcomp (v : ℝ → ℝ) (L : NNReal) (hLip : LipschitzWith L v) (hv0 : v 0=0) (hv1 : v 1=0) :
+      physicalIntervalEnergy u ≤ ENNReal.ofReal (
+        (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
+        4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
+          ∫ x in Ioo (0:ℝ) 1,h x*v x)) := by
+    apply physicalForced_cluster_variational (A ∘ s) (F ∘ s) h B u
+      (fun n => Nat.succ_pos _) (hA.comp hs.tendsto_atTop) hh hB hb hU
+    · intro n g hg0 hg1
+      exact concretePoisson_forcing_minimizes (M (s n)) h g hg0 hg1
+    · exact hLip
+    · exact hv0
+    · exact hv1
+  have hz : LipschitzWith 0 (fun _ : ℝ => (0:ℝ)) := LipschitzWith.const _
+  have hfin : physicalIntervalEnergy u≠ ∞ :=
+    ne_of_lt ((hcomp (fun _ => 0) 0 hz rfl rfl).trans_lt ENNReal.ofReal_lt_top)
+  exact ⟨u,s,hs,hU,hu0,hu1,hfin,hcomp⟩
+
 end
 end PC631
