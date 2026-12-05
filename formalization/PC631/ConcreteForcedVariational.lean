@@ -133,6 +133,9 @@ theorem physicalForced_cluster_variational (M : ℕ → ℕ) (F : ℕ → ℕ �
       concreteFullGridEnergy (M n) (F n)-2*physicalGridForcing (M n) h (F n) ≤
         concreteFullGridEnergy (M n) v-2*physicalGridForcing (M n) h v)
     (v : ℝ → ℝ) (L : NNReal) (hLip : LipschitzWith L v) (hv0 : v 0=0) (hv1 : v 1=0) :
+    0 ≤ (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
+      4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
+        ∫ x in Ioo (0:ℝ) 1,h x*v x) ∧
     physicalIntervalEnergy u ≤ ENNReal.ofReal (
       (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
       4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
@@ -165,6 +168,11 @@ theorem physicalForced_cluster_variational (M : ℕ → ℕ) (F : ℕ → ℕ �
     change Tendsto _ atTop (𝓝 (2*((1/2:ℝ)*I)+4*(A-D))) at ht
     rw [show (2:ℝ)*((1/2:ℝ)*I)=I by ring] at ht
     exact ht
+  constructor
+  · apply ge_of_tendsto' hlim
+    intro n
+    exact (mul_nonneg (by norm_num : (0:ℝ)≤2)
+      (concreteFullGridEnergy_nonneg _ _)).trans (hb n)
   unfold physicalIntervalEnergy
   calc
     _ ≤ liminf (fun n => ENNReal.ofReal (2*concreteFullGridEnergy (M n) (F n))) atTop :=
@@ -203,6 +211,9 @@ theorem sampledPhysicalPoisson_variational_subseq (M : ℕ → ℕ) (hM : Tendst
         sampledPhysicalPoisson (M (s n)) h (conductanceFloor (M (s n)+1) x.val)) u atTop ∧
       u gridUnitZero=0 ∧ u gridUnitOne=0 ∧ physicalIntervalEnergy u≠ ∞ ∧
       ∀ (v : ℝ → ℝ) (L : NNReal),LipschitzWith L v → v 0=0 → v 1=0 →
+        0 ≤ (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
+          4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
+            ∫ x in Ioo (0:ℝ) 1,h x*v x) ∧
         physicalIntervalEnergy u ≤ ENNReal.ofReal (
           (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
           4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
@@ -223,6 +234,9 @@ theorem sampledPhysicalPoisson_variational_subseq (M : ℕ → ℕ) (hM : Tendst
   obtain ⟨u,s,hs,hU,hu0,hu1⟩ :=
     concreteGrid_zero_boundary_uniform_subseq_mesh A F C (fun n => Nat.succ_pos _) hA hC hE h0 h1
   have hcomp (v : ℝ → ℝ) (L : NNReal) (hLip : LipschitzWith L v) (hv0 : v 0=0) (hv1 : v 1=0) :
+      0 ≤ (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
+        4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
+          ∫ x in Ioo (0:ℝ) 1,h x*v x) ∧
       physicalIntervalEnergy u ≤ ENNReal.ofReal (
         (∫ z, imageKernel matchedKernelPrefactor z.1 z.2*(v z.1-v z.2)^2 ∂rectangleMeasure 0 1 0 1) +
         4*((∫ x in Ioo (0:ℝ) 1,h x*unitIntervalProfileExtension u x)-
@@ -236,7 +250,7 @@ theorem sampledPhysicalPoisson_variational_subseq (M : ℕ → ℕ) (hM : Tendst
     · exact hv1
   have hz : LipschitzWith 0 (fun _ : ℝ => (0:ℝ)) := LipschitzWith.const _
   have hfin : physicalIntervalEnergy u≠ ∞ :=
-    ne_of_lt ((hcomp (fun _ => 0) 0 hz rfl rfl).trans_lt ENNReal.ofReal_lt_top)
+    ne_of_lt ((hcomp (fun _ => 0) 0 hz rfl rfl).2.trans_lt ENNReal.ofReal_lt_top)
   exact ⟨u,s,hs,hU,hu0,hu1,hfin,hcomp⟩
 
 end
