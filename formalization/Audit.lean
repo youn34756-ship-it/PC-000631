@@ -1048,3 +1048,26 @@ example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms PC631.pc631GeneratorGrowthFactor_nonneg
 #print axioms PC631.official_generator_growth_bound
 #print axioms PC631.official_generator_mean_of_quartic_control
+
+-- Degree-controlled actual phase polynomials.
+#print axioms PC631.pc631DegreeWeight_one_le
+#print axioms PC631.pc631DegreeWeight_nonneg
+#print axioms PC631.pc631_degree_mono
+#print axioms PC631.pc631_degree_const
+#print axioms PC631.pc631_q_coordinate_partials
+#print axioms PC631.pc631_p_coordinate_partials
+#print axioms PC631.pc631_degree_q
+#print axioms PC631.pc631_degree_p
+#print axioms PC631.pc631_deriv2_add
+#print axioms PC631.pc631_partialQ_add
+#print axioms PC631.pc631_partialP_add
+#print axioms PC631.pc631_partialPP_add
+#print axioms PC631.pc631_weighted_add_bound
+#print axioms PC631.pc631_degree_add
+#print axioms PC631.pc631_weighted_first_mul_bound
+#print axioms PC631.pc631_weighted_second_mul_bound
+#print axioms PC631.pc631_degree_mul
+#print axioms PC631.pc631_degree_weight_four_le
+#print axioms PC631.pc631_degree_to_quartic
+#print axioms PC631.PhasePolynomial.degree_bound
+#print axioms PC631.PhasePolynomial.stationary_mean

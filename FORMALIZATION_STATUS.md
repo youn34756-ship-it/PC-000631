@@ -1081,3 +1081,7 @@ Drafts the actual coordinate and fixed-boundary force norm bounds, momentum-swap
 ## Stage 108: use Mathlib's exact smooth coordinate update lemma
 
 Stage 106 CI run 47538894345 reached a residual definitional identity mismatch (`id` versus the identity lambda) in the hand-written continuity proof. Replace the entire proof with the pinned Mathlib theorem `contDiff_update` (smooth coordinate update implies continuity), and likewise use it for the coordinate-slice smoothness lemma. Make the absolute-value difference estimates explicit in the new growth module. Pending CI.
+
+## Stage 109: instantiate quartic control for all coordinate polynomials
+
+Drafts degree-weighted bounds for actual position and momentum coordinates, constants, addition and multiplication, with exact first and second derivative product rules. Introduces a concrete finite phase-polynomial syntax and derives the degree bound inductively, converting degree at most four to quartic control. The proposed `PhasePolynomial.stationary_mean` then extends the original generator stationarity identity for the corrected smooth predicate with no extra domination hypothesis. Pending CI; this does not yet construct a stationary probability law or identify the covariance-matrix moment equations and weak limit.
