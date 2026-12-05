@@ -806,3 +806,5 @@ import PC631
 #print axioms PC631.network_dirichlet_harmonic_unique
 #print axioms PC631.physicalGridConductance_left_pos
 #print axioms PC631.canonicalPhysicalGridTemperature_unique
+#print axioms PC631.Official.official_conjecture_matched_case
+#print axioms PC631.Official.official_refutation_of_matched_refutation
