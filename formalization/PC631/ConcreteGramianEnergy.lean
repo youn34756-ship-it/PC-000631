@@ -35,7 +35,8 @@ theorem pc631_rankOne_congruence (H : E →L[ℂ] E) (u : E) (c : ℝ)
   apply ContinuousLinearMap.ext
   intro x
   change H (c • rankOne ℂ u u (H x))=c • rankOne ℂ (H u) (H u) x
-  simp only [rankOne_apply,map_smul,h]
+  simp only [rankOne_apply,h]
+  rw [← Complex.ofReal_smul,← Complex.ofReal_smul,map_smul,map_smul]
 
 theorem pc631_trace_rankOne_right (A : E →L[ℂ] E) (u : E) (c : ℝ) :
     pc631_realTrace (A*(c • rankOne ℂ u u))=c*(channelFunctional u u A).re := by
@@ -50,7 +51,7 @@ theorem pc631_trace_residual_quadratic (M A : E →L[ℂ] E) (u : E) (c t : ℝ)
   rw [pc631_rankOne_congruence _ _ _ (pc631_selfadjoint_shift M t hM),
     pc631_trace_rankOne_right]
 
-theorem pc631_trace_residual_norm (M : E →L[ℂ] E) (u : E) (c t : ℝ)
+theorem pc631_trace_residual_norm [Nontrivial E] (M : E →L[ℂ] E) (u : E) (c t : ℝ)
     (hM : star M=M) :
     pc631_realTrace ((M-t • (1:E →L[ℂ] E))*(c • rankOne ℂ u u)*
       (M-t • (1:E →L[ℂ] E)))=c*‖(M-t • (1:E →L[ℂ] E)) u‖^2 := by
@@ -58,7 +59,7 @@ theorem pc631_trace_residual_norm (M : E →L[ℂ] E) (u : E) (c t : ℝ)
   rw [one_mul,channelFunctional_apply] at h
   change _=c*(inner ℂ ((M-t • (1:E →L[ℂ] E)) u)
     ((M-t • (1:E →L[ℂ] E)) u)).re at h
-  rw [inner_self_eq_norm_sq] at h
+  rw [show (inner ℂ ((M-t • (1:E →L[ℂ] E)) u) ((M-t • (1:E →L[ℂ] E)) u)).re = ‖(M-t • (1:E →L[ℂ] E)) u‖^2 from inner_self_eq_norm_sq (𝕜 := ℂ) _] at h
   exact h
 
 theorem pc631_trace_gramian_source_nonneg [Nontrivial E]
@@ -137,6 +138,7 @@ theorem concreteGramianResidual_bound (n : ℕ) (θ : Fin (n+2) → ℝ) (a : Fi
       networkEnergy (physicalGridConductance (n+1)) θ := by
   rw [← concreteGramianResidual_energy]
   exact Finset.single_le_sum
+    (f := fun b : Fin (n+2) => chainPhysicalWeight n b.val*‖concreteResidualVector n θ b‖^2)
     (fun b _ => mul_nonneg (chainPhysicalWeight_pos n b.val).le (sq_nonneg _))
     (Finset.mem_univ a)
 

@@ -96,7 +96,11 @@ theorem concreteAdjointWeighted_lyapunov (n : ℕ) (f : Fin (n+2) → ℝ) :
     (fun a : Fin (n+2) => chainPhysicalChannel n a.val)
     (fun a => chainPhysicalWeight n a.val) f
     (adjoint_exp_contraction _ (concreteMatchedGenerator_exp_contraction (n+1)))
-  simpa only [star_star] using h
+  rw [star_star] at h
+  change star (concreteMatchedGenerator (n+1))*concreteAdjointWeighted n f+
+    concreteAdjointWeighted n f*concreteMatchedGenerator (n+1)=
+    (-2:ℝ) • (∑ b,f b • concreteWeightedProjector n b) at h
+  exact h
 
 theorem concreteAdjointChannel_scalar (n : ℕ) (a b : Fin (n+2)) :
     chainPhysicalWeight n a.val*
