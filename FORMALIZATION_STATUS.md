@@ -1077,3 +1077,7 @@ Stage 104 CI run 47538687954 compiled `OfficialPhaseCutoff` and stopped at the f
 ## Stage 107: actual generator growth estimate
 
 Drafts the actual coordinate and fixed-boundary force norm bounds, momentum-swap growth bound, uniform quartic control of cutoff products using the exact derivative rules, and an explicit coefficient controlling the physical Hamiltonian, bath and exchange generator. Connects these directly to dominated convergence and the corrected smooth stationary law. The extension theorem retains quartic control as a premise; the next step is to prove it for the specific quadratic and quartic coordinate polynomials. Pending CI; neither that instantiation nor the stochastic weak limit is yet established.
+
+## Stage 108: use Mathlib's exact smooth coordinate update lemma
+
+Stage 106 CI run 47538894345 reached a residual definitional identity mismatch (`id` versus the identity lambda) in the hand-written continuity proof. Replace the entire proof with the pinned Mathlib theorem `contDiff_update` (smooth coordinate update implies continuity), and likewise use it for the coordinate-slice smoothness lemma. Make the absolute-value difference estimates explicit in the new growth module. Pending CI.

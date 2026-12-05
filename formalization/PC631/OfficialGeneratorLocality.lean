@@ -12,13 +12,7 @@ noncomputable section
 
 theorem official_update_continuous {N : ℕ} (p : Fin N → ℝ) (k : Fin N) :
     Continuous (fun t : ℝ => Function.update p k t) := by
-  apply continuous_pi
-  intro i
-  by_cases hi : i=k
-  · subst i
-    simpa only [Function.update_self] using (continuous_id : Continuous (fun t : ℝ => t))
-  · simpa only [Function.update_of_ne hi] using
-      (continuous_const : Continuous (fun _ : ℝ => p i))
+  exact (contDiff_update (𝕜 := ℝ) ∞ p k).continuous
 
 theorem official_qUpdate_tendsto {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) :
     Tendsto (fun t : ℝ => (Function.update z.1 k t,z.2)) (𝓝 (z.1 k)) (𝓝 z) := by

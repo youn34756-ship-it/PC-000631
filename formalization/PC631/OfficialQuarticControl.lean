@@ -54,7 +54,10 @@ theorem pc631_force_abs_le_norm {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N
         |Official.qFixed N z.1 k.1| := abs_add_le _ _
     _ ≤ (|Official.qFixed N z.1 (k.1+2)|+
         |2*Official.qFixed N z.1 (k.1+1)|)+|Official.qFixed N z.1 k.1| :=
-      add_le_add_right (abs_sub_le _ _) _
+      add_le_add_right (show |Official.qFixed N z.1 (k.1+2)-2*Official.qFixed N z.1 (k.1+1)| ≤
+        |Official.qFixed N z.1 (k.1+2)|+|2*Official.qFixed N z.1 (k.1+1)| by
+          simpa only [sub_eq_add_neg,abs_neg] using abs_add_le
+            (Official.qFixed N z.1 (k.1+2)) (-(2*Official.qFixed N z.1 (k.1+1)))) _
     _ ≤ 4*‖z‖ := by
       rw [abs_mul,show |(2:ℝ)|=2 by norm_num]
       linarith
@@ -244,7 +247,9 @@ theorem official_generator_growth_bound (N : ℕ) (hN : 0<N)
       ((hD.2 (z.1,Official.swapAdjMomenta N j z.2)).1).trans
         (mul_le_mul_of_nonneg_left (pc631_swap_growth_le z j) hD.1)
     calc
-      _ ≤ |g (z.1,Official.swapAdjMomenta N j z.2)|+|g z| := abs_sub_le _ _
+      _ ≤ |g (z.1,Official.swapAdjMomenta N j z.2)|+|g z| := by
+        simpa only [sub_eq_add_neg,abs_neg] using abs_add_le
+          (g (z.1,Official.swapAdjMomenta N j z.2)) (-g z)
       _ ≤ B+B := add_le_add hswap (hD.2 z).1
       _ = _ := by ring
   have hJs : |∑ j : Fin (N-1), J j|≤((N-1:ℕ):ℝ)*(2*B) := by

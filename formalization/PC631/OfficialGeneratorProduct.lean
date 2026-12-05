@@ -27,7 +27,7 @@ theorem pc631_update_hasDerivAt {N : ℕ} (p : Fin N → ℝ) (k : Fin N) (t : �
   intro i
   by_cases hi : i=k
   · subst i
-    simpa [pc631CoordinateUnit] using hasDerivAt_id t
+    simpa [pc631CoordinateUnit, id] using hasDerivAt_id t
   · simpa [pc631CoordinateUnit,Function.update_of_ne hi,hi] using hasDerivAt_const t (p i)
 
 theorem pc631_qSlice_hasDerivAt {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) (t : ℝ) :
@@ -114,15 +114,8 @@ theorem official_generator_continuous {N : ℕ} (K lam gam TL TR : ℝ)
     fun_prop
 
 theorem pc631_update_smooth {N : ℕ} (p : Fin N → ℝ) (k : Fin N) :
-    ContDiff ℝ ∞ (fun t : ℝ => Function.update p k t) := by
-  rw [contDiff_pi]
-  intro i
-  by_cases hi : i=k
-  · subst i
-    simpa only [Function.update_self] using
-      (contDiff_id : ContDiff ℝ ∞ (fun t : ℝ => t))
-  · simpa only [Function.update_of_ne hi] using
-      (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ => p i))
+    ContDiff ℝ ∞ (fun t : ℝ => Function.update p k t) :=
+  contDiff_update (𝕜 := ℝ) ∞ p k
 
 theorem pc631_qSlice_smooth {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N)
     (f : Official.PhaseSpace N → ℝ) (hf : ContDiff ℝ ∞ f) :
