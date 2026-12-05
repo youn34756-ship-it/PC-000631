@@ -113,7 +113,8 @@ theorem concretePoisson_forcing_minimizes (n : ℕ) (h : ℝ → ℝ) (v : ℕ �
       (∑ a : Fin (n+2),H a*g a.val)=
         ∑ a ∈ Finset.range (n+1),h ((a:ℝ)/((n+1:ℕ):ℝ))*g a := by
     change (∑ a : Fin (n+2),h ((a.val:ℝ)/((n+1:ℕ):ℝ))*g a.val)=_
-    rw [pc631_sum_fin_eq_range,Finset.sum_range_succ,hg,mul_zero,add_zero]
+    rw [pc631_sum_fin_eq_range (n+2) (fun a => h ((a:ℝ)/((n+1:ℕ):ℝ))*g a),
+      Finset.sum_range_succ,hg,mul_zero,add_zero]
   have hm := concretePoissonExtension_minimizes n H v hv0 hv1
   change concreteFullGridEnergy (n+1) f-2/((n+1:ℕ):ℝ)*(∑ a,H a*f a.val) ≤
     concreteFullGridEnergy (n+1) v-2/((n+1:ℕ):ℝ)*(∑ a,H a*v a.val) at hm
