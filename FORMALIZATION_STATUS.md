@@ -1057,3 +1057,7 @@ Verified baseline: commit `35d60f89b6dbd1c44b9c5958491ce250a2ca51be`, CI run [47
 ## Stage 102: resume the intended smooth physical proof
 
 Verified stage 101: [CI run 47531755563](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47531755563) completed the 9,155-job build and audited 2,241 declarations. Both original negative certificates explicitly depend only on the three allowed standard axioms. Stage 102 separately defines the corrected smooth target (order infinity), restores the coordinate fourth-moment and cutoff modules with the previously diagnosed elaboration repairs, and connects the exact generator-locality and pointwise cutoff limit to the corrected stationarity predicate. No original official definition or checker is changed. Pending CI. Uniform derivative domination, extension of the generator identities to fourth-degree polynomials, stationary law construction and the weak covariance limit are not yet proved.
+
+## Stage 103: uniform cutoff derivative bounds
+
+Drafts exact scalar bump derivative support, bounded first and second derivatives, actual coordinate-slice decompositions, and radius-independent bounds on first, drift-weighted first, and second momentum derivatives for the physical cutoff. Also drafts the dominated-convergence implication using the established phase fourth-moment bound, with measurability and generator domination still explicit premises. Pending CI; the actual polynomial-generator domination must still be discharged before asserting any extended moment equations.

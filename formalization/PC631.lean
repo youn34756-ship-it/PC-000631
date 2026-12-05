@@ -110,3 +110,5 @@ import PC631.SmoothTarget
 import PC631.OfficialPhaseMoments
 import PC631.OfficialPhaseCutoff
 import PC631.OfficialGeneratorLocality
+import PC631.OfficialCutoffDerivativeBounds
+import PC631.OfficialGeneratorDomination

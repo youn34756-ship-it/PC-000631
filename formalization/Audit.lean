@@ -990,3 +990,23 @@ example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms PC631.official_cutoff_generator_eq_of_local_one
 #print axioms PC631.official_cutoff_generator_eventually_eq
 #print axioms PC631.official_cutoff_generator_pointwise_limit
+
+-- Actual cutoff derivative bounds and the dominated-convergence implication.
+#print axioms PC631.pc631Bump_smooth
+#print axioms PC631.pc631Bump_deriv_smooth
+#print axioms PC631.pc631Bump_derivs_zero_outside
+#print axioms PC631.pc631Bump_derivative_bound
+#print axioms PC631.pc631BumpInner_deriv
+#print axioms PC631.pc631BumpSlice_deriv
+#print axioms PC631.pc631BumpSlice_deriv2
+#print axioms PC631.pc631BumpSlice_uniform_bounds
+#print axioms PC631.pc631_sum_update_sq
+#print axioms PC631.pc631QSliceBase_nonneg
+#print axioms PC631.pc631PSliceBase_nonneg
+#print axioms PC631.pc631QSlice_square
+#print axioms PC631.pc631PSlice_square
+#print axioms PC631.pc631QSlice_eq
+#print axioms PC631.pc631PSlice_eq
+#print axioms PC631.official_cutoff_partial_bounds
+#print axioms PC631.official_phase_growth_integrable
+#print axioms PC631.official_generator_mean_of_cutoff_domination
