@@ -929,3 +929,11 @@ import PC631
 #print axioms PC631.official_neumann_quadratic_expansion
 #print axioms PC631.official_neumann_quadratic_zero
 #print axioms PC631.official_inverse_completion
+#print axioms PC631.physicalPoissonKappa_pos
+#print axioms PC631.physicalPoissonKappa_factor
+#print axioms PC631.physicalForcing_interval_eq
+#print axioms PC631.physicalForcedFunctional_scaled_official
+#print axioms PC631.physicalForcedFunctional_profile_official
+#print axioms PC631.physicalForced_minimizer_eq_inverse
+#print axioms PC631.sampledPhysicalPoisson_inverse_subseq
+#print axioms PC631.sampledPhysicalPoisson_inverse_limit

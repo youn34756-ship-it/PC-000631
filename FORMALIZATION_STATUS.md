@@ -1024,3 +1024,7 @@ Drafts the actual continuous restriction of each original InDirichletH34 functio
 ## Stage 94: exact original quadratic form variation
 
 Drafts the cross-term summability, subtraction closure of the official form domain, nonnegativity and zero-energy definiteness of the original cosine quadratic form, and its exact completion-of-squares identity for any inverse-kernel solution. This enables strict variational identification of the actual finite Poisson limits. Pending CI.
+
+## Stage 95: identify the entire forced sequence with the exact official inverse
+
+Drafts the physical scaling kappa = physicalSpectralScale/(2*pi^(3/2)), converts the forced functional to the original cosine form, identifies every finite-energy minimizing cluster point with the original inverse-kernel solution by the strict square identity, and uses subsequence compactness to obtain full uniform convergence of the sampled finite Poisson profiles. This implication uses the existence of an official inverse kernel, which is itself part of the conjecture being refuted. Pending CI; this is not the stochastic fourth-moment theorem or an unconditional refutation.
