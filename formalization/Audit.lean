@@ -958,3 +958,14 @@ import PC631
 #print axioms PC631.officialPhaseCutoff_zero
 #print axioms PC631.officialPhaseCutoff_compactSupport
 #print axioms PC631.officialPhaseCutoff_local_one
+#print axioms PC631.official_qUpdate_tendsto
+#print axioms PC631.official_pUpdate_tendsto
+#print axioms PC631.official_partialQ_local
+#print axioms PC631.official_partialP_local
+#print axioms PC631.official_partialPP_local
+#print axioms PC631.officialCutoffTest_smooth
+#print axioms PC631.officialCutoffTest_compactSupport
+#print axioms PC631.officialCutoffTest_stationary
+#print axioms PC631.official_cutoff_generator_eq_of_local_one
+#print axioms PC631.official_cutoff_generator_eventually_eq
+#print axioms PC631.official_cutoff_generator_pointwise_limit

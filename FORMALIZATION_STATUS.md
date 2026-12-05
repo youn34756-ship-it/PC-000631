@@ -1040,3 +1040,7 @@ Drafts the coordinate and full phase-space fourth-moment integrability directly 
 ## Stage 98: exact swap-invariant smooth cutoff
 
 Drafts smooth compactly supported cutoffs from the sum of the squares of the original phase coordinates. These preserve the momentum-exchange jumps exactly and equal one on a neighborhood of each fixed phase point for all sufficiently large radii. Pending CI. Derivative domination and the stationary generator extension remain separate.
+
+## Stage 99: exact generator locality and pointwise cutoff convergence
+
+Drafts locality of the official partial derivatives by eventual equality on the actual coordinate slices. Each smooth cutoff test is stationary under the original law, and the generator of the cutoff test agrees eventually at each phase point with the uncut generator, including the exchange part. Pending CI. Uniform integrable domination is still required before extending stationarity to polynomial tests.
