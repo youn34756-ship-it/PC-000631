@@ -62,8 +62,11 @@ theorem official_cross_summable (f g : ℝ → ℝ)
 theorem official_dirichlet_sub (f g : ℝ → ℝ)
     (hf : Official.InDirichletH34 f) (hg : Official.InDirichletH34 g) :
     Official.InDirichletH34 (fun x => f x-g x) := by
-  refine ⟨hf.1.sub hg.1,by rw [hf.2.1,hg.2.1,sub_self],
-    by rw [hf.2.2.1,hg.2.2.1,sub_self],?_⟩
+  refine ⟨hf.1.sub hg.1,?_,?_,?_⟩
+  · change f 0-g 0=0
+    rw [hf.2.1,hg.2.1,sub_self]
+  · change f 1-g 1=0
+    rw [hf.2.2.1,hg.2.2.1,sub_self]
   change Summable (fun n => officialModeWeight n*(officialModeCoeff (fun x => f x-g x) n)^2)
   simp_rw [officialModeCoeff_sub f g hf.1 hg.1]
   have hs : Summable (fun n => officialModeWeight n*(officialModeCoeff f n)^2) := hf.2.2.2
