@@ -12,6 +12,12 @@ The argument derives an exact reciprocal network and finite-dimensional covarian
 
 **Verification status (2026-12-05):** the full formalization builds successfully at commit [`3faac92`](https://github.com/youn34756-ship-it/PC-000631/commit/3faac928b0a020c7076197ff2ee7338c9243a7bd). [CI run 47525291214](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47525291214) completed the aggregate build and axiom audit. The audited declarations, including the new forced-Poisson recovery, original inverse-kernel identification, and nonconstant source-marginal obstruction, depend only on `propext`, `Classical.choice`, and `Quot.sound`. The finite affine mean uniqueness, finite Poisson existence, adjoint Gramian lift, residual-energy identity, official Fourier normalization, endpoint-corrected spectral recovery, and exact original-form completion of squares are also compiled. This is still not a Lean formalization of the full conjecture's negation: the physical stationary probability law and its generator identities, the fourth-order weak covariance limit, the global kernel identification/Baire step, and the final contradiction are not yet proved. The official checker remains configured for the affirmative statement; no official acceptance is claimed.
 
+## Exact formal target versus intended physical conjecture
+
+The original pinned formal statement is refuted in [OfficialAnalyticDefect.lean](formalization/PC631/OfficialAnalyticDefect.lean). At commit [35d60f8](https://github.com/youn34756-ship-it/PC-000631/commit/35d60f89b6dbd1c44b9c5958491ce250a2ca51be), [CI run 47528724204](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47528724204) passed the full build (9,154 jobs), audited 2,188 declarations within the standard axiom allowlist, and explicitly printed the three allowed dependencies of `PC631.official_formal_conjecture_false`. This is a **formal-specification defect**, not a proof of the intended physical conjecture's negation. See [FORMAL_SPECIFICATION_DEFECT.md](FORMAL_SPECIFICATION_DEFECT.md).
+
+A single-file negative certificate, [StandaloneNegative.lean](formalization/PC631/StandaloneNegative.lean), preserves the original global definition names and states the original quantified proposition under negation. Its new CI check is separate from the verified baseline. The official checker targets the affirmative theorem; it needs a negative-target configuration to accept this certificate.
+
 ## Files
 
 | Path | Contents |

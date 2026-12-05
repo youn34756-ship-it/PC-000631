@@ -17,7 +17,7 @@ For N ≥ 2, the phase space is a connected, noncompact real vector space. An an
 
 If the stated conjecture held, the positive universal constant and this family of Dirac measures would force the proposed inverse kernel G to vanish at every distinct pair of interior points. That is incompatible with the defining inverse-form identity. For example, the nonzero admissible test v(x)=1−cos(2πx) has finite cosine expansion, vanishes at both endpoints, and has integral 1 on [0,1]. The solution for the constant forcing 1 would have to vanish on (0,1), and the variational identity would give 0=1.
 
-The module `formalization/PC631/OfficialAnalyticDefect.lean` implements this argument against the unchanged formal proposition `PC631.Official.HCMEConjecture`. Its final theorem is `PC631.official_formal_conjecture_false`. The first implementation is under CI; consult the actual build and axiom audit rather than inferring successful verification from this note.
+The module `formalization/PC631/OfficialAnalyticDefect.lean` implements this argument against the unchanged formal proposition `PC631.Official.HCMEConjecture`. Its final theorem is `PC631.official_formal_conjecture_false`. The full build and axiom audit passed at commit `35d60f8` ([CI run 47528724204](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47528724204)): the final theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`. The original uploaded verifier was rechecked: its target is the affirmative `hcme_stationary_energy_covariance`, and its single-file checker does not accept a negative target. The separate `formalization/PC631/StandaloneNegative.lean` is prepared for a negative-target verifier; its own new CI is pending.
 
 ## Proposed correction and scope
 

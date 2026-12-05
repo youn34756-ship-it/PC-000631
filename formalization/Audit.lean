@@ -949,3 +949,8 @@ import PC631
 #print axioms PC631.officialWitness_dirichlet
 #print axioms PC631.official_inverse_not_zero_offdiag
 #print axioms PC631.official_formal_conjecture_false
+
+-- The independent single-file certificate has the same proposition as the
+-- original namespaced target, with all definitions elaborated by the kernel.
+example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
+#print axioms hcme_stationary_energy_covariance_false

@@ -105,3 +105,4 @@ import PC631.OfficialFormVariation
 import PC631.PhysicalForcedInverse
 import PC631.PhysicalSourceDiagonalObstruction
 import PC631.OfficialAnalyticDefect
+import PC631.StandaloneNegative
