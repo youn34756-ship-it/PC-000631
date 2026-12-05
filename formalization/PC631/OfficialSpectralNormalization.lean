@@ -7,7 +7,7 @@ This identity is needed for the forced continuum resolvent.
 -/
 
 open MeasureTheory Filter Set
-open scoped Topology BigOperators ComplexConjugate
+open scoped Topology BigOperators ComplexConjugate ENNReal
 
 namespace PC631
 noncomputable section
@@ -29,7 +29,8 @@ theorem foldedRealCoeff_cosine_integral
     apply intervalIntegral.integral_congr
     intro x hx
     have hx' : x∈Icc (-1:ℝ) 1 := by simpa only [uIcc_of_le (by norm_num : (-1:ℝ)≤1)] using hx
-    unfold f g
+    change (fourier (-n) (x:PhysicalCircle)*foldedCircle u (x:PhysicalCircle)).re=
+      foldedUnitReal u x*Real.cos (Real.pi*(n:ℝ)*x)
     rw [foldedCircle_coe_closed u x hx',Complex.mul_re,Complex.ofReal_re,
       Complex.ofReal_im,mul_zero,sub_zero,circleFourier_coe_real,Int.cast_neg]
     rw [show Real.pi*(-(n:ℝ))*x=-(Real.pi*(n:ℝ)*x) by ring,Real.cos_neg]
@@ -52,6 +53,7 @@ theorem foldedRealCoeff_cosine_integral
   have hre := Complex.reCLM.intervalIntegral_comp_comm (hf.intervalIntegrable (-1) 1)
   change (∫ x in (-1:ℝ)..1,(f x).re)=(∫ x in (-1:ℝ)..1,f x).re at hre
   rw [← hre,he,← hsplit]
+  change (1/2:ℝ)*((∫ x in (0:ℝ)..1,g x)+(∫ x in (0:ℝ)..1,g x))=∫ x in (0:ℝ)..1,g x
   ring
 
 theorem official_neumannCosCoeff_folded (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -62,7 +64,8 @@ theorem official_neumannCosCoeff_folded (u : BoundedContinuousFunction PC631Unit
   unfold Official.neumannCosCoeff
   apply intervalIntegral.integral_congr
   intro x _
-  rw [Int.cast_natCast]
+  change foldedUnitReal u x*(Real.sqrt 2*Real.cos ((n:ℝ)*Real.pi*x))=
+    Real.sqrt 2*(foldedUnitReal u x*Real.cos (Real.pi*(n:ℝ)*x))
   rw [show (n:ℝ)*Real.pi*x=Real.pi*(n:ℝ)*x by ring]
   ring
 
@@ -77,7 +80,7 @@ theorem official_neumann_energy_term (u : BoundedContinuousFunction PC631UnitInt
   ring
 
 theorem official_neumann_energy_summable (u : BoundedContinuousFunction PC631UnitInterval ℝ)
-    (hE : circlePairEnergy (foldedCircle u)≠∞) :
+    (hE : circlePairEnergy (foldedCircle u)≠ ∞) :
     Summable (fun m : ℕ =>
       (((m+1:ℕ):ℝ)*Real.pi)^(3/2:ℝ)*
         (Official.neumannCosCoeff (m+1) (foldedUnitReal u))^2) := by
@@ -87,7 +90,7 @@ theorem official_neumann_energy_summable (u : BoundedContinuousFunction PC631Uni
     (by intro a b hab; change ((a+1:ℕ):ℤ)=((b+1:ℕ):ℤ) at hab; omega)
 
 theorem official_neumann_energy_eq (u : BoundedContinuousFunction PC631UnitInterval ℝ)
-    (hE : circlePairEnergy (foldedCircle u)≠∞) :
+    (hE : circlePairEnergy (foldedCircle u)≠ ∞) :
     Official.neumannFracForm (foldedUnitReal u) (foldedUnitReal u)=
       Real.pi^(3/2:ℝ)*foldedSpectralEnergy u := by
   unfold Official.neumannFracForm foldedSpectralEnergy

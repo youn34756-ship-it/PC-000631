@@ -102,8 +102,9 @@ theorem pc631_energy_sqrt_bound (E L B : ℝ) (hE : 0≤E) (hL : 0<L)
   have hn : 0≤L*Real.sqrt (E/L) := mul_nonneg hL.le hs
   have hmul := mul_le_mul hlin hlin hn hB
   have hprod : E*L=(L*Real.sqrt (E/L))*(L*Real.sqrt (E/L)) := by
-    rw [he]
-    ring
+    calc
+      E*L = (L*(Real.sqrt (E/L))^2)*L := congrArg (fun t : ℝ => t*L) he
+      _ = _ := by ring
   rw [hprod,pow_two]
   exact hmul
 
@@ -168,11 +169,11 @@ theorem concretePoisson_minimizes (n : ℕ) (h v : Fin (n+2) → ℝ)
     rcases he with he | he
     · have ha0 : a=0 := Fin.ext he
       rw [ha0]
-      change v 0-f 0=0
+      change v 0-canonicalConcretePoisson n h 0=0
       rw [hv0,(canonicalConcretePoisson_spec n h).1,sub_self]
     · have ha1 : a=Fin.last (n+1) := Fin.ext he
       rw [ha1]
-      change v (Fin.last (n+1))-f (Fin.last (n+1))=0
+      change v (Fin.last (n+1))-canonicalConcretePoisson n h (Fin.last (n+1))=0
       rw [hv1,(canonicalConcretePoisson_spec n h).2.1,sub_self]
   have hm := network_poisson_minimizes g f w h I (physicalPoissonScale n)
     (physicalPoissonScale_pos n).le (physicalGridConductance_nonneg (n+1))
