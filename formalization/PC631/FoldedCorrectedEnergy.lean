@@ -39,7 +39,7 @@ theorem foldedCorrectedProfile_mode_energy (u : BoundedContinuousFunction PC631U
       congrArg Complex.re (foldedCircleCoeff_even u 1)
     unfold foldedModeEnergy
     rw [foldedCorrectedProfile_coeff]
-    simp only [he, if_pos he, if_neg (by norm_num : (-1:ℤ) ≠ 0),
+    simp only [if_pos he, if_neg (by norm_num : (-1:ℤ) ≠ 0),
       if_true, or_true, Int.cast_neg, Int.cast_one, abs_neg, abs_one,
       Real.one_rpow, one_mul, sub_zero]
     rw [hcoeff]
@@ -105,7 +105,7 @@ theorem correctedFirstMode_limit (u : BoundedContinuousFunction PC631UnitInterva
   change Tendsto (fun n => foldedSpectralTruncation u n 1) atTop (𝓝 0) at h1
   have ht := (h0.sub h1).div_const (2:ℝ)
   change Tendsto (fun n : ℕ => (foldedSpectralTruncation u n 0-foldedSpectralTruncation u n 1)/2) atTop (𝓝 0)
-  simpa only [zero_sub,neg_zero,zero_div] using ht
+  simpa [correctedFirstMode] using ht
 
 theorem foldedCorrectedProfile_spectralEnergy_limit
     (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -121,8 +121,7 @@ theorem foldedCorrectedProfile_spectralEnergy_limit
   have hdelta : Tendsto (correctedEnergyDelta u) atTop (𝓝 0) := by
     have h := (((tendsto_const_nhds (x := foldedRealCoeff u 1)).sub hd).pow 2).sub
       (tendsto_const_nhds (x := (foldedRealCoeff u 1)^2))
-    change Tendsto (fun n : ℕ => (foldedRealCoeff u 1-correctedFirstMode u n/2)^2-(foldedRealCoeff u 1)^2) atTop (𝓝 0)
-    simpa only [zero_div,sub_zero,sub_self] using h
+    simpa [correctedEnergyDelta] using h
   have h := ht.add ((tendsto_const_nhds (x := (2:ℝ))).mul hdelta)
   rw [mul_zero,add_zero] at h
   apply Tendsto.congr' _ h
