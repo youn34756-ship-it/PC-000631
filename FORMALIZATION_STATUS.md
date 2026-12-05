@@ -1085,3 +1085,7 @@ Stage 106 CI run 47538894345 reached a residual definitional identity mismatch (
 ## Stage 109: instantiate quartic control for all coordinate polynomials
 
 Drafts degree-weighted bounds for actual position and momentum coordinates, constants, addition and multiplication, with exact first and second derivative product rules. Introduces a concrete finite phase-polynomial syntax and derives the degree bound inductively, converting degree at most four to quartic control. The proposed `PhasePolynomial.stationary_mean` then extends the original generator stationarity identity for the corrected smooth predicate with no extra domination hypothesis. Pending CI; this does not yet construct a stationary probability law or identify the covariance-matrix moment equations and weak limit.
+
+## Stage 110: repair actual product and cutoff derivative elaboration
+
+Stage 108 CI run 47539139291 compiled `OfficialGeneratorLocality` and `OfficialGeneratorDomination`, including the exact pointwise generator cutoff limit and the conditional dominated-convergence bridge. It then reported errors in the derivative modules. This stage replaces the coordinate slice derivative by an affine vector expression, explicitly unfolds composition and uses the lambda-form product rule, proves exchange-generator continuity separately, repairs function-level conversions for the scalar cutoff derivative and spaces absolute-value notation. It also applies the same notation and lambda-form corrections to the later growth and polynomial modules. Pending CI; no new aggregate pass claimed.

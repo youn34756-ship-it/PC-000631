@@ -23,12 +23,16 @@ def pc631PUnit {N : ℕ} (k : Fin N) : Official.PhaseSpace N :=
 
 theorem pc631_update_hasDerivAt {N : ℕ} (p : Fin N → ℝ) (k : Fin N) (t : ℝ) :
     HasDerivAt (fun s : ℝ => Function.update p k s) (pc631CoordinateUnit k) t := by
-  rw [hasDerivAt_pi]
-  intro i
-  by_cases hi : i=k
-  · subst i
-    simpa [pc631CoordinateUnit, id] using hasDerivAt_id t
-  · simpa [pc631CoordinateUnit,Function.update_of_ne hi,hi] using hasDerivAt_const t (p i)
+  have h := (((hasDerivAt_id' t).sub_const (p k)).smul_const
+    (pc631CoordinateUnit k)).add_const p
+  have he : (fun s : ℝ => (s-p k) • pc631CoordinateUnit k+p) =
+      fun s => Function.update p k s := by
+    funext s i
+    by_cases hi : i=k
+    · subst i
+      simp [pc631CoordinateUnit,Pi.add_apply,Pi.smul_apply,smul_eq_mul,Function.update_self]
+    · simp [pc631CoordinateUnit,Pi.add_apply,Pi.smul_apply,smul_eq_mul,Function.update_of_ne hi,hi]
+  simpa only [he,one_smul] using h
 
 theorem pc631_qSlice_hasDerivAt {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) (t : ℝ) :
     HasDerivAt (fun s : ℝ => (Function.update z.1 k s,z.2)) (pc631QUnit k) t :=
@@ -43,14 +47,14 @@ theorem official_partialQ_eq_fderiv {N : ℕ} (k : Fin N) (f : Official.PhaseSpa
     Official.partialQ k f z = (fderiv ℝ f z) (pc631QUnit k) := by
   have h := ((hf (Function.update z.1 k (z.1 k),z.2)).hasFDerivAt.comp_hasDerivAt
     (z.1 k) (pc631_qSlice_hasDerivAt z k (z.1 k))).deriv
-  simpa only [Function.comp_apply,Function.update_eq_self,Prod.eta,Official.partialQ] using h
+  simpa only [Function.comp_def,Function.update_eq_self,Prod.eta,Official.partialQ] using h
 
 theorem official_partialP_eq_fderiv {N : ℕ} (k : Fin N) (f : Official.PhaseSpace N → ℝ)
     (hf : Differentiable ℝ f) (z : Official.PhaseSpace N) :
     Official.partialP k f z = (fderiv ℝ f z) (pc631PUnit k) := by
   have h := ((hf (z.1,Function.update z.2 k (z.2 k))).hasFDerivAt.comp_hasDerivAt
     (z.2 k) (pc631_pSlice_hasDerivAt z k (z.2 k))).deriv
-  simpa only [Function.comp_apply,Function.update_eq_self,Prod.eta,Official.partialP] using h
+  simpa only [Function.comp_def,Function.update_eq_self,Prod.eta,Official.partialP] using h
 
 theorem official_partialQ_smooth {N : ℕ} (k : Fin N) (f : Official.PhaseSpace N → ℝ)
     (hf : ContDiff ℝ ∞ f) :
@@ -105,13 +109,24 @@ theorem official_generator_continuous {N : ℕ} (K lam gam TL TR : ℝ)
   have hP (k : Fin N) := (official_partialP_smooth k f hf).continuous
   have hPP (k : Fin N) := (official_partialPP_smooth k f hf).continuous
   have hq (i : ℕ) := official_qFixed_continuous N i
-  have hs (j : Fin (N-1)) := hf'.comp (official_swap_continuous j)
+  have hexch : Continuous (fun z : Official.PhaseSpace N =>
+      gam * ∑ j : Fin (N-1), (f (z.1,Official.swapAdjMomenta N j z.2)-f z)) := by
+    apply continuous_const.mul
+    apply continuous_finsetSum
+    intro j hj
+    exact (hf'.comp (official_swap_continuous j)).sub hf'
+  have hham : Continuous (fun z : Official.PhaseSpace N => ∑ k : Fin N,
+    z.2 k*Official.partialQ k f z+
+      K*(Official.qFixed N z.1 (k.1+2)-2*Official.qFixed N z.1 (k.1+1)+
+        Official.qFixed N z.1 k.1)*Official.partialP k f z) := by fun_prop
   unfold Official.hcmeGenerator
   by_cases hN : 1 ≤ N
   · simp only [dif_pos hN]
+    apply Continuous.add _ hexch
+    apply Continuous.add hham
     fun_prop
   · simp only [dif_neg hN]
-    fun_prop
+    exact (hham.add continuous_const).add hexch
 
 theorem pc631_update_smooth {N : ℕ} (p : Fin N → ℝ) (k : Fin N) :
     ContDiff ℝ ∞ (fun t : ℝ => Function.update p k t) :=
@@ -149,7 +164,7 @@ theorem official_partialQ_mul {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N
       Official.partialQ k f z*g z+f z*Official.partialQ k g z := by
   have hu := (pc631_qSlice_smooth z k f hf).differentiable (by simp) (z.1 k)
   have hv := (pc631_qSlice_smooth z k g hg).differentiable (by simp) (z.1 k)
-  simpa only [Official.partialQ,Function.update_eq_self,Prod.eta] using deriv_mul hu hv
+  simpa only [Official.partialQ,Function.update_eq_self,Prod.eta] using deriv_fun_mul hu hv
 
 theorem official_partialP_mul {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N → ℝ)
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (z : Official.PhaseSpace N) :
@@ -157,7 +172,7 @@ theorem official_partialP_mul {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N
       Official.partialP k f z*g z+f z*Official.partialP k g z := by
   have hu := (pc631_pSlice_smooth z k f hf).differentiable (by simp) (z.2 k)
   have hv := (pc631_pSlice_smooth z k g hg).differentiable (by simp) (z.2 k)
-  simpa only [Official.partialP,Function.update_eq_self,Prod.eta] using deriv_mul hu hv
+  simpa only [Official.partialP,Function.update_eq_self,Prod.eta] using deriv_fun_mul hu hv
 
 theorem official_partialPP_mul {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N → ℝ)
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (z : Official.PhaseSpace N) :

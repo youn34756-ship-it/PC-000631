@@ -26,11 +26,11 @@ theorem pc631DegreeWeight_nonneg {N : ℕ} (z : Official.PhaseSpace N) :
 def PC631DegreeBound {N : ℕ} (d : ℕ) (C : ℝ)
     (f : Official.PhaseSpace N → ℝ) : Prop :=
   0≤C ∧ ContDiff ℝ ∞ f ∧ ∀ z,
-    |f z|≤C*(pc631DegreeWeight z)^d ∧
+    |f z| ≤ C*(pc631DegreeWeight z)^d ∧
     ∀ k : Fin N,
-      pc631DegreeWeight z*|Official.partialQ k f z|≤C*(pc631DegreeWeight z)^d ∧
-      pc631DegreeWeight z*|Official.partialP k f z|≤C*(pc631DegreeWeight z)^d ∧
-      (pc631DegreeWeight z)^2*|Official.partialPP k f z|≤C*(pc631DegreeWeight z)^d
+      pc631DegreeWeight z* |Official.partialQ k f z| ≤ C*(pc631DegreeWeight z)^d ∧
+      pc631DegreeWeight z* |Official.partialP k f z| ≤ C*(pc631DegreeWeight z)^d ∧
+      (pc631DegreeWeight z)^2* |Official.partialPP k f z| ≤ C*(pc631DegreeWeight z)^d
 
 theorem pc631_degree_mono {N d e : ℕ} {C : ℝ} {f : Official.PhaseSpace N → ℝ}
     (hde : d≤e) (h : PC631DegreeBound d C f) : PC631DegreeBound e C f := by
@@ -113,9 +113,9 @@ theorem pc631_deriv2_add (u v : ℝ → ℝ) (hu : ContDiff ℝ ∞ u) (hv : Con
   obtain ⟨hV,hDV⟩ := contDiff_infty_iff_deriv.mp hv
   have he : deriv (fun s => u s+v s) = fun s => deriv u s+deriv v s := by
     funext s
-    exact deriv_add (hU s) (hV s)
+    exact deriv_fun_add (hU s) (hV s)
   rw [he]
-  exact deriv_add ((contDiff_infty_iff_deriv.mp hDU).1 t)
+  exact deriv_fun_add ((contDiff_infty_iff_deriv.mp hDU).1 t)
     ((contDiff_infty_iff_deriv.mp hDV).1 t)
 
 theorem pc631_partialQ_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N → ℝ)
@@ -124,7 +124,7 @@ theorem pc631_partialQ_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N �
       Official.partialQ k f z+Official.partialQ k g z := by
   have hu := (pc631_qSlice_smooth z k f hf).differentiable (by simp) (z.1 k)
   have hv := (pc631_qSlice_smooth z k g hg).differentiable (by simp) (z.1 k)
-  exact deriv_add hu hv
+  exact deriv_fun_add hu hv
 
 theorem pc631_partialP_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N → ℝ)
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (z : Official.PhaseSpace N) :
@@ -132,7 +132,7 @@ theorem pc631_partialP_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N �
       Official.partialP k f z+Official.partialP k g z := by
   have hu := (pc631_pSlice_smooth z k f hf).differentiable (by simp) (z.2 k)
   have hv := (pc631_pSlice_smooth z k g hg).differentiable (by simp) (z.2 k)
-  exact deriv_add hu hv
+  exact deriv_fun_add hu hv
 
 theorem pc631_partialPP_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N → ℝ)
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (z : Official.PhaseSpace N) :
@@ -141,10 +141,10 @@ theorem pc631_partialPP_add {N : ℕ} (k : Fin N) (f g : Official.PhaseSpace N �
   pc631_deriv2_add _ _ (pc631_pSlice_smooth z k f hf) (pc631_pSlice_smooth z k g hg) (z.2 k)
 
 theorem pc631_weighted_add_bound (w a b A B : ℝ) (hw : 0≤w)
-    (ha : w*|a|≤A) (hb : w*|b|≤B) : w*|a+b|≤A+B := by
+    (ha : w* |a| ≤ A) (hb : w* |b| ≤ B) : w* |a+b| ≤ A+B := by
   calc
-    _ ≤ w*(|a|+|b|) := mul_le_mul_of_nonneg_left (abs_add_le _ _) hw
-    _ = w*|a|+w*|b| := by ring
+    _ ≤ w*(|a| + |b|) := mul_le_mul_of_nonneg_left (abs_add_le _ _) hw
+    _ = w* |a| + w* |b| := by ring
     _ ≤ _ := add_le_add ha hb
 
 theorem pc631_degree_add {N d : ℕ} {C D : ℝ} {f g : Official.PhaseSpace N → ℝ}
@@ -169,11 +169,11 @@ theorem pc631_degree_add {N d : ℕ} {C D : ℝ} {f g : Official.PhaseSpace N �
 
 theorem pc631_weighted_first_mul_bound (w a a' b b' A B : ℝ)
     (hw : 0≤w) (hA : 0≤A) (hB : 0≤B)
-    (ha : |a|≤A) (ha' : w*|a'|≤A) (hb : |b|≤B) (hb' : w*|b'|≤B) :
-    w*|a'*b+a*b'|≤2*(A*B) := by
+    (ha : |a| ≤ A) (ha' : w* |a'| ≤ A) (hb : |b| ≤ B) (hb' : w* |b'| ≤ B) :
+    w* |a'*b+a*b'| ≤ 2*(A*B) := by
   calc
-    _ ≤ w*(|a'*b|+|a*b'|) := mul_le_mul_of_nonneg_left (abs_add_le _ _) hw
-    _ = (w*|a'|)*|b|+|a|*(w*|b'|) := by rw [abs_mul,abs_mul]; ring
+    _ ≤ w*(|a'*b| + |a*b'|) := mul_le_mul_of_nonneg_left (abs_add_le _ _) hw
+    _ = (w* |a'|)* |b| + |a| * (w* |b'|) := by rw [abs_mul,abs_mul]; ring
     _ ≤ A*B+A*B := add_le_add
       (mul_le_mul ha' hb (abs_nonneg _) hA)
       (mul_le_mul ha hb' (mul_nonneg hw (abs_nonneg _)) hA)
@@ -181,14 +181,14 @@ theorem pc631_weighted_first_mul_bound (w a a' b b' A B : ℝ)
 
 theorem pc631_weighted_second_mul_bound (w a a' a'' b b' b'' A B : ℝ)
     (hw : 0≤w) (hA : 0≤A) (hB : 0≤B)
-    (ha : |a|≤A) (ha' : w*|a'|≤A) (ha'' : w^2*|a''|≤A)
-    (hb : |b|≤B) (hb' : w*|b'|≤B) (hb'' : w^2*|b''|≤B) :
-    w^2*|a''*b+2*a'*b'+a*b''|≤4*(A*B) := by
+    (ha : |a| ≤ A) (ha' : w* |a'| ≤ A) (ha'' : w^2* |a''| ≤ A)
+    (hb : |b| ≤ B) (hb' : w* |b'| ≤ B) (hb'' : w^2* |b''| ≤ B) :
+    w^2* |a''*b+2*a'*b'+a*b''| ≤ 4*(A*B) := by
   calc
-    _ ≤ w^2*(|a''*b|+|2*a'*b'|+|a*b''|) :=
+    _ ≤ w^2*(|a''*b| + |2*a'*b'| + |a*b''|) :=
       mul_le_mul_of_nonneg_left ((abs_add_le _ _).trans
         (add_le_add_right (abs_add_le _ _) _)) (sq_nonneg w)
-    _ = (w^2*|a''|)*|b|+2*((w*|a'|)*(w*|b'|))+|a|*(w^2*|b''|) := by
+    _ = (w^2* |a''|)* |b| + 2*((w* |a'|)*(w* |b'|))+ |a| * (w^2* |b''|) := by
       simp only [abs_mul,show |(2:ℝ)|=2 by norm_num]
       ring
     _ ≤ A*B+2*(A*B)+A*B := add_le_add (add_le_add
@@ -201,7 +201,7 @@ theorem pc631_weighted_second_mul_bound (w a a' a'' b b' b'' A B : ℝ)
 theorem pc631_degree_mul {N d e : ℕ} {C D : ℝ} {f g : Official.PhaseSpace N → ℝ}
     (hf : PC631DegreeBound d C f) (hg : PC631DegreeBound e D g) :
     PC631DegreeBound (d+e) (4*C*D) (fun z => f z*g z) := by
-  refine ⟨by positivity,hf.2.1.mul hg.2.1,?_⟩
+  refine ⟨by have := hf.1; have := hg.1; positivity,hf.2.1.mul hg.2.1,?_⟩
   intro z
   let w := pc631DegreeWeight z
   let A := C*w^d
@@ -213,8 +213,8 @@ theorem pc631_degree_mul {N d e : ℕ} {C D : ℝ} {f g : Official.PhaseSpace N 
   have he : 4*(A*B)=(4*C*D)*w^(d+e) := by dsimp [A,B]; rw [pow_add]; ring
   have hsmall : A*B≤4*(A*B) := by linarith
   have hsmall2 : 2*(A*B)≤4*(A*B) := by linarith
-  have hvf : |f z|≤A := (hf.2.2 z).1
-  have hvg : |g z|≤B := (hg.2.2 z).1
+  have hvf : |f z| ≤ A := (hf.2.2 z).1
+  have hvg : |g z| ≤ B := (hg.2.2 z).1
   refine ⟨?_,?_⟩
   · rw [abs_mul]
     exact ((mul_le_mul hvf hvg (abs_nonneg _) hA).trans hsmall).trans_eq he
@@ -242,7 +242,7 @@ theorem pc631_degree_weight_four_le {N : ℕ} (z : Official.PhaseSpace N) :
 theorem pc631_degree_to_quartic {N d : ℕ} {C : ℝ} {f : Official.PhaseSpace N → ℝ}
     (hd : d≤4) (h : PC631DegreeBound d C f) : PC631QuarticControl (8*C) f := by
   have h' := pc631_degree_mono hd h
-  refine ⟨by positivity,?_⟩
+  refine ⟨by have := h.1; positivity,?_⟩
   intro z
   let w := pc631DegreeWeight z
   have hw : 1≤w := pc631DegreeWeight_one_le z
@@ -257,17 +257,17 @@ theorem pc631_degree_to_quartic {N d : ℕ} {C : ℝ} {f : Official.PhaseSpace N
   refine ⟨(h'.2.2 z).1.trans hb,?_⟩
   intro k
   obtain ⟨hq,hp,hpp⟩ := (h'.2.2 z).2 k
-  have hQ0 : |Official.partialQ k f z|≤w*|Official.partialQ k f z| := by
+  have hQ0 : |Official.partialQ k f z| ≤ w* |Official.partialQ k f z| := by
     calc
-      _ = 1*|Official.partialQ k f z| := by ring
+      _ = 1* |Official.partialQ k f z| := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hw (abs_nonneg _)
-  have hP0 : |Official.partialP k f z|≤w*|Official.partialP k f z| := by
+  have hP0 : |Official.partialP k f z| ≤ w* |Official.partialP k f z| := by
     calc
-      _ = 1*|Official.partialP k f z| := by ring
+      _ = 1* |Official.partialP k f z| := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hw (abs_nonneg _)
-  have hPP0 : |Official.partialPP k f z|≤w^2*|Official.partialPP k f z| := by
+  have hPP0 : |Official.partialPP k f z| ≤ w^2* |Official.partialPP k f z| := by
     calc
-      _ = 1*|Official.partialPP k f z| := by ring
+      _ = 1* |Official.partialPP k f z| := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right hsq (abs_nonneg _)
   exact ⟨hQ0.trans (hq.trans hb),
     (mul_le_mul_of_nonneg_right hnorm (abs_nonneg _)).trans (hq.trans hb),

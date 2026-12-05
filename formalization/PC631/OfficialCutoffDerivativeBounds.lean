@@ -29,7 +29,7 @@ theorem pc631Bump_derivs_zero_outside (t : ℝ) (ht : 2 < |t|) :
     simpa [officialScalarBump, Real.dist_eq] using (show 2 ≤ |s| from le_of_lt hs)
   constructor
   · simpa only [deriv_const] using he.deriv_eq
-  · simpa only [deriv_const] using he.deriv.deriv_eq
+  · simpa only [deriv_const',deriv_const] using he.deriv.deriv_eq
 
 /-- A single finite constant bounds both derivatives, independently of
 the phase dimension and of the cutoff radius. -/
@@ -60,7 +60,10 @@ def pc631BumpSlice (a R : ℝ) : ℝ → ℝ :=
 
 theorem pc631BumpInner_deriv (a R t : ℝ) :
     HasDerivAt (fun s : ℝ => (a+s^2)/R^2) (2*t/R^2) t := by
-  convert ((hasDerivAt_const t a).add ((hasDerivAt_id t).pow 2)).div_const (R^2) using 1 <;> ring
+  convert ((hasDerivAt_const t a).add ((hasDerivAt_id' t).pow 2)).div_const (R^2) using 1
+  · funext s
+    simp [id,Pi.add_apply,Pi.pow_apply] <;> ring
+  · simp [id] <;> ring
 
 theorem pc631BumpSlice_deriv (a R t : ℝ) :
     deriv (pc631BumpSlice a R) t =
@@ -80,8 +83,18 @@ theorem pc631BumpSlice_deriv2 (a R t : ℝ) :
   have h := ((contDiff_infty_iff_deriv.mp pc631Bump_deriv_smooth).1
     ((a+t^2)/R^2)).hasDerivAt.comp t (pc631BumpInner_deriv a R t)
   have hlin : HasDerivAt (fun s : ℝ => 2*s/R^2) (2/R^2) t := by
-    convert (((hasDerivAt_id t).const_mul (2:ℝ)).div_const (R^2)) using 1 <;> ring
-  convert (h.mul hlin).deriv using 1 <;> ring
+    convert (((hasDerivAt_id' t).const_mul (2:ℝ)).div_const (R^2)) using 1
+    · funext s
+      simp [id] <;> ring
+  have hd := (h.mul hlin).deriv
+  have he : (deriv pc631Bump ∘ fun s : ℝ => (a+s^2)/R^2) * (fun s => 2*s/R^2) =
+      (fun s => deriv pc631Bump ((a+s^2)/R^2)*(2*s/R^2)) := by
+    funext s
+    rfl
+  rw [he] at hd
+  rw [hd]
+  simp only [Function.comp_apply]
+  ring
 
 theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
     (hM : 0 ≤ M)
@@ -89,7 +102,7 @@ theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
       |deriv (deriv pc631Bump) s| ≤ M)
     (ha : 0 ≤ a) (hR : 1 ≤ R) (hw : 0 ≤ w) (hw2 : w^2 ≤ a+t^2) :
     |deriv (pc631BumpSlice a R) t| ≤ 3*M ∧
-      w*|deriv (pc631BumpSlice a R) t| ≤ 4*M ∧
+      w* |deriv (pc631BumpSlice a R) t| ≤ 4*M ∧
       |deriv (deriv (pc631BumpSlice a R)) t| ≤ 11*M := by
   have hR2 : 0 < R^2 := by positivity
   have hR2ge : 1 ≤ R^2 := by nlinarith
@@ -97,7 +110,7 @@ theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
   have hu0 : 0 ≤ u := div_nonneg (by positivity) hR2.le
   rw [pc631BumpSlice_deriv, pc631BumpSlice_deriv2]
   change |deriv pc631Bump u*(2*t/R^2)| ≤ 3*M ∧
-    w*|deriv pc631Bump u*(2*t/R^2)| ≤ 4*M ∧
+    w* |deriv pc631Bump u*(2*t/R^2)| ≤ 4*M ∧
     |deriv (deriv pc631Bump) u*(2*t/R^2)^2 +
       deriv pc631Bump u*(2/R^2)| ≤ 11*M
   by_cases hu : u ≤ 2
@@ -108,7 +121,7 @@ theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
       rw [abs_div,abs_of_nonneg hR2.le,abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2:ℝ))]
       apply (div_le_iff₀ hR2).2
       nlinarith [sq_nonneg (|t|-1),sq_abs t]
-    have hwb : w*|2*t/R^2| ≤ 4 := by
+    have hwb : w* |2*t/R^2| ≤ 4 := by
       rw [abs_div,abs_of_nonneg hR2.le,abs_mul,abs_of_nonneg (by norm_num : 0 ≤ (2:ℝ)),
         ← mul_div_assoc]
       apply (div_le_iff₀ hR2).2
@@ -116,23 +129,23 @@ theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
     have hc : |2/R^2| ≤ 2 := by
       rw [abs_of_nonneg (by positivity)]
       exact (div_le_iff₀ hR2).2 (by linarith)
-    have hsq : |2*t/R^2|^2 ≤ 9 := by
+    have hsq : |2*t/R^2| ^ 2 ≤ 9 := by
       nlinarith [sq_nonneg (|2*t/R^2|-3),mul_nonneg (abs_nonneg (2*t/R^2)) (sub_nonneg.mpr hab)]
     obtain ⟨h1,h2⟩ := hbound u
     constructor
     · rw [abs_mul]
       simpa only [mul_comm M 3] using mul_le_mul h1 hab (abs_nonneg _) hM
     constructor
-    · rw [abs_mul,show w*(|deriv pc631Bump u|*|2*t/R^2|) =
-        |deriv pc631Bump u|*(w*|2*t/R^2|) by ring]
+    · rw [abs_mul,show w*(|deriv pc631Bump u| * |2*t/R^2|) =
+        |deriv pc631Bump u| * (w* |2*t/R^2|) by ring]
       calc
         _ ≤ M*4 := mul_le_mul h1 hwb (mul_nonneg hw (abs_nonneg _)) hM
         _ = 4*M := by ring
     · calc
         _ ≤ |deriv (deriv pc631Bump) u*(2*t/R^2)^2| +
               |deriv pc631Bump u*(2/R^2)| := abs_add_le _ _
-        _ = |deriv (deriv pc631Bump) u|*|2*t/R^2|^2 +
-              |deriv pc631Bump u|*|2/R^2| := by rw [abs_mul,abs_mul,abs_pow]
+        _ = |deriv (deriv pc631Bump) u| * |2*t/R^2| ^ 2 +
+              |deriv pc631Bump u| * |2/R^2| := by rw [abs_mul,abs_mul,abs_pow]
         _ ≤ M*9 + M*2 := add_le_add
           (mul_le_mul h2 hsq (sq_nonneg _) hM)
           (mul_le_mul h1 hc (abs_nonneg _) hM)
@@ -207,9 +220,9 @@ theorem official_cutoff_partial_bounds (N : ℕ) (hN : 0 < N) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (R : ℝ), 1 ≤ R →
       ∀ (z : Official.PhaseSpace N) (k : Fin N),
         |Official.partialQ k (officialPhaseCutoff R) z| ≤ 3*M ∧
-        ‖z‖*|Official.partialQ k (officialPhaseCutoff R) z| ≤ 4*M ∧
+        ‖z‖* |Official.partialQ k (officialPhaseCutoff R) z| ≤ 4*M ∧
         |Official.partialP k (officialPhaseCutoff R) z| ≤ 3*M ∧
-        ‖z‖*|Official.partialP k (officialPhaseCutoff R) z| ≤ 4*M ∧
+        ‖z‖* |Official.partialP k (officialPhaseCutoff R) z| ≤ 4*M ∧
         |Official.partialPP k (officialPhaseCutoff R) z| ≤ 11*M := by
   obtain ⟨M,hM,hb⟩ := pc631Bump_derivative_bound
   refine ⟨M,hM,?_⟩
