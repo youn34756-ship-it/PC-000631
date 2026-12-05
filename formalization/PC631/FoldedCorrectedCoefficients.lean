@@ -47,8 +47,7 @@ theorem circleCosineTerm_coeff (k m : ℤ) (c : ℝ) :
   rw [fourierCoeff.const_mul,fourierCoeff.add hf hg]
   change ((c/2:ℝ):ℂ)*(fourierCoeff (fourier k) m+fourierCoeff (fourier (-k)) m)=_
   rw [fourierCoeff_fourier,fourierCoeff_fourier]
-  simp only [Pi.single_apply]
-  rfl
+  simp only [Pi.single_apply] <;> rfl
 
 def foldedTruncationCircle (u : BoundedContinuousFunction PC631UnitInterval ℝ) (N : ℕ) :
     PhysicalCircle → ℂ :=
@@ -57,6 +56,9 @@ def foldedTruncationCircle (u : BoundedContinuousFunction PC631UnitInterval ℝ)
 theorem foldedTruncationCircle_continuous (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) : Continuous (foldedTruncationCircle u N) := by
   unfold foldedTruncationCircle
+  simp only [Finset.sum_apply] at *
+  change Continuous (fun x => (∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ),circleCosineTerm k (foldedRealCoeff u k)) x)
+  simp_rw [Finset.sum_apply]
   exact continuous_finsetSum _ (fun k _ => circleCosineTerm_continuous k _)
 
 theorem foldedTruncationCircle_coe (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -136,6 +138,7 @@ theorem foldedCorrectedTruncation_even (u : BoundedContinuousFunction PC631UnitI
     (N : ℕ) (x : ℝ) :
     foldedCorrectedTruncation u N (-x)=foldedCorrectedTruncation u N x := by
   unfold foldedCorrectedTruncation
+  dsimp only
   rw [foldedSpectralTruncation_even,show Real.pi*(-x)=-(Real.pi*x) by ring,Real.cos_neg]
 
 theorem foldedCorrectedCircle_eq (u : BoundedContinuousFunction PC631UnitInterval ℝ)
