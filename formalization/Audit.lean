@@ -864,3 +864,8 @@ import PC631
 #print axioms PC631.concretePoisson_uniform_subseq
 #print axioms PC631.concretePoisson_minimizes
 #print axioms PC631.concretePoissonExtension_minimizes
+#print axioms PC631.foldedRealCoeff_cosine_integral
+#print axioms PC631.official_neumannCosCoeff_folded
+#print axioms PC631.official_neumann_energy_term
+#print axioms PC631.official_neumann_energy_summable
+#print axioms PC631.official_neumann_energy_eq

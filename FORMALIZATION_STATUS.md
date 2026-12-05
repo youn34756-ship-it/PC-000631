@@ -992,3 +992,7 @@ Run 47500660863 compiled the finite affine mean uniqueness and finite Poisson ex
 ## Stage 86: compactness of forced profiles
 
 Reuses the established grid Morrey and Arzela-Ascoli proof for homogeneous boundary data and applies it to the actual bounded-forcing Poisson solutions on arbitrary diverging meshes. Pending CI. The limit is not yet identified with the continuum forced resolvent.
+
+## Stage 87: match the exact official spectral normalization
+
+Drafts the cosine coefficient identification by integrating the even period-two Fourier extension over the fundamental interval. Derives the exact factor pi^(3/2) between the official quadratic form and the folded weighted Fourier energy and its summability. This prepares the connection of forced limits to the original official inverse-kernel definition. Pending CI.
