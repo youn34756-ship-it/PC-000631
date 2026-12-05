@@ -89,8 +89,8 @@ theorem officialWitness_integral :
   have hc : Continuous (fun x : ℝ => Real.cos (2*Real.pi*x)) := by fun_prop
   rw [intervalIntegral.integral_sub (continuous_const.intervalIntegrable _ _)
     (hc.intervalIntegrable _ _)]
-  have h := official_cos_integer_integral 2 (by norm_num)
-  norm_num at h
+  have h : (∫ x in (0:ℝ)..1,Real.cos (2*Real.pi*x))=0 := by
+    simpa only [Int.cast_ofNat] using official_cos_integer_integral 2 (by norm_num)
   rw [h]
   norm_num
 
@@ -118,10 +118,12 @@ theorem officialWitness_coeff_zero (m : ℕ) (hm : 2 < m) :
       show ((m:ℝ)+2)*Real.pi*x=(m:ℝ)*Real.pi*x+2*Real.pi*x by ring,
       ← Real.two_mul_cos_mul_cos]
     ring
+  have hbd : Continuous (fun x => (b x+d x)/2) := by fun_prop
+  have hi : IntervalIntegrable (fun x => (b x+d x)/2) volume 0 1 :=
+    hbd.intervalIntegrable _ _
   simp_rw [he]
   rw [intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_sub (ha.intervalIntegrable _ _)
-      ((hb.add hd).div_const 2 |>.intervalIntegrable _ _),
+    intervalIntegral.integral_sub (ha.intervalIntegrable _ _) hi,
     intervalIntegral.integral_div,
     intervalIntegral.integral_add (hb.intervalIntegrable _ _) (hd.intervalIntegrable _ _),
     hia,hib,hid]
@@ -147,7 +149,7 @@ theorem official_inverse_not_zero_offdiag (G : ℝ → ℝ → ℝ)
     False := by
   let u : ℝ → ℝ := fun x => ∫ y in (0:ℝ)..1,G x y
   have h := hG.2 (fun _ => 1) continuousOn_const
-  simp only [mul_one] at h
+  simp only [mul_one,one_mul] at h
   change Official.InDirichletH34 u ∧
     ∀ v : ℝ → ℝ,Official.InDirichletH34 v →
       Official.neumannFracForm u v=∫ x in (0:ℝ)..1,v x at h
