@@ -853,3 +853,10 @@ import PC631
 #print axioms PC631.pc631_scaled_lift
 #print axioms PC631.canonicalConcretePoisson_boundary
 #print axioms PC631.concretePoissonCorrector_exact_drift
+#print axioms PC631.concretePoissonExtension_node
+#print axioms PC631.concretePoissonExtension_zero
+#print axioms PC631.concretePoissonExtension_right
+#print axioms PC631.concretePoissonEnergy_pairing
+#print axioms PC631.concretePoisson_node_bound
+#print axioms PC631.pc631_energy_sqrt_bound
+#print axioms PC631.concretePoisson_uniform_energy

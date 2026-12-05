@@ -984,3 +984,7 @@ Drafts the exact weighted adjoint Gramian Lyapunov equation and the physical con
 ## Stage 84: positive source entries and exact residual energy
 
 Drafts the rank-one congruence and actual Gramian trace positivity, proves the total source marginal yields the exact residual-energy identity, and bounds each finite-channel residual by the network energy. This targets Eq. (5) and the deterministic source control in the manuscript. Pending CI; stochastic centered-moment bounds are not claimed.
+
+## Stage 85: uniform physical Poisson bounds and exact scaled lift
+
+Run 47500660863 compiled the finite affine mean uniqueness and finite Poisson existence modules, but not the entire build. Stage 85 drafts the scaled Poisson drift with the canonical finite solution and the uniform energy bound from the actual finite pairing and the verified discrete Morrey inequality. Pending CI. No stationary probability measure or weak covariance limit is claimed.
