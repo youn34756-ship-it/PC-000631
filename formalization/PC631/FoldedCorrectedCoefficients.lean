@@ -56,7 +56,6 @@ def foldedTruncationCircle (u : BoundedContinuousFunction PC631UnitInterval ℝ)
 theorem foldedTruncationCircle_continuous (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) : Continuous (foldedTruncationCircle u N) := by
   unfold foldedTruncationCircle
-  simp only [Finset.sum_apply] at *
   change Continuous (fun x => (∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ),circleCosineTerm k (foldedRealCoeff u k)) x)
   simp_rw [Finset.sum_apply]
   exact continuous_finsetSum _ (fun k _ => circleCosineTerm_continuous k _)
@@ -80,6 +79,7 @@ theorem foldedTruncationCircle_coeff (u : BoundedContinuousFunction PC631UnitInt
     (circleCosineTerm_continuous k (a k)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hs := congrArg (fun q : ℤ → ℂ => q m)
     (fourierCoeff.sum S (fun k => circleCosineTerm k (a k)) (fun k _ => hi k))
+  simp only [Finset.sum_apply] at hs
   change fourierCoeff (foldedTruncationCircle u N) m = (∑ k ∈ S,
     fourierCoeff (circleCosineTerm k (a k)) m) at hs
   rw [hs]
@@ -161,7 +161,7 @@ theorem pc631_fourierCoeff_sub {f g : PhysicalCircle → ℂ}
     (hf : Integrable f (AddCircle.haarAddCircle : Measure PhysicalCircle))
     (hg : Integrable g (AddCircle.haarAddCircle : Measure PhysicalCircle)) (m : ℤ) :
     fourierCoeff (f-g) m=fourierCoeff f m-fourierCoeff g m := by
-  simpa [fourierCoeff, -fourier_apply] using
+  simpa [fourierCoeff, -fourier_apply, mul_sub] using
     integral_sub (hf.fourier_smul (-m)) (hg.fourier_smul (-m))
 
 theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -190,13 +190,13 @@ theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInt
   rw [foldedTruncationCircle_coeff,circleCosineTerm_coeff,circleCosineTerm_coeff]
   by_cases hm0 : m=0
   · subst m
-    simp <;> ring
+    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
   by_cases hm1 : m=1
   · subst m
-    simp <;> ring
+    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
   by_cases hmn : m= -1
   · subst m
-    simp <;> ring
+    simp [foldedRealCoeff] <;> split_ifs <;> simp <;> ring
   simp only [hm0,hm1,hmn,neg_zero,or_self,if_false,Complex.sub_re,Complex.mul_re]
   split_ifs <;> simp [foldedRealCoeff] <;> ring
 
