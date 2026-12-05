@@ -36,7 +36,7 @@ theorem official_momentum_fourth_integrable (N : ℕ) (K lam gam TL TR : ℝ)
     (hK : 0<K) (i : Fin N) :
     Integrable (fun z => (z.2 i)^4) μ := by
   have he := hμ.2.2 (i.val+1) (by omega) (by omega)
-  apply (he.const_mul 4).mono' ((continuous_apply i).comp continuous_snd |>.pow 4).aestronglyMeasurable
+  apply (he.const_mul 4).mono' (((continuous_apply i).comp continuous_snd).pow 4).aestronglyMeasurable
   filter_upwards [] with z
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
   have hi : 1≤i.val+1 ∧ i.val+1≤N := by omega
@@ -57,7 +57,7 @@ theorem official_stretch_fourth_integrable (N : ℕ) (K lam gam TL TR : ℝ)
     (hK : 0<K) (i : ℕ) (hi : 1≤i) (hj : i≤N) :
     Integrable (fun z => (Official.qFixed N z.1 (i+1)-Official.qFixed N z.1 i)^4) μ := by
   have he := hμ.2.2 i hi hj
-  apply (he.const_mul (2/K)^2).mono' ((official_stretch_continuous N i).pow 4).aestronglyMeasurable
+  apply (he.const_mul ((2/K)^2)).mono' ((official_stretch_continuous N i).pow 4).aestronglyMeasurable
   filter_upwards [] with z
   rw [Real.norm_eq_abs,abs_of_nonneg (by positivity)]
   let d := Official.qFixed N z.1 (i+1)-Official.qFixed N z.1 i
