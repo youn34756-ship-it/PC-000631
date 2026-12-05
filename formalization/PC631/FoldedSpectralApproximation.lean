@@ -102,7 +102,9 @@ theorem foldedSpectralTruncation_lipschitz (u : BoundedContinuousFunction PC631U
       rw [show Real.pi*(k:ℝ)*x-Real.pi*(k:ℝ)*y=Real.pi*(k:ℝ)*(x-y) by ring,
         abs_mul] at hc
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hc (abs_nonneg (foldedRealCoeff u k))
-    _ = _ := by rw [foldedTruncationLipConstant,Finset.sum_mul]
+    _ = _ := by
+      rw [← Finset.sum_mul]
+      rfl
 
 def foldedCorrectedTruncation (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) (x : ℝ) : ℝ :=
