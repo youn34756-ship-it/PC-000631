@@ -1,4 +1,5 @@
 import PC631.ConcretePoissonExistence
+import PC631.PhysicalCurrentLimit
 
 /-!
 # Uniform estimates and variational principle for actual Poisson tests
@@ -52,7 +53,7 @@ theorem concretePoissonEnergy_pairing (n : ℕ) (h : Fin (n+2) → ℝ) :
   by_cases ha1 : a.val=n+1
   · have ha : a=Fin.last (n+1) := Fin.ext ha1
     have hz : f a=0 := by rw [ha]; exact (canonicalConcretePoisson_spec n h).2.1
-    rw [hz,mul_zero,mul_zero,mul_zero]
+    simp only [hz,zero_mul,mul_zero]
   have hh := (canonicalConcretePoisson_spec n h).2.2 a
     (by omega) (by have := a.isLt; omega)
   calc
@@ -76,9 +77,11 @@ theorem concretePoisson_node_bound (n : ℕ) (h : Fin (n+2) → ℝ) (a : Fin (n
     simpa only [one_mul] using (show (a.val:ℝ)≤((n+1:ℕ):ℝ) by exact_mod_cast ha)
   have hquarter : quarterRoot (|(a.val:ℝ)/((n+1:ℕ):ℝ)|)≤1 :=
     (quarterRoot_mono hratio).trans_eq quarterRoot_one
-  exact hm.trans (by simpa only [mul_one] using
-    mul_le_mul_of_nonneg_left hquarter
-      (mul_nonneg (by norm_num : (0:ℝ)≤240) (Real.sqrt_nonneg _)))
+  have hp : 0≤240*Real.sqrt (E/concreteConductanceLowerConstant) :=
+    mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
+  have hm' := mul_le_mul_of_nonneg_left hquarter hp
+  rw [mul_one] at hm'
+  exact hm.trans hm'
 
 theorem pc631_energy_sqrt_bound (E L B : ℝ) (hE : 0≤E) (hL : 0<L)
     (hB : 0≤B) (h : E≤B*Real.sqrt (E/L)) : E≤B^2/L := by
@@ -98,7 +101,11 @@ theorem pc631_energy_sqrt_bound (E L B : ℝ) (hE : 0≤E) (hL : 0<L)
   apply (le_div_iff₀ hL).2
   have hn : 0≤L*Real.sqrt (E/L) := mul_nonneg hL.le hs
   have hmul := mul_le_mul hlin hlin hn hB
-  nlinarith only [hmul,he]
+  have hprod : E*L=(L*Real.sqrt (E/L))*(L*Real.sqrt (E/L)) := by
+    rw [he]
+    ring
+  rw [hprod,pow_two]
+  exact hmul
 
 theorem concretePoisson_uniform_energy (n : ℕ) (h : Fin (n+2) → ℝ)
     (B : ℝ) (hB : 0≤B) (hbound : ∀ a,|h a|≤B) :
@@ -115,7 +122,7 @@ theorem concretePoisson_uniform_energy (n : ℕ) (h : Fin (n+2) → ℝ)
   have ht (a : Fin (n+2)) : f a*h a≤240*S*B := by
     calc
       _ ≤ |f a*h a| := le_abs_self _
-      _ = |f a|*|h a| := abs_mul _ _
+      _ = |f a| * |h a| := abs_mul _ _
       _ ≤ _ := mul_le_mul (concretePoisson_node_bound n h a) (hbound a)
         (abs_nonneg _) (mul_nonneg (by norm_num) hS)
   have hsum : (∑ a,f a*h a)≤∑ _a : Fin (n+2),240*S*B :=
@@ -123,10 +130,14 @@ theorem concretePoisson_uniform_energy (n : ℕ) (h : Fin (n+2) → ℝ)
   rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at hsum
   have hc : ((n+2:ℕ):ℝ)≤2*N := by dsimp [N]; push_cast; linarith [Nat.cast_nonneg (α := ℝ) n]
   have hc' := mul_le_mul_of_nonneg_right hc (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ)≤240) hS) hB)
+  have hprod : N*E≤N*(480*B*S) := calc
+    _ = ∑ a,f a*h a := he
+    _ ≤ ((n+2:ℕ):ℝ)*(240*S*B) := hsum
+    _ ≤ 2*N*(240*S*B) := hc'
+    _ = _ := by ring
   have hE' : E≤480*B*S := by
     by_contra! hbad
-    have hm := mul_lt_mul_of_pos_left hbad hN
-    nlinarith only [he,hsum,hc',hm]
+    exact (not_lt_of_ge hprod) (mul_lt_mul_of_pos_left hbad hN)
   exact pc631_energy_sqrt_bound E concreteConductanceLowerConstant (480*B)
     hE concreteConductanceLowerConstant_pos (by positivity) hE'
 
@@ -186,16 +197,20 @@ theorem concretePoissonExtension_minimizes (n : ℕ) (h : Fin (n+2) → ℝ)
   rw [concreteFullGridEnergy_eq_networkEnergy _ _ (by omega),
       concreteFullGridEnergy_eq_networkEnergy _ _ (by omega),hf]
   simp_rw [concretePoissonExtension_node]
-  apply (mul_le_mul_left₀ hN).mp
-  change N*(Real.sqrt N*networkEnergy (physicalGridConductance (n+1)) (canonicalConcretePoisson n h)-
-      2/N*(∑ a,h a*canonicalConcretePoisson n h a))≤
-    N*(Real.sqrt N*networkEnergy (physicalGridConductance (n+1)) (fun a => v a.val)-
-      2/N*(∑ a : Fin (n+2),h a*v a.val))
+  let A := networkEnergy (physicalGridConductance (n+1)) (canonicalConcretePoisson n h)
+  let B := networkEnergy (physicalGridConductance (n+1)) (fun a => v a.val)
+  let C := ∑ a,h a*canonicalConcretePoisson n h a
+  let D := ∑ a : Fin (n+2),h a*v a.val
+  change Real.sqrt N*A-2/N*C≤Real.sqrt N*B-2/N*D
   have hscale : physicalPoissonScale n=N*Real.sqrt N := rfl
   rw [hscale] at hm
-  have hc : N*(2/N)=2 := by field_simp
-  rw [mul_sub,mul_sub,← mul_assoc,← mul_assoc,← mul_assoc,← mul_assoc,hc,hc]
-  exact hm
+  change N*Real.sqrt N*A-2*C≤N*Real.sqrt N*B-2*D at hm
+  have he (a b : ℝ) : N*(Real.sqrt N*a-2/N*b)=N*Real.sqrt N*a-2*b := by
+    field_simp [hN.ne'] <;> ring
+  by_contra! hbad
+  have hlt := mul_lt_mul_of_pos_left hbad hN
+  rw [he,he] at hlt
+  exact (not_lt_of_ge hm) hlt
 
 end
 end PC631
