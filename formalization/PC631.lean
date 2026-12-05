@@ -106,3 +106,7 @@ import PC631.PhysicalForcedInverse
 import PC631.PhysicalSourceDiagonalObstruction
 import PC631.OfficialAnalyticDefect
 import PC631.StandaloneNegative
+import PC631.SmoothTarget
+import PC631.OfficialPhaseMoments
+import PC631.OfficialPhaseCutoff
+import PC631.OfficialGeneratorLocality

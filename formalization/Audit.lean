@@ -954,3 +954,39 @@ import PC631
 -- original namespaced target, with all definitions elaborated by the kernel.
 example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms hcme_stationary_energy_covariance_false
+
+-- Corrected smooth physical target (distinct from the original negative certificate).
+#print axioms PC631.Smooth.smooth_stationary_is_original
+#print axioms PC631.Smooth.smooth_conjecture_matched_case
+#print axioms PC631.Smooth.smooth_refutation_of_matched_refutation
+#print axioms PC631.official_qFixed_continuous
+#print axioms PC631.official_stretch_continuous
+#print axioms PC631.pc631_fourth_sub_le
+#print axioms PC631.official_momentum_fourth_integrable
+#print axioms PC631.official_stretch_fourth_integrable
+#print axioms PC631.official_qFixed_fourth_integrable
+#print axioms PC631.official_position_fourth_integrable
+#print axioms PC631.official_phase_norm_fourth_integrable
+#print axioms PC631.officialPhaseSquare_nonneg
+#print axioms PC631.officialPhaseSquare_smooth
+#print axioms PC631.officialPhaseSquare_swap
+#print axioms PC631.officialPhaseSquare_norm_bound
+#print axioms PC631.officialPhaseCutoff_smooth
+#print axioms PC631.officialPhaseCutoff_nonneg
+#print axioms PC631.officialPhaseCutoff_le_one
+#print axioms PC631.officialPhaseCutoff_swap
+#print axioms PC631.officialPhaseCutoff_one
+#print axioms PC631.officialPhaseCutoff_zero
+#print axioms PC631.officialPhaseCutoff_compactSupport
+#print axioms PC631.officialPhaseCutoff_local_one
+#print axioms PC631.official_qUpdate_tendsto
+#print axioms PC631.official_pUpdate_tendsto
+#print axioms PC631.official_partialQ_local
+#print axioms PC631.official_partialP_local
+#print axioms PC631.official_partialPP_local
+#print axioms PC631.officialCutoffTest_smooth
+#print axioms PC631.officialCutoffTest_compactSupport
+#print axioms PC631.officialCutoffTest_stationary
+#print axioms PC631.official_cutoff_generator_eq_of_local_one
+#print axioms PC631.official_cutoff_generator_eventually_eq
+#print axioms PC631.official_cutoff_generator_pointwise_limit

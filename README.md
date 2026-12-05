@@ -16,7 +16,9 @@ The argument derives an exact reciprocal network and finite-dimensional covarian
 
 The original pinned formal statement is refuted in [OfficialAnalyticDefect.lean](formalization/PC631/OfficialAnalyticDefect.lean). At commit [35d60f8](https://github.com/youn34756-ship-it/PC-000631/commit/35d60f89b6dbd1c44b9c5958491ce250a2ca51be), [CI run 47528724204](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47528724204) passed the full build (9,154 jobs), audited 2,188 declarations within the standard axiom allowlist, and explicitly printed the three allowed dependencies of `PC631.official_formal_conjecture_false`. This is a **formal-specification defect**, not a proof of the intended physical conjecture's negation. See [FORMAL_SPECIFICATION_DEFECT.md](FORMAL_SPECIFICATION_DEFECT.md).
 
-A single-file negative certificate, [StandaloneNegative.lean](formalization/PC631/StandaloneNegative.lean), preserves the original global definition names and states the original quantified proposition under negation. Its new CI check is separate from the verified baseline. The official checker targets the affirmative theorem; it needs a negative-target configuration to accept this certificate.
+A single-file negative certificate, [StandaloneNegative.lean](formalization/PC631/StandaloneNegative.lean), preserves the original global definition names and states the original quantified proposition under negation. Its independent CI [run 47531755563](https://github.com/youn34756-ship-it/PC-000631/actions/runs/47531755563) passed 9,155 build jobs and audited 2,241 declarations; the standalone main theorem explicitly depends only on the three allowed standard axioms. The official checker targets the affirmative theorem; it needs a negative-target configuration to accept this certificate.
+
+The corrected smooth physical target is now explicitly isolated in `PC631.SmoothTarget`. The resumed cutoff and moment proof modules are undergoing CI; the original analytic target remains unchanged.
 
 ## Files
 
