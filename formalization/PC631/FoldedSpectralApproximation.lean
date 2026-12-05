@@ -77,7 +77,7 @@ theorem foldedSpectralTruncation_even (u : BoundedContinuousFunction PC631UnitIn
 
 def foldedTruncationLipConstant (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) : ℝ :=
-  ∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ), |foldedRealCoeff u k|*|Real.pi*(k:ℝ)|
+  ∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ), |foldedRealCoeff u k| * |Real.pi*(k:ℝ)|
 
 theorem foldedTruncationLipConstant_nonneg (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (N : ℕ) : 0≤foldedTruncationLipConstant u N :=
@@ -93,17 +93,15 @@ theorem foldedSpectralTruncation_lipschitz (u : BoundedContinuousFunction PC631U
   calc
     _ ≤ ∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ),|foldedRealSeriesTerm u x k-foldedRealSeriesTerm u y k| :=
       Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ),(|foldedRealCoeff u k|*|Real.pi*(k:ℝ)|)*|x-y| := by
+    _ ≤ ∑ k ∈ Finset.Icc (-(N:ℤ)) (N:ℤ),(|foldedRealCoeff u k| * |Real.pi*(k:ℝ)|)*|x-y| := by
       apply Finset.sum_le_sum
       intro k _
       unfold foldedRealSeriesTerm
-      rw [← mul_sub,abs_mul, mul_assoc]
-      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
-      calc
-        _ ≤ |Real.pi*(k:ℝ)*x-Real.pi*(k:ℝ)*y| := by
-          simpa only [Real.dist_eq,NNReal.coe_one,one_mul] using
-            Real.lipschitzWith_cos.dist_le_mul (Real.pi*(k:ℝ)*x) (Real.pi*(k:ℝ)*y)
-        _ = _ := by rw [← mul_sub,abs_mul]
+      rw [← mul_sub,abs_mul]
+      have hc := Real.abs_cos_sub_cos_le (Real.pi*(k:ℝ)*x) (Real.pi*(k:ℝ)*y)
+      rw [show Real.pi*(k:ℝ)*x-Real.pi*(k:ℝ)*y=Real.pi*(k:ℝ)*(x-y) by ring,
+        abs_mul] at hc
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hc (abs_nonneg (foldedRealCoeff u k))
     _ = _ := by rw [foldedTruncationLipConstant,Finset.sum_mul]
 
 def foldedCorrectedTruncation (u : BoundedContinuousFunction PC631UnitInterval ℝ)
@@ -160,7 +158,7 @@ theorem foldedCorrectedTruncation_uniform (u : BoundedContinuousFunction PC631Un
     (u x-p x.val)+(p 0+p 1)/2+(p 0-p 1)/2*Real.cos (Real.pi*x.val) by ring]
   have hd := abs_add_le ((u x-p x.val)+(p 0+p 1)/2) ((p 0-p 1)/2*Real.cos (Real.pi*x.val))
   have he := abs_add_le (u x-p x.val) ((p 0+p 1)/2)
-  linarith only [hd,he,hx,ha,hb,hc]
+  exact hd.trans_lt ((add_le_add he hc).trans_lt (by linarith only [hx,ha,hb,hε]))
 
 end
 end PC631
