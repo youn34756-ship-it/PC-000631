@@ -777,3 +777,12 @@ import PC631
 #print axioms PC631.concreteGramianMean_scalar
 #print axioms PC631.concreteGramianMean_self_consistent
 #print axioms PC631.canonicalConcreteGramianMean_self_consistent
+#print axioms PC631.pc631_realTrace_cyclic
+#print axioms PC631.pc631_realTrace_mul_rankOne
+#print axioms PC631.pc631_realTrace_weightedProjector
+#print axioms PC631.concreteRealTrace_cyclic
+#print axioms PC631.concreteTrace_projector_forward
+#print axioms PC631.concreteTrace_adjoint_projector
+#print axioms PC631.concreteTrace_adjoint_reciprocal
+#print axioms PC631.concreteTrace_mean
+#print axioms PC631.concreteGramianSource_marginal

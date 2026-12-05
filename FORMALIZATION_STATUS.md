@@ -960,3 +960,7 @@ ConcreteGramianPartition.lean derives the damping sum from the actual incidence 
 ## Stage 78: concrete self-consistent Gramian first moment
 
 Stage 70 and stage 77 compiled in runs 47405061698 and 47406776992, respectively. This stage derives the exact harmonic equation of the canonical finite minimizer, adds the full physical source-row L1 limit and unconditional continuum source nonconstancy as pending proof drafts, and constructs the actual weighted Gramian first-moment candidate with exact channel normalization, network row sums and internal self-consistency. No identification with the original stationary measure is claimed. Pending CI.
+
+## Stage 79: concrete cyclic trace and source marginal
+
+Run 47408307848 compiled stages 73 and 75, including the full physical source row limit and unconditional continuum source nonconstancy. The remaining stage 78 elaboration errors were addressed in 1c38b41. ConcreteGramianSource.lean now drafts the actual real-part complex trace, identifies the adjoint pairing directly from dual Lyapunov equations and previously proved concrete conductance symmetry, and instantiates the finite source marginal identity with no independent reversal premise. Pending CI; not yet the stationary-measure covariance theorem.
