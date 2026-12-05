@@ -80,9 +80,43 @@ theorem pc631_rankOne_sandwich_selfadjoint (u : E) (H : E →L[ℂ] E)
   change rankOne ℂ u u (H (rankOne ℂ u u x))=
     (channelFunctional u u H).re • rankOne ℂ u u x
   simp only [rankOne_apply,map_smul,inner_smul_right,channelFunctional_apply]
-  change (inner ℂ u x*inner ℂ u (H u)) • u=
+  change inner ℂ u x • (inner ℂ u (H u) • u)=
     (((inner ℂ u (H u)).re:ℝ):ℂ) • (inner ℂ u x • u)
-  rw [smul_smul,hh,mul_comm]
+  rw [hh]
+  exact smul_comm _ _ _
+
+
+theorem pc631_star_add_projectors {ι : Type*}
+    (F : E →L[ℂ] E) (u : ι → E) (I : Finset ι) :
+    star (F+(2:ℝ) • ∑ a ∈ I,rankOne ℂ (u a) (u a))=
+      star F+(2:ℝ) • ∑ a ∈ I,rankOne ℂ (u a) (u a) := by
+  simp only [star_add,star_smul,star_trivial,star_sum,pc631_rankOne_selfadjoint]
+
+theorem pc631_weighted_projector_endpoint_sum {ι : Type*} [Fintype ι]
+    (I : Finset ι) (L R : ι) (P Q : ι → E →L[ℂ] E) (θ : ι → ℝ)
+    (h0 : L∉I) (h1 : R∉insert L I) (hall : Finset.univ=insert R (insert L I))
+    (hθ0 : θ L=1) (hθ1 : θ R=0) (hP0 : P L=Q L)
+    (hPi : ∀ a∈I,P a=(2:ℝ) • Q a) :
+    (∑ a,θ a • P a)=Q L+(2:ℝ) • ∑ a ∈ I,θ a • Q a := by
+  classical
+  rw [hall,Finset.sum_insert h1,Finset.sum_insert h0,hθ1,zero_smul,zero_add,hθ0,one_smul,hP0,Finset.smul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a ha
+  rw [hPi a ha,smul_comm]
+
+theorem pc631_affine_equation_of_sandwich {ι : Type*} [Fintype ι]
+    (F Ft M : E →L[ℂ] E) (P : ι → E →L[ℂ] E) (I : Finset ι) (L : ι)
+    (θ : ι → ℝ)
+    (hM : F*M+M*Ft=(-2:ℝ) • (P L+(2:ℝ) • ∑ a ∈ I,θ a • P a))
+    (hsand : ∀ a∈I,P a*M*P a=θ a • P a) :
+    exchangeAdjoint (Ft+(2:ℝ) • ∑ a ∈ I,P a)
+      (F+(2:ℝ) • ∑ a ∈ I,P a) P I 1 M+(2:ℝ) • P L=0 := by
+  have hsum : (∑ a ∈ I,P a*M*P a)=∑ a ∈ I,θ a • P a :=
+    Finset.sum_congr rfl hsand
+  rw [exchangeAdjoint_damped,mul_one,add_sub_cancel_right,add_sub_cancel_right,hsum,hM]
+  simp only [mul_one,smul_add,smul_smul]
+  module
 
 end Abstract
 
@@ -106,8 +140,8 @@ def concreteBareGenerator (n : ℕ) : ConcreteChannelOperator n :=
 theorem concreteBareGenerator_adjoint (n : ℕ) :
     star (concreteBareGenerator n)=star (concreteMatchedGenerator (n+1))+
       (2:ℝ) • (∑ a ∈ concreteInternalChannels n,concreteUnitProjector n a) := by
-  simp only [concreteBareGenerator,star_add,star_smul,star_trivial,star_sum,
-    concreteUnitProjector,pc631_rankOne_selfadjoint]
+  exact pc631_star_add_projectors (concreteMatchedGenerator (n+1))
+    (fun a : Fin (n+2) => chainPhysicalChannel n a.val) (concreteInternalChannels n)
 
 theorem concreteWeightedProjector_internal (n : ℕ) (a : Fin (n+2))
     (ha : a∈concreteInternalChannels n) :
@@ -119,13 +153,13 @@ theorem concreteWeightedProjector_internal (n : ℕ) (a : Fin (n+2))
 theorem concreteWeightedProjector_left (n : ℕ) :
     concreteWeightedProjector n 0=concreteUnitProjector n 0 := by
   unfold concreteWeightedProjector chainPhysicalWeight concreteUnitProjector
-  rw [if_pos (Or.inl rfl),one_smul]
+  rw [if_pos (show (0:Fin (n+2)).val=0 ∨ (0:Fin (n+2)).val=n+1 from Or.inl rfl),one_smul]
 
 theorem concreteWeightedProjector_right (n : ℕ) :
     concreteWeightedProjector n (Fin.last (n+1))=
       concreteUnitProjector n (Fin.last (n+1)) := by
   unfold concreteWeightedProjector chainPhysicalWeight concreteUnitProjector
-  rw [if_pos (Or.inr rfl),one_smul]
+  rw [if_pos (show (Fin.last (n+1)).val=0 ∨ (Fin.last (n+1)).val=n+1 from Or.inr rfl),one_smul]
 
 theorem concreteCanonicalMean_weighted_decomposition (n : ℕ) :
     (∑ a : Fin (n+2),canonicalPhysicalGridTemperature n a.val •
@@ -157,19 +191,11 @@ theorem concreteCanonicalMean_weighted_decomposition (n : ℕ) :
     right
     apply Finset.mem_filter.mpr
     exact ⟨Finset.mem_univ _,by have := a.isLt; omega⟩
-  change (∑ a,θ a • P a)=_
-  rw [hall,Finset.sum_insert h1,Finset.sum_insert h0]
   have hθ0 : θ L=1 := (canonicalPhysicalGridTemperature_spec n).1
   have hθ1 : θ R=0 := (canonicalPhysicalGridTemperature_spec n).2.1
-  rw [hθ1,zero_smul,zero_add,hθ0,one_smul]
-  change P 0+(∑ a ∈ I,θ a • P a)=_
-  rw [show P 0=concreteUnitProjector n 0 from concreteWeightedProjector_left n,
-    Finset.smul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro a ha
-  rw [show P a=(2:ℝ) • concreteUnitProjector n a from
-    concreteWeightedProjector_internal n a ha,smul_comm]
+  exact pc631_weighted_projector_endpoint_sum I L R P (concreteUnitProjector n) θ
+    h0 h1 hall hθ0 hθ1 (concreteWeightedProjector_left n)
+    (concreteWeightedProjector_internal n)
 
 /-- The exact finite first moment of the affine reflected dynamics,
 at contrast one, is self-consistent with the physical network. -/
@@ -187,13 +213,6 @@ theorem concreteCanonicalMean_affine_equation (n : ℕ) :
   change exchangeAdjoint (star (concreteBareGenerator n)) (concreteBareGenerator n)
     P I 1 M+(2:ℝ) • P 0=0
   have hM : star M=M := concreteGramianMean_selfadjoint n θ
-  have hleft : concreteBareGenerator n-(2*1:ℝ) • (∑ a ∈ I,P a)=F := by
-    change F+(2:ℝ) • (∑ a ∈ I,P a)-(2*1:ℝ) • (∑ a ∈ I,P a)=F
-    rw [mul_one,add_sub_cancel_right]
-  have hright : star (concreteBareGenerator n)-(2*1:ℝ) • (∑ a ∈ I,P a)=star F := by
-    rw [concreteBareGenerator_adjoint]
-    change star F+(2:ℝ) • (∑ a ∈ I,P a)-(2*1:ℝ) • (∑ a ∈ I,P a)=star F
-    rw [mul_one,add_sub_cancel_right]
   have hsand (a : Fin (n+2)) (ha : a∈I) :
       P a*M*P a=θ a • P a := by
     have hh := (Finset.mem_filter.mp ha).2
@@ -201,16 +220,13 @@ theorem concreteCanonicalMean_affine_equation (n : ℕ) :
     rw [pc631_rankOne_sandwich_selfadjoint _ M hM]
     congr 1
     exact canonicalConcreteGramianMean_self_consistent n a hh.1 hh.2
-  have hsum : (∑ a ∈ I,P a*M*P a)=∑ a ∈ I,θ a • P a :=
-    Finset.sum_congr rfl hsand
-  rw [exchangeAdjoint_damped,hleft,hright,hsum]
   have hd := concreteGramianMean_lyapunov n θ
   change F*M+M*star F=(-2:ℝ) •
     (∑ a,θ a • concreteWeightedProjector n a) at hd
-  rw [hd,show (∑ a,θ a • concreteWeightedProjector n a)=
-    P 0+(2:ℝ) • (∑ a ∈ I,θ a • P a) from concreteCanonicalMean_weighted_decomposition n]
-  simp only [smul_add,smul_smul]
-  module
+  rw [show (∑ a,θ a • concreteWeightedProjector n a)=
+    P 0+(2:ℝ) • (∑ a ∈ I,θ a • P a) from concreteCanonicalMean_weighted_decomposition n] at hd
+  rw [concreteBareGenerator_adjoint,concreteBareGenerator]
+  exact pc631_affine_equation_of_sandwich F (star F) M P I 0 θ hd hsand
 
 end
 end PC631
