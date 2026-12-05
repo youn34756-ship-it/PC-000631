@@ -1004,3 +1004,7 @@ Drafts the exact cell integral identity and convergence of the forcing pairing, 
 ## Stage 89: finite-energy Fourier approximation with exact boundary correction
 
 Drafts absolute coefficient summability, uniform convergence of symmetric trigonometric truncations, their Lipschitz bounds, and correction of both endpoint values using the constant and first cosine modes. Pending CI. Spectral-energy convergence of the corrected truncations is still to be proved.
+
+## Stage 90: exact coefficients of endpoint-corrected approximations
+
+Drafts the exact finite Fourier coefficients of general real cosine polynomials and identifies the corrected approximants: only modes 0 and ±1 change. This is the key coefficient identity for energy convergence of zero-boundary recovery tests. Pending CI.

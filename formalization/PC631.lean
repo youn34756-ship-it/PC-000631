@@ -97,3 +97,4 @@ import PC631.ConcretePoissonCompactness
 import PC631.OfficialSpectralNormalization
 import PC631.ConcreteForcedVariational
 import PC631.FoldedSpectralApproximation
+import PC631.FoldedCorrectedCoefficients

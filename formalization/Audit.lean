@@ -885,3 +885,14 @@ import PC631
 #print axioms PC631.foldedCorrectedTruncation_zero
 #print axioms PC631.foldedCorrectedTruncation_one
 #print axioms PC631.foldedCorrectedTruncation_uniform
+#print axioms PC631.circleCosineTerm_continuous
+#print axioms PC631.circleCosineTerm_coe
+#print axioms PC631.circleCosineTerm_coeff
+#print axioms PC631.foldedTruncationCircle_continuous
+#print axioms PC631.foldedTruncationCircle_coe
+#print axioms PC631.foldedTruncationCircle_coeff
+#print axioms PC631.foldedCorrectedProfile_apply
+#print axioms PC631.foldedCorrectedCircle_coe
+#print axioms PC631.foldedCorrectedTruncation_even
+#print axioms PC631.foldedCorrectedCircle_eq
+#print axioms PC631.foldedCorrectedProfile_coeff
