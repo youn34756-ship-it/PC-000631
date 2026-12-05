@@ -190,13 +190,13 @@ theorem foldedCorrectedProfile_coeff (u : BoundedContinuousFunction PC631UnitInt
   rw [foldedTruncationCircle_coeff,circleCosineTerm_coeff,circleCosineTerm_coeff]
   by_cases hm0 : m=0
   · subst m
-    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> (try simp) <;> ring
   by_cases hm1 : m=1
   · subst m
-    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> (try simp) <;> ring
   by_cases hmn : m= -1
   · subst m
-    simp [foldedRealCoeff] <;> (try split_ifs) <;> simp <;> ring
+    simp [foldedRealCoeff] <;> (try split_ifs) <;> (try simp) <;> ring
   simp only [hm0,hm1,hmn,neg_zero,or_self,if_false,Complex.sub_re,Complex.mul_re]
   split_ifs <;> simp [foldedRealCoeff] <;> ring
 
