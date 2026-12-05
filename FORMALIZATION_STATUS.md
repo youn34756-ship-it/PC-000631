@@ -976,3 +976,7 @@ The finite Dirichlet profile uniqueness and the actual Gramian source row compil
 ## Stage 82: actual finite Poisson existence
 
 Constructs the scaled finite Dirichlet network linear map, derives injectivity from verified harmonic uniqueness and positivity, and obtains surjectivity from finite dimensionality. This supplies a canonical finite solution for every forcing, without a Poisson existence assumption. Pending CI. The continuum limit of forced minimizers and actual fourth-moment covariance remain separate.
+
+## Stage 83: concrete adjoint Gramian lift
+
+Drafts the exact weighted adjoint Gramian Lyapunov equation and the physical conductance row identity, and instantiates the reflection drift using the sandwich identity only for the actual self-adjoint observable. This restriction is necessary: a real-part trace cannot replace a complex quadratic coefficient for arbitrary complex operators. Pending CI. Forced-profile convergence, stochastic fourth moments and the original theorem are still open.

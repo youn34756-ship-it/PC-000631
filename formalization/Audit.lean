@@ -828,3 +828,13 @@ import PC631
 #print axioms PC631.physicalPoissonScale_pos
 #print axioms PC631.concretePoisson_exists
 #print axioms PC631.canonicalConcretePoisson_spec
+#print axioms PC631.pc631_adjoint_lift_of_sandwich
+#print axioms PC631.pc631_weighted_gramians_zero_boundary
+#print axioms PC631.pc631_double_negative_smul
+#print axioms PC631.pc631_trace_projector_right
+#print axioms PC631.concreteAdjointWeighted_selfadjoint
+#print axioms PC631.concreteAdjointWeighted_lyapunov
+#print axioms PC631.concreteAdjointChannel_scalar
+#print axioms PC631.concreteAdjointWeighted_scalar
+#print axioms PC631.concreteAdjointWeighted_row
+#print axioms PC631.concreteAdjointWeighted_lift
