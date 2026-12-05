@@ -103,3 +103,4 @@ import PC631.PhysicalForcedRecovery
 import PC631.OfficialFormDomain
 import PC631.OfficialFormVariation
 import PC631.PhysicalForcedInverse
+import PC631.PhysicalSourceDiagonalObstruction

@@ -1028,3 +1028,7 @@ Drafts the cross-term summability, subtraction closure of the official form doma
 ## Stage 95: identify the entire forced sequence with the exact official inverse
 
 Drafts the physical scaling kappa = physicalSpectralScale/(2*pi^(3/2)), converts the forced functional to the original cosine form, identifies every finite-energy minimizing cluster point with the original inverse-kernel solution by the strict square identity, and uses subsequence compactness to obtain full uniform convergence of the sampled finite Poisson profiles. This implication uses the existence of an official inverse kernel, which is itself part of the conjecture being refuted. Pending CI; this is not the stochastic fourth-moment theorem or an unconditional refutation.
+
+## Stage 96: measure-level nonconstant source obstruction
+
+Formalizes that if every measurable-set integral of the actual continuum source density agreed with a constant Lebesgue marginal, then the density would be almost everywhere constant, contradicting the already verified boundary-singular source result. This is the measure-theoretic endpoint of the diagonal-source contradiction. The missing stochastic weak-limit theorem must still supply this constant-marginal hypothesis from the claimed inverse-kernel limit.

@@ -937,3 +937,4 @@ import PC631
 #print axioms PC631.physicalForced_minimizer_eq_inverse
 #print axioms PC631.sampledPhysicalPoisson_inverse_subseq
 #print axioms PC631.sampledPhysicalPoisson_inverse_limit
+#print axioms PC631.physicalSourceDensity_no_constant_marginal
