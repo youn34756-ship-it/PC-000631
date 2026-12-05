@@ -39,10 +39,12 @@ theorem foldedCorrectedProfile_mode_energy (u : BoundedContinuousFunction PC631U
       congrArg Complex.re (foldedCircleCoeff_even u 1)
     unfold foldedModeEnergy
     rw [foldedCorrectedProfile_coeff]
-    simp only [he,if_true,hm0,hm1,if_false,or_true,sub_zero,
-      integerFractionalWeight,Int.cast_neg,Int.cast_one,abs_neg,abs_one,Real.one_rpow,one_mul]
+    simp only [he, if_pos he, if_neg (by norm_num : (-1:ℤ) ≠ 0),
+      if_true, or_true, Int.cast_neg, Int.cast_one, abs_neg, abs_one,
+      Real.one_rpow, one_mul, sub_zero]
     rw [hcoeff]
     unfold correctedEnergyDelta
+    simp only [integerFractionalWeight, Int.cast_one, abs_one, Real.one_rpow, one_mul]
     ring
   unfold foldedModeEnergy
   rw [foldedCorrectedProfile_coeff]
@@ -82,11 +84,13 @@ theorem foldedCorrectedProfile_spectralEnergy (u : BoundedContinuousFunction PC6
     summable_of_ne_finset_zero (s := S) (fun m hm => if_neg hm)
   have hs' : Summable (fun m : ℤ => if m=1 ∨ m= -1 then d else 0) :=
     summable_of_ne_finset_zero (s := T) (fun m hm => if_neg (fun he => hm ((hT m).2 he)))
+  have hfun : (fun m : ℤ => foldedModeEnergy (foldedCorrectedProfile u N) m) =
+      (fun m => (if m∈S then foldedModeEnergy u m else 0)+
+        (if m=1 ∨ m= -1 then d else 0)) := by
+    funext m
+    exact foldedCorrectedProfile_mode_energy u N hN m
   unfold foldedSpectralEnergy
-  simp_rw [foldedCorrectedProfile_mode_energy u N hN]
-  change (∑' m : ℤ,((if m∈S then foldedModeEnergy u m else 0)+
-    (if m=1 ∨ m= -1 then d else 0)))=_
-  rw [hs.tsum_add hs',hsum,hsum']
+  rw [hfun, hs.tsum_add hs', hsum, hsum']
 
 theorem correctedFirstMode_limit (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hE : circlePairEnergy (foldedCircle u)≠ ∞)
