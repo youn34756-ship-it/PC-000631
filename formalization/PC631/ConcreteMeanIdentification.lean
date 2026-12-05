@@ -109,7 +109,9 @@ theorem concreteAffineMean_representation (n : ℕ) (M : ConcreteChannelOperator
     have hh := (Finset.mem_filter.mp ha).2
     unfold P concreteUnitProjector
     rw [pc631_rankOne_sandwich_selfadjoint _ M hself]
-    rw [concreteMeanProfile_interior n M a hh.1 hh.2]
+    have ht : θ a=(channelFunctional (chainPhysicalChannel n a.val)
+      (chainPhysicalChannel n a.val) M).re := concreteMeanProfile_interior n M a hh.1 hh.2
+    rw [ht]
   have hstat' := hstat
   rw [concreteBareGenerator_adjoint,concreteBareGenerator] at hstat'
   have hlyap := pc631_affine_lyapunov_of_equation F (star F) M P I 0 θ hsand hstat'
