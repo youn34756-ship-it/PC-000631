@@ -1036,3 +1036,7 @@ Verified in aggregate build 47525291214: if every measurable-set integral of the
 ## Stage 97: fourth moments from the original stationary law
 
 Drafts the coordinate and full phase-space fourth-moment integrability directly from Official.IsHCMEStationaryMeasure and positive stiffness, including backward recovery of position moments from the one-sided stretches. This prepares the cutoff extension of compactly supported generator tests. Pending CI.
+
+## Stage 98: exact swap-invariant smooth cutoff
+
+Drafts smooth compactly supported cutoffs from the sum of the squares of the original phase coordinates. These preserve the momentum-exchange jumps exactly and equal one on a neighborhood of each fixed phase point for all sufficiently large radii. Pending CI. Derivative domination and the stationary generator extension remain separate.

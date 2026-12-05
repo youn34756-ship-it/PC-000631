@@ -946,3 +946,15 @@ import PC631
 #print axioms PC631.official_qFixed_fourth_integrable
 #print axioms PC631.official_position_fourth_integrable
 #print axioms PC631.official_phase_norm_fourth_integrable
+#print axioms PC631.officialPhaseSquare_nonneg
+#print axioms PC631.officialPhaseSquare_smooth
+#print axioms PC631.officialPhaseSquare_swap
+#print axioms PC631.officialPhaseSquare_norm_bound
+#print axioms PC631.officialPhaseCutoff_smooth
+#print axioms PC631.officialPhaseCutoff_nonneg
+#print axioms PC631.officialPhaseCutoff_le_one
+#print axioms PC631.officialPhaseCutoff_swap
+#print axioms PC631.officialPhaseCutoff_one
+#print axioms PC631.officialPhaseCutoff_zero
+#print axioms PC631.officialPhaseCutoff_compactSupport
+#print axioms PC631.officialPhaseCutoff_local_one
