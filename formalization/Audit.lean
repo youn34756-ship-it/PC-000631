@@ -938,3 +938,11 @@ import PC631
 #print axioms PC631.sampledPhysicalPoisson_inverse_subseq
 #print axioms PC631.sampledPhysicalPoisson_inverse_limit
 #print axioms PC631.physicalSourceDensity_no_constant_marginal
+#print axioms PC631.official_qFixed_continuous
+#print axioms PC631.official_stretch_continuous
+#print axioms PC631.pc631_fourth_sub_le
+#print axioms PC631.official_momentum_fourth_integrable
+#print axioms PC631.official_stretch_fourth_integrable
+#print axioms PC631.official_qFixed_fourth_integrable
+#print axioms PC631.official_position_fourth_integrable
+#print axioms PC631.official_phase_norm_fourth_integrable

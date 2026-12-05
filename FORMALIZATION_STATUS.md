@@ -1032,3 +1032,7 @@ Verified in aggregate build 47525291214: the exact physical scaling converts the
 ## Stage 96: measure-level nonconstant source obstruction
 
 Verified in aggregate build 47525291214: if every measurable-set integral of the actual continuum source density agreed with a constant Lebesgue marginal, the density would be almost everywhere constant, contradicting the verified boundary-singular source result. The missing stochastic weak-limit theorem must still supply this constant-marginal hypothesis from the claimed inverse-kernel limit.
+
+## Stage 97: fourth moments from the original stationary law
+
+Drafts the coordinate and full phase-space fourth-moment integrability directly from Official.IsHCMEStationaryMeasure and positive stiffness, including backward recovery of position moments from the one-sided stretches. This prepares the cutoff extension of compactly supported generator tests. Pending CI.
