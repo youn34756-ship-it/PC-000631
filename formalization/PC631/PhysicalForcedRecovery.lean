@@ -31,12 +31,12 @@ theorem foldedCorrectedTruncation_lipschitz_exists
   rw [show Real.pi*x-Real.pi*y=Real.pi*(x-y) by ring,abs_mul,
     abs_of_nonneg Real.pi_pos.le] at hc
   have hd : |d*(Real.cos (Real.pi*x)-Real.cos (Real.pi*y))|≤
-      (|d|*Real.pi)*|x-y| := by
+      (|d| * Real.pi) * |x-y| := by
     rw [abs_mul,mul_assoc]
     exact mul_le_mul_of_nonneg_left hc (abs_nonneg d)
   rw [Real.dist_eq,Real.dist_eq]
   change |foldedCorrectedTruncation u N x-foldedCorrectedTruncation u N y|≤
-    (A+|d|*Real.pi)*|x-y|
+    (A + |d| * Real.pi)*|x-y|
   have he : foldedCorrectedTruncation u N x-foldedCorrectedTruncation u N y=
       (p x-p y)-d*(Real.cos (Real.pi*x)-Real.cos (Real.pi*y)) := by
     unfold foldedCorrectedTruncation
