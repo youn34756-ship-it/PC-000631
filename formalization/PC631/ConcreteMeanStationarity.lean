@@ -120,6 +120,10 @@ theorem pc631_affine_equation_of_sandwich {ι : Type*} [Fintype ι]
   simp only [mul_one,smul_add,smul_smul]
   module
 
+theorem pc631_endpoint_projector_one (u : E) (c : ℝ) (hc : c=1) :
+    c • rankOne ℂ u u=rankOne ℂ u u := by
+  rw [hc,one_smul]
+
 end Abstract
 
 theorem concreteGramianMean_selfadjoint (n : ℕ) (θ : Fin (n+2) → ℝ) :
@@ -155,13 +159,17 @@ theorem concreteWeightedProjector_internal (n : ℕ) (a : Fin (n+2))
 theorem concreteWeightedProjector_left (n : ℕ) :
     concreteWeightedProjector n 0=concreteUnitProjector n 0 := by
   unfold concreteWeightedProjector chainPhysicalWeight concreteUnitProjector
-  rw [if_pos (show (0:Fin (n+2)).val=0 ∨ (0:Fin (n+2)).val=n+1 from Or.inl rfl),one_smul]
+  exact pc631_endpoint_projector_one (chainPhysicalChannel n (0:Fin (n+2)).val)
+    (if (0:Fin (n+2)).val=0 ∨ (0:Fin (n+2)).val=n+1 then (1:ℝ) else 2)
+    (if_pos (Or.inl rfl))
 
 theorem concreteWeightedProjector_right (n : ℕ) :
     concreteWeightedProjector n (Fin.last (n+1))=
       concreteUnitProjector n (Fin.last (n+1)) := by
   unfold concreteWeightedProjector chainPhysicalWeight concreteUnitProjector
-  rw [if_pos (show (Fin.last (n+1)).val=0 ∨ (Fin.last (n+1)).val=n+1 from Or.inr rfl),one_smul]
+  exact pc631_endpoint_projector_one (chainPhysicalChannel n (Fin.last (n+1)).val)
+    (if (Fin.last (n+1)).val=0 ∨ (Fin.last (n+1)).val=n+1 then (1:ℝ) else 2)
+    (if_pos (Or.inr rfl))
 
 theorem concreteCanonicalMean_weighted_decomposition (n : ℕ) :
     (∑ a : Fin (n+2),canonicalPhysicalGridTemperature n a.val •

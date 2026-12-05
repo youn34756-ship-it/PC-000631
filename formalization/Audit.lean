@@ -811,3 +811,4 @@ import PC631
 #print axioms PC631.pc631_star_add_projectors
 #print axioms PC631.pc631_weighted_projector_endpoint_sum
 #print axioms PC631.pc631_affine_equation_of_sandwich
+#print axioms PC631.pc631_endpoint_projector_one
