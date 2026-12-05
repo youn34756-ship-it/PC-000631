@@ -51,7 +51,9 @@ theorem foldedRealCoeff_cosine_integral
   norm_num only [show (-1:ℝ)+2=1 by norm_num]
   change ((1/2:ℝ) • (∫ x in (-1:ℝ)..1,f x)).re=_
   rw [show ((1/2:ℝ) • (∫ x in (-1:ℝ)..1,f x)).re=
-      (1/2:ℝ)*(∫ x in (-1:ℝ)..1,f x).re by rfl]
+      (1/2:ℝ)*(∫ x in (-1:ℝ)..1,f x).re by
+    simpa only [Complex.reCLM_apply,smul_eq_mul] using
+      Complex.reCLM.map_smul (1/2:ℝ) (∫ x in (-1:ℝ)..1,f x)]
   have hre := Complex.reCLM.intervalIntegral_comp_comm (hf.intervalIntegrable (μ := volume) (-1) 1)
   change (∫ x in (-1:ℝ)..1,(f x).re)=(∫ x in (-1:ℝ)..1,f x).re at hre
   rw [← hre,he,← hsplit]
