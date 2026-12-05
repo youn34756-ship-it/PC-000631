@@ -802,3 +802,7 @@ import PC631
 #print axioms PC631.concreteCanonicalMean_affine_equation
 #print axioms PC631.pc631_trace_dual_pairing
 #print axioms PC631.pc631_trace_source_marginal
+#print axioms PC631.networkLaplacian_sub
+#print axioms PC631.network_dirichlet_harmonic_unique
+#print axioms PC631.physicalGridConductance_left_pos
+#print axioms PC631.canonicalPhysicalGridTemperature_unique

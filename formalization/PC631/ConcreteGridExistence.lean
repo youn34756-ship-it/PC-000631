@@ -258,5 +258,105 @@ theorem canonicalPhysicalGridTemperature_harmonic (n : ℕ) (i : Fin (n+2))
   exact concreteGrid_minimizer_harmonic (n+1) (canonicalPhysicalGridTemperature n)
     (by omega) h0 h1 hmin i hi hj
 
+
+theorem networkLaplacian_sub {ι : Type*} [Fintype ι]
+    (g : ι → ι → ℝ) (f v : ι → ℝ) (a : ι) :
+    networkLaplacian g (f-v) a=networkLaplacian g f a-networkLaplacian g v a := by
+  unfold networkLaplacian
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro b _
+  simp only [Pi.sub_apply]
+  ring
+
+/-- Connectedness to the left boundary suffices for uniqueness of
+a finite harmonic Dirichlet profile. -/
+theorem network_dirichlet_harmonic_unique {ι : Type*} [Fintype ι]
+    (g : ι → ι → ℝ) (f v : ι → ℝ) (a b : ι)
+    (hg : ∀ i j,0≤g i j) (hsym : ∀ i j,g i j=g j i)
+    (hconn : ∀ i,i≠a → 0<g a i)
+    (h0 : f a=v a) (h1 : f b=v b)
+    (hf : ∀ i,i≠a → i≠b → networkLaplacian g f i=0)
+    (hv : ∀ i,i≠a → i≠b → networkLaplacian g v i=0) : f=v := by
+  classical
+  let w := f-v
+  have hwa : w a=0 := sub_eq_zero.mpr h0
+  have hwb : w b=0 := sub_eq_zero.mpr h1
+  have hpair (i : ι) : w i*networkLaplacian g w i=0 := by
+    by_cases ha : i=a
+    · rw [ha,hwa,zero_mul]
+    by_cases hb : i=b
+    · rw [hb,hwb,zero_mul]
+    unfold w
+    rw [networkLaplacian_sub,hf i ha hb,hv i ha hb,sub_self,mul_zero]
+  have he : networkEnergy g w=0 := by
+    rw [network_energy_pairing g w hsym]
+    simp_rw [hpair]
+    simp
+  let T : ι → ι → ℝ := fun i j => g i j*(w i-w j)^2
+  have hT (i j : ι) : 0≤T i j := mul_nonneg (hg i j) (sq_nonneg _)
+  have hsum : (∑ i,∑ j,T i j)=0 := by
+    change (1/2:ℝ)*(∑ i,∑ j,T i j)=0 at he
+    linarith only [he]
+  funext i
+  by_cases hi : i=a
+  · simpa only [hi] using h0
+  have hle1 : T a i≤∑ j,T a j :=
+    Finset.single_le_sum (fun j _ => hT a j) (Finset.mem_univ i)
+  have hle2 : (∑ j,T a j)≤∑ k,∑ j,T k j :=
+    Finset.single_le_sum (fun k _ => Finset.sum_nonneg (fun j _ => hT k j)) (Finset.mem_univ a)
+  have hzero : T a i=0 := le_antisymm ((hle1.trans hle2).trans_eq hsum) (hT a i)
+  change g a i*(w a-w i)^2=0 at hzero
+  rw [hwa,zero_sub,neg_sq] at hzero
+  have hw : w i=0 := by
+    have hs := (mul_eq_zero.mp hzero).resolve_left (hconn i hi).ne'
+    exact pow_eq_zero hs
+  exact sub_eq_zero.mp hw
+
+theorem physicalGridConductance_left_pos (N : ℕ) (hN : 0<N)
+    (i : Fin (N+1)) (hi : i≠0) :
+    0<physicalGridConductance N 0 i := by
+  have hi' : 0 < i.val := by
+    by_contra! h
+    apply hi
+    apply Fin.ext
+    omega
+  have hb : i.val ≤ N := by have := i.isLt; omega
+  have hr : 0<((i.val-0:ℕ):ℝ) := by exact_mod_cast (Nat.sub_pos_of_lt hi')
+  have hpos : 0<concreteConductanceLowerConstant/(((i.val-0:ℕ):ℝ)^(5/2:ℝ)) :=
+    div_pos concreteConductanceLowerConstant_pos (Real.rpow_pos_of_pos hr _)
+  exact hpos.trans_le (concretePhysicalConductance_lower_rpow N 0 i.val hN hi' hb)
+
+theorem canonicalPhysicalGridTemperature_unique (n : ℕ) (f : Fin (n+2) → ℝ)
+    (h0 : f 0=1) (h1 : f (Fin.last (n+1))=0)
+    (hf : ∀ i : Fin (n+2),0 < i.val → i.val < n+1 →
+      networkLaplacian (physicalGridConductance (n+1)) f i=0) :
+    f=(fun i : Fin (n+2) => canonicalPhysicalGridTemperature n i.val) := by
+  let v : Fin (n+2) → ℝ := fun i => canonicalPhysicalGridTemperature n i.val
+  apply network_dirichlet_harmonic_unique (physicalGridConductance (n+1)) f v
+    0 (Fin.last (n+1)) (physicalGridConductance_nonneg (n+1))
+    (physicalGridConductance_symm (n+1) (by omega))
+    (physicalGridConductance_left_pos (n+1) (by omega))
+  · exact h0.trans (canonicalPhysicalGridTemperature_spec n).1.symm
+  · exact h1.trans (canonicalPhysicalGridTemperature_spec n).2.1.symm
+  · intro i hi hj
+    have ha : 0 < i.val := by
+      by_contra! h
+      exact hi (Fin.ext (by omega))
+    have hb : i.val < n+1 := by
+      by_contra! h
+      have := i.isLt
+      exact hj (Fin.ext (by rw [Fin.val_last]; omega))
+    exact hf i ha hb
+  · intro i hi hj
+    have ha : 0 < i.val := by
+      by_contra! h
+      exact hi (Fin.ext (by omega))
+    have hb : i.val < n+1 := by
+      by_contra! h
+      have := i.isLt
+      exact hj (Fin.ext (by rw [Fin.val_last]; omega))
+    exact canonicalPhysicalGridTemperature_harmonic n i ha hb
+
 end
 end PC631
