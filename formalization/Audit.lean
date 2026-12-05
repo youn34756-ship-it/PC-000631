@@ -912,3 +912,12 @@ import PC631
 #print axioms PC631.foldedCorrectedProfile_finite
 #print axioms PC631.foldedCorrected_forcing_limit
 #print axioms PC631.physicalForced_all_finite_competitors
+#print axioms PC631.officialContinuousProfile_apply
+#print axioms PC631.officialContinuousProfile_folded_eq
+#print axioms PC631.officialContinuousProfile_coeff
+#print axioms PC631.official_domain_mode_summable
+#print axioms PC631.officialContinuousProfile_finite
+#print axioms PC631.officialContinuousProfile_zero
+#print axioms PC631.officialContinuousProfile_one
+#print axioms PC631.foldedSpectralEnergy_zero_profile
+#print axioms PC631.physicalIntervalEnergy_zero_profile

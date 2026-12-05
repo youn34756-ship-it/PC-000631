@@ -100,3 +100,4 @@ import PC631.FoldedSpectralApproximation
 import PC631.FoldedCorrectedCoefficients
 import PC631.FoldedCorrectedEnergy
 import PC631.PhysicalForcedRecovery
+import PC631.OfficialFormDomain

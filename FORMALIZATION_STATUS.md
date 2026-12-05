@@ -1016,3 +1016,7 @@ Drafts the exact spectral energy of the corrected Fourier truncations and proves
 ## Stage 92: full finite-energy forced comparison
 
 Drafts the Lipschitz bounds and forcing-integral convergence of explicit endpoint-corrected Fourier approximants, and uses the energy recovery to extend the physical Poisson cluster minimization to all continuous zero-boundary finite-energy competitors. No density assumption is added. Pending CI; the official inverse-kernel identification and stochastic fourth-moment limit remain separate.
+
+## Stage 93: reverse official form-domain implication
+
+Drafts the actual continuous restriction of each original InDirichletH34 function, proves its finite physical energy from the official cosine summability by even integer reindexing, and proves that zero physical energy and one zero endpoint force the zero profile. This supplies the other direction of the domain bridge and definiteness for the forced variational identification. Pending CI.
