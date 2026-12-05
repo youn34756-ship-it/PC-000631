@@ -1,5 +1,6 @@
 import PC631.PhysicalSpectralMinimizer
 import PC631.OfficialTarget
+import PC631.PhysicalTemperatureLimit
 
 /-! Match the Fourier normalization used in the physical network
 with the cosine coefficients in the exact original statement.
@@ -106,6 +107,34 @@ theorem official_neumann_energy_eq (u : BoundedContinuousFunction PC631UnitInter
       fun n : ℕ => foldedModeEnergy u ((n:ℤ)+1) := by funext n; push_cast; rfl
   rw [he]
   ring
+
+
+/-- The physical continuous finite-energy profile with zero endpoints
+lies in the exact form domain specified in Challenge.lean. -/
+theorem official_folded_dirichlet (u : BoundedContinuousFunction PC631UnitInterval ℝ)
+    (hE : circlePairEnergy (foldedCircle u)≠ ∞)
+    (h0 : u gridUnitZero=0) (h1 : u gridUnitOne=0) :
+    Official.InDirichletH34 (foldedUnitReal u) := by
+  refine ⟨(foldedUnitReal_continuous u).continuousOn,?_,?_,official_neumann_energy_summable u hE⟩
+  · rw [foldedUnitReal_eq u 0 (by norm_num)]
+    change unitIntervalProfileExtension u gridUnitZero.val=0
+    rw [unitIntervalProfileExtension_apply,h0]
+  · rw [foldedUnitReal_eq u 1 (by norm_num)]
+    change unitIntervalProfileExtension u gridUnitOne.val=0
+    rw [unitIntervalProfileExtension_apply,h1]
+
+/-- The physical double-integral energy is exactly a positive constant
+times the official quadratic form, not a different fractional operator. -/
+theorem physicalIntervalEnergy_eq_official (u : BoundedContinuousFunction PC631UnitInterval ℝ)
+    (hE : physicalIntervalEnergy u≠ ∞) :
+    physicalIntervalEnergy u=ENNReal.ofReal
+      ((physicalSpectralScale/Real.pi^(3/2:ℝ))*
+        Official.neumannFracForm (foldedUnitReal u) (foldedUnitReal u)) := by
+  have hc := physicalIntervalEnergy_finite_circle u hE
+  rw [physicalIntervalEnergy_eq_ofReal u (foldedModeEnergy_summable u hc),
+    official_neumann_energy_eq u hc]
+  congr 1
+  field_simp [(Real.rpow_pos_of_pos Real.pi_pos (3/2:ℝ)).ne'] <;> ring
 
 end
 end PC631

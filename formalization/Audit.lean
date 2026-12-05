@@ -905,3 +905,5 @@ import PC631
 #print axioms PC631.sampledPhysicalPoisson_uniform_energy
 #print axioms PC631.sampledPhysicalPoisson_variational_subseq
 #print axioms PC631.pc631_fourierCoeff_sub
+#print axioms PC631.official_folded_dirichlet
+#print axioms PC631.physicalIntervalEnergy_eq_official
