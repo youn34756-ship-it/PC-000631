@@ -921,3 +921,11 @@ import PC631
 #print axioms PC631.officialContinuousProfile_one
 #print axioms PC631.foldedSpectralEnergy_zero_profile
 #print axioms PC631.physicalIntervalEnergy_zero_profile
+#print axioms PC631.officialModeWeight_nonneg
+#print axioms PC631.officialModeCoeff_sub
+#print axioms PC631.official_cross_summable
+#print axioms PC631.official_dirichlet_sub
+#print axioms PC631.official_neumann_quadratic_nonneg
+#print axioms PC631.official_neumann_quadratic_expansion
+#print axioms PC631.official_neumann_quadratic_zero
+#print axioms PC631.official_inverse_completion

@@ -1020,3 +1020,7 @@ Drafts the Lipschitz bounds and forcing-integral convergence of explicit endpoin
 ## Stage 93: reverse official form-domain implication
 
 Drafts the actual continuous restriction of each original InDirichletH34 function, proves its finite physical energy from the official cosine summability by even integer reindexing, and proves that zero physical energy and one zero endpoint force the zero profile. This supplies the other direction of the domain bridge and definiteness for the forced variational identification. Pending CI.
+
+## Stage 94: exact original quadratic form variation
+
+Drafts the cross-term summability, subtraction closure of the official form domain, nonnegativity and zero-energy definiteness of the original cosine quadratic form, and its exact completion-of-squares identity for any inverse-kernel solution. This enables strict variational identification of the actual finite Poisson limits. Pending CI.
