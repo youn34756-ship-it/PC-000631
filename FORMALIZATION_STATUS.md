@@ -1044,3 +1044,7 @@ Drafts smooth compactly supported cutoffs from the sum of the squares of the ori
 ## Stage 99: exact generator locality and pointwise cutoff convergence
 
 Drafts locality of the official partial derivatives by eventual equality on the actual coordinate slices. Each smooth cutoff test is stationary under the original law, and the generator of the cutoff test agrees eventually at each phase point with the uncut generator, including the exchange part. Pending CI. Uniform integrable domination is still required before extending stationarity to polynomial tests.
+
+## Stage 100: critical formal-specification defect
+
+The original uploaded Challenge.lean uses ContDiff ℝ ⊤ with Mathlib rev 56a005855ea17e0b0958f73ec801ae140b0a1679. The order ⊤ is omega (analytic), not infty (smooth). Analytic compactly supported tests on a nonzero finite-dimensional real phase space must vanish identically. Therefore Dirac measures satisfy the exact original predicate and have zero covariance. The new module drafts a direct refutation of the unchanged formal proposition by combining this fact with an explicit nonzero Dirichlet test of the inverse kernel. It is a formal-specification defect, not a proof of the intended physical conjecture's negation. Stages 97–99 are unverified drafts preserved outside the build; the smooth cutoff route would require the corrected regularity order and cannot establish the intended physical result from the defective predicate. Pending CI.

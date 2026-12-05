@@ -104,6 +104,4 @@ import PC631.OfficialFormDomain
 import PC631.OfficialFormVariation
 import PC631.PhysicalForcedInverse
 import PC631.PhysicalSourceDiagonalObstruction
-import PC631.OfficialPhaseMoments
-import PC631.OfficialPhaseCutoff
-import PC631.OfficialGeneratorLocality
+import PC631.OfficialAnalyticDefect
