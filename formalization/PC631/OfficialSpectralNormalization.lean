@@ -12,6 +12,8 @@ open scoped Topology BigOperators ComplexConjugate ENNReal
 namespace PC631
 noncomputable section
 
+local instance : Fact (0 < (2:ℝ)) := ⟨by norm_num⟩
+
 theorem foldedRealCoeff_cosine_integral
     (u : BoundedContinuousFunction PC631UnitInterval ℝ) (n : ℤ) :
     foldedRealCoeff u n =
