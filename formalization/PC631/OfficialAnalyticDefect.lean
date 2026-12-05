@@ -171,6 +171,7 @@ theorem official_inverse_not_zero_offdiag (G : ℝ → ℝ → ℝ)
     filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
       (s := Ioo (0:ℝ) 1) measurableSet_Ioo] with x hx
     rw [hui x hx,zero_mul]
+    rfl
   have ht := hform officialWitness officialWitness_dirichlet
   rw [officialWitness_integral] at ht
   unfold Official.neumannFracForm at ht
