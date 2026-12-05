@@ -37,9 +37,8 @@ theorem officialContinuousProfile_coeff (f : ℝ → ℝ)
   intro x hx
   have hx' : x∈Icc (0:ℝ) 1 := by
     simpa only [uIcc_of_le (by norm_num : (0:ℝ)≤1)] using hx
-  change foldedUnitReal (officialContinuousProfile f hf) x * (Real.sqrt 2 * Real.cos ((n:ℝ)*Real.pi*x)) =
-    f x * (Real.sqrt 2 * Real.cos ((n:ℝ)*Real.pi*x))
-  rw [officialContinuousProfile_folded_eq f hf x hx']
+  exact congrArg (fun z : ℝ => z * (Real.sqrt 2 * Real.cos ((n:ℝ)*Real.pi*x)))
+    (officialContinuousProfile_folded_eq f hf x hx')
 
 theorem official_domain_mode_summable (u : BoundedContinuousFunction PC631UnitInterval ℝ)
     (hs : Summable (fun m : ℕ =>
