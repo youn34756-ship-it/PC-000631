@@ -10,17 +10,27 @@ open scoped Topology BigOperators ContDiff
 namespace PC631
 noncomputable section
 
+theorem official_update_continuous {N : ℕ} (p : Fin N → ℝ) (k : Fin N) :
+    Continuous (fun t : ℝ => Function.update p k t) := by
+  apply continuous_pi
+  intro i
+  by_cases hi : i=k
+  · subst i
+    simpa only [Function.update_self] using (continuous_id : Continuous (fun t : ℝ => t))
+  · simpa only [Function.update_of_ne hi] using
+      (continuous_const : Continuous (fun _ : ℝ => p i))
+
 theorem official_qUpdate_tendsto {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) :
     Tendsto (fun t : ℝ => (Function.update z.1 k t,z.2)) (𝓝 (z.1 k)) (𝓝 z) := by
   have h : Continuous (fun t : ℝ => (Function.update z.1 k t,z.2)) :=
-    (continuous_const.update k continuous_id).prodMk continuous_const
+    (official_update_continuous z.1 k).prodMk continuous_const
   have ht := h.continuousAt (x := z.1 k)
   simpa only [ContinuousAt,Function.update_eq_self,Prod.eta] using ht
 
 theorem official_pUpdate_tendsto {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) :
     Tendsto (fun t : ℝ => (z.1,Function.update z.2 k t)) (𝓝 (z.2 k)) (𝓝 z) := by
   have h : Continuous (fun t : ℝ => (z.1,Function.update z.2 k t)) :=
-    continuous_const.prodMk (continuous_const.update k continuous_id)
+    continuous_const.prodMk (official_update_continuous z.2 k)
   have ht := h.continuousAt (x := z.2 k)
   simpa only [ContinuousAt,Function.update_eq_self,Prod.eta] using ht
 

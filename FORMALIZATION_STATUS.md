@@ -1069,3 +1069,7 @@ Stage 102 CI run 47538420678 compiled `SmoothTarget` and `OfficialPhaseMoments`.
 ## Stage 105: exact generator differentiation and measurability
 
 Drafts the coordinate slice derivatives, identification with the actual Fréchet derivatives, smoothness of all original partials, continuity and measurability of the physical generator, and exact first and second derivative product rules. This addresses the measurability premise of stage 103 and supplies the algebra for the uniform polynomial-generator bound. Pending CI. No extension to polynomial stationarity is asserted until the bound is verified.
+
+## Stage 106: exact coordinate-update continuity repair
+
+Stage 104 CI run 47538687954 compiled `OfficialPhaseCutoff` and stopped at the first coordinate-update continuity proof in `OfficialGeneratorLocality`. Replace ambiguous dependent `Continuous.update` inference with an explicit pointwise proof using `continuous_pi`, treating the updated coordinate and all other coordinates separately. Pending CI; no new aggregate pass claimed.

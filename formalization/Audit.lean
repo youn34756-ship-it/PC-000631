@@ -1031,3 +1031,5 @@ example : HCMEConjecture ↔ PC631.Official.HCMEConjecture := Iff.rfl
 #print axioms PC631.official_partialP_mul
 #print axioms PC631.official_partialPP_mul
 #print axioms PC631.official_cutoff_generator_measurable
+
+#print axioms PC631.official_update_continuous
