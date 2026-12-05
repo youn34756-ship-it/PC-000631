@@ -22,10 +22,14 @@ theorem physicalSourceDensity_no_constant_marginal (a : ℝ)
       (∫ x in s,physicalSourceDensity x ∂physicalInteriorMeasure)=
         a*physicalInteriorMeasure.real s) : False := by
   let μ := physicalInteriorMeasure
+  letI : Fact ((volume : Measure ℝ) (Ioo (0:ℝ) 1) < ∞) := ⟨by simp⟩
+  letI : IsFiniteMeasure μ := by
+    dsimp [μ,physicalInteriorMeasure]
+    infer_instance
   have hsrc : Integrable physicalSourceDensity μ := by
-    simpa only [μ,physicalInteriorMeasure] using
-      (physicalSourceDensity_integrable_of_total
-        physicalTemperatureEnergyDensity_total_unconditional)
+    change IntegrableOn physicalSourceDensity (Ioo (0:ℝ) 1) volume
+    exact physicalSourceDensity_integrable_of_total
+      physicalTemperatureEnergyDensity_total_unconditional
   let f : ℝ → ℝ := fun x => physicalSourceDensity x-a
   have hf : Integrable f μ := hsrc.sub (integrable_const a)
   have hzero (s : Set ℝ) : (∫ x in s,f x ∂μ)=0 := by
@@ -36,13 +40,14 @@ theorem physicalSourceDensity_no_constant_marginal (a : ℝ)
       _ = a*μ.real s-μ.real s*a := by
         rw [hfirst s,setIntegral_const]
         simp only [smul_eq_mul]
+        change a*μ.real s-μ.real s*a=0
       _ = 0 := by ring
   let g : ℝ → ℝ := hf.1.mk f
   have hfg : f=ᵐ[μ] g := hf.1.ae_eq_mk
   have hg : Integrable g μ := hf.congr hfg
   have hgm : StronglyMeasurable g := hf.1.stronglyMeasurable_mk
   let S : Set ℝ := {x | 0≤g x}
-  have hS : MeasurableSet S := hgm.measurableSet_le stronglyMeasurable_const
+  have hS : MeasurableSet S := stronglyMeasurable_const.measurableSet_le hgm
   have hSc : MeasurableSet Sᶜ := hS.compl
   have hzeroG (s : Set ℝ) (hs : MeasurableSet s) :
       (∫ x in s,g x ∂μ)=0 := by
