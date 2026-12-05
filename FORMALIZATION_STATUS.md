@@ -996,3 +996,7 @@ Reuses the established grid Morrey and Arzela-Ascoli proof for homogeneous bound
 ## Stage 87: match the exact official spectral normalization
 
 Drafts the cosine coefficient identification by integrating the even period-two Fourier extension over the fundamental interval. Derives the exact factor pi^(3/2) between the official quadratic form and the folded weighted Fourier energy and its summability. This prepares the connection of forced limits to the original official inverse-kernel definition. Pending CI.
+
+## Stage 88: forced variational comparison in the continuum
+
+Drafts the exact cell integral identity and convergence of the forcing pairing, specializes the actual finite minimization principle to sampled forcing, and derives the continuum cluster comparison against Lipschitz zero-boundary tests by the established recovery and Fatou inequalities. Pending CI. Identification with the official resolvent and the stochastic limit are not established.

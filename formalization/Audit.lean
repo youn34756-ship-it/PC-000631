@@ -869,3 +869,9 @@ import PC631
 #print axioms PC631.official_neumann_energy_term
 #print axioms PC631.official_neumann_energy_summable
 #print axioms PC631.official_neumann_energy_eq
+#print axioms PC631.physicalGridForcing_eq_integral
+#print axioms PC631.physicalGridForcing_limit
+#print axioms PC631.physicalGridForcing_uniform_limit
+#print axioms PC631.physicalGridForcing_sampled_limit
+#print axioms PC631.concretePoisson_forcing_minimizes
+#print axioms PC631.physicalForced_cluster_variational
