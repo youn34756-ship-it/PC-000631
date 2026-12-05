@@ -22,7 +22,7 @@ theorem physicalSourceDensity_no_constant_marginal (a : ℝ)
       (∫ x in s,physicalSourceDensity x ∂physicalInteriorMeasure)=
         a*physicalInteriorMeasure.real s) : False := by
   let μ := physicalInteriorMeasure
-  letI : IsFiniteMeasure μ := ⟨by simp [μ,physicalInteriorMeasure]⟩
+  haveI : IsFiniteMeasure μ := ⟨by simp [μ,physicalInteriorMeasure]⟩
   have hsrc : Integrable physicalSourceDensity μ := by
     change IntegrableOn physicalSourceDensity (Ioo (0:ℝ) 1) volume
     exact physicalSourceDensity_integrable_of_total
