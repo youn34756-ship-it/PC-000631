@@ -36,6 +36,8 @@ theorem officialPhaseSquare_norm_bound {N : ℕ} (hN : 0<N)
   letI : Nonempty (Fin N) := ⟨⟨0,hN⟩⟩
   obtain ⟨i,hi⟩ := (IsGreatest.pi_norm z.1).1
   obtain ⟨j,hj⟩ := (IsGreatest.pi_norm z.2).1
+  change ‖z.1 i‖ = ‖z.1‖ at hi
+  change ‖z.2 j‖ = ‖z.2‖ at hj
   have hqi : ‖z.1‖^2=(z.1 i)^2 := by
     rw [← hi,Real.norm_eq_abs,sq_abs]
   have hpj : ‖z.2‖^2=(z.2 j)^2 := by

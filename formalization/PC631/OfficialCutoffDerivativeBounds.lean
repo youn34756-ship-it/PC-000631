@@ -121,7 +121,7 @@ theorem pc631BumpSlice_uniform_bounds (M a R t w : ℝ)
     obtain ⟨h1,h2⟩ := hbound u
     constructor
     · rw [abs_mul]
-      exact (mul_le_mul h1 hab (abs_nonneg _) hM).trans (by ring_nf; rfl)
+      simpa only [mul_comm M 3] using mul_le_mul h1 hab (abs_nonneg _) hM
     constructor
     · rw [abs_mul,show w*(|deriv pc631Bump u|*|2*t/R^2|) =
         |deriv pc631Bump u|*(w*|2*t/R^2|) by ring]
@@ -178,15 +178,13 @@ theorem pc631QSlice_square {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) (t 
     officialPhaseSquare (Function.update z.1 k t,z.2) = pc631QSliceBase z k+t^2 := by
   unfold officialPhaseSquare pc631QSliceBase
   dsimp only
-  rw [pc631_sum_update_sq]
-  ring
+  rw [pc631_sum_update_sq] <;> ring
 
 theorem pc631PSlice_square {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) (t : ℝ) :
     officialPhaseSquare (z.1,Function.update z.2 k t) = pc631PSliceBase z k+t^2 := by
   unfold officialPhaseSquare pc631PSliceBase
   dsimp only
-  rw [pc631_sum_update_sq]
-  ring
+  rw [pc631_sum_update_sq] <;> ring
 
 theorem pc631QSlice_eq {N : ℕ} (z : Official.PhaseSpace N) (k : Fin N) (R : ℝ) :
     (fun t => officialPhaseCutoff R (Function.update z.1 k t,z.2)) =

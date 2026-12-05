@@ -1061,3 +1061,7 @@ Verified stage 101: [CI run 47531755563](https://github.com/youn34756-ship-it/PC
 ## Stage 103: uniform cutoff derivative bounds
 
 Drafts exact scalar bump derivative support, bounded first and second derivatives, actual coordinate-slice decompositions, and radius-independent bounds on first, drift-weighted first, and second momentum derivatives for the physical cutoff. Also drafts the dominated-convergence implication using the established phase fourth-moment bound, with measurability and generator domination still explicit premises. Pending CI; the actual polynomial-generator domination must still be discharged before asserting any extended moment equations.
+
+## Stage 104: repair the cutoff norm rewrite
+
+Stage 102 CI run 47538420678 compiled `SmoothTarget` and `OfficialPhaseMoments`. It stopped at two beta-reduction/rewrite errors in `OfficialPhaseCutoff`, before the locality and derivative modules could be checked. Insert explicit definitional changes for the two maximum-coordinate witnesses, following the already compiled phase fourth-moment proof. Also simplify two anticipated elaboration fragilities in stage 103. Pending CI; no new aggregate pass is claimed.
